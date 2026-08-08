@@ -3,6 +3,13 @@
 CS 175 Group 8 project exploring root-cause classification, retrieval-augmented
 diagnosis, and cost-aware diagnostic action selection for software incidents.
 
+## Project documentation
+
+- [Product requirements](docs/prd.md)
+- [Development plan](docs/development-plan.md)
+- [Frozen technical specification](docs/spec.md)
+- [Dataset card](docs/dataset.md)
+
 ## Implemented contents
 
 - Frozen taxonomy and dataset rules in `docs/spec.md`
