@@ -1,0 +1,59 @@
+{
+  "seed": 175,
+  "variants_per_scenario": 12,
+  "incident_count": 384,
+  "scenario_count": 32,
+  "split_rule": "base_scenario_id",
+  "splits": {
+    "train": {
+      "scenario_count": 22,
+      "incident_count": 264,
+      "base_scenario_ids": [
+        "auth_001_expired_token",
+        "auth_002_missing_scope",
+        "auth_003_rotated_api_key",
+        "config_002_low_client_timeout",
+        "config_003_missing_feature_flag",
+        "dependency_001_payment_outage",
+        "dependency_003_queue_unavailable",
+        "dependency_004_search_cluster",
+        "network_001_dns_failure",
+        "network_003_tls_handshake",
+        "network_004_packet_loss",
+        "performance_001_slow_query",
+        "performance_002_lock_contention",
+        "performance_003_thread_contention",
+        "resource_001_memory_limit",
+        "resource_003_connection_pool",
+        "schema_001_user_id_type",
+        "schema_002_missing_required_field",
+        "schema_003_timestamp_format",
+        "state_002_replication_lag",
+        "state_003_orphaned_workflow",
+        "state_004_session_mismatch"
+      ]
+    },
+    "validation": {
+      "scenario_count": 5,
+      "incident_count": 60,
+      "base_scenario_ids": [
+        "config_004_bad_pool_size",
+        "dependency_002_database_readonly",
+        "resource_002_disk_full",
+        "schema_004_enum_version",
+        "state_001_stale_order_cache"
+      ]
+    },
+    "test": {
+      "scenario_count": 5,
+      "incident_count": 60,
+      "base_scenario_ids": [
+        "auth_004_service_account_binding",
+        "config_001_wrong_endpoint",
+        "network_002_firewall_port",
+        "performance_004_large_payload",
+        "resource_004_cpu_throttle"
+      ]
+    }
+  }
+}

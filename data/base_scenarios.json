@@ -1,0 +1,1651 @@
+[
+  {
+    "base_scenario_id": "auth_001_expired_token",
+    "title": "Expired access token at orders API",
+    "root_cause": "authentication_authorization",
+    "initial_evidence": {
+      "logs": [
+        "orders-api rejected request: token exp=1786108200 now=1786108442",
+        "gateway retry completed without success"
+      ],
+      "error_message": "Request was rejected by the orders service",
+      "stack_trace": null,
+      "http_status": 401,
+      "configuration": {
+        "token_source": "workload_identity",
+        "audience": "orders-api"
+      },
+      "resource_usage": {
+        "cpu_percent": 31,
+        "memory_percent": 44
+      },
+      "service_health": {
+        "orders-api": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "A metrics exporter restarted 40 minutes earlier."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Repeated rejections begin immediately after the cached token expiry time."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Orders API reports healthy and accepts requests from other clients."
+      },
+      {
+        "action_name": "validate_credentials",
+        "cost": 2,
+        "observation_if_executed": "The presented token expired four minutes before the first failed request."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Replay fails with the cached token and succeeds after obtaining a fresh token."
+      }
+    ],
+    "most_informative_action": "validate_credentials"
+  },
+  {
+    "base_scenario_id": "config_001_wrong_endpoint",
+    "title": "Staging deployment points to production-only hostname",
+    "root_cause": "configuration_error",
+    "initial_evidence": {
+      "logs": [
+        "catalog client initialized endpoint=catalog.prod.internal",
+        "lookup failed after 3 attempts"
+      ],
+      "error_message": "Catalog lookup could not be completed",
+      "stack_trace": "CatalogClient.lookup -> RetryPolicy.run -> LookupError",
+      "http_status": 500,
+      "configuration": {
+        "environment": "staging",
+        "catalog_host": "catalog.prod.internal"
+      },
+      "resource_usage": {
+        "cpu_percent": 22,
+        "memory_percent": 38
+      },
+      "service_health": {
+        "catalog-staging": "healthy",
+        "catalog-production": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "The staging pod image was rebuilt earlier that day."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Every failed lookup targets catalog.prod.internal from a staging pod."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Both catalog deployments report healthy."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The effective catalog host differs from the staging deployment manifest."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "The staging hostname is reachable; the configured production hostname is blocked from staging."
+      }
+    ],
+    "most_informative_action": "validate_configuration"
+  },
+  {
+    "base_scenario_id": "network_001_dns_failure",
+    "title": "Intermittent DNS resolution for inventory service",
+    "root_cause": "network_communication",
+    "initial_evidence": {
+      "logs": [
+        "inventory request failed: temporary failure in name resolution",
+        "retry 2 succeeded after 1840ms"
+      ],
+      "error_message": "Inventory information is temporarily unavailable",
+      "stack_trace": "socket.getaddrinfo -> InventoryClient.fetch",
+      "http_status": 503,
+      "configuration": {
+        "inventory_host": "inventory.service.local",
+        "timeout_ms": 3000
+      },
+      "resource_usage": {
+        "cpu_percent": 29,
+        "memory_percent": 51
+      },
+      "service_health": {
+        "inventory": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "Inventory database latency briefly rose by 5 ms."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Failures contain resolver errors rather than application response codes."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Inventory instances are healthy and serve traffic from other namespaces."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Repeated requests alternate between resolver failure and normal success."
+      }
+    ],
+    "most_informative_action": "test_connectivity"
+  },
+  {
+    "base_scenario_id": "dependency_001_payment_outage",
+    "title": "Payment provider returns service unavailable",
+    "root_cause": "external_dependency_failure",
+    "initial_evidence": {
+      "logs": [
+        "payment-provider response status=503 request_id=pay-8821",
+        "checkout circuit breaker opened"
+      ],
+      "error_message": "Payment processing is temporarily unavailable",
+      "stack_trace": null,
+      "http_status": 502,
+      "configuration": {
+        "provider": "payment-provider",
+        "timeout_ms": 5000
+      },
+      "resource_usage": {
+        "cpu_percent": 26,
+        "memory_percent": 47
+      },
+      "service_health": {
+        "checkout": "healthy",
+        "payment-provider": "unknown"
+      }
+    },
+    "irrelevant_evidence": [
+      "Checkout logged a harmless currency rounding warning."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All checkout failures contain upstream 503 responses with provider request IDs."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "The provider status endpoint reports a regional processing outage."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "DNS, TCP, and TLS negotiation with the provider all succeed."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A sandbox charge reaches the provider but receives another 503 response."
+      }
+    ],
+    "most_informative_action": "check_service_health"
+  },
+  {
+    "base_scenario_id": "resource_001_memory_limit",
+    "title": "Report worker reaches container memory limit",
+    "root_cause": "resource_exhaustion",
+    "initial_evidence": {
+      "logs": [
+        "report batch started rows=480000",
+        "worker exited unexpectedly code=137"
+      ],
+      "error_message": "Report generation stopped before completion",
+      "stack_trace": null,
+      "http_status": 500,
+      "configuration": {
+        "worker_memory_limit_mb": 512,
+        "batch_size": 10000
+      },
+      "resource_usage": {
+        "cpu_percent": 71,
+        "memory_percent": 99
+      },
+      "service_health": {
+        "report-api": "healthy",
+        "report-worker": "degraded"
+      }
+    },
+    "irrelevant_evidence": [
+      "One input row contains an optional blank address."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The worker exits with code 137 during large batches and emits no application exception."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "Memory climbs to the 512 MB container limit immediately before termination."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The worker limit is 512 MB, while the deployment standard for this batch size is 1 GB."
+      },
+      {
+        "action_name": "profile_request",
+        "cost": 3,
+        "observation_if_executed": "Retained report rows account for nearly all growth in resident memory."
+      }
+    ],
+    "most_informative_action": "inspect_resource_usage"
+  },
+  {
+    "base_scenario_id": "performance_001_slow_query",
+    "title": "Unindexed order-history query exceeds deadline",
+    "root_cause": "timeout_performance_degradation",
+    "initial_evidence": {
+      "logs": [
+        "order history query completed duration_ms=7420 rows=86",
+        "request deadline exceeded at 5000ms"
+      ],
+      "error_message": "Order history took too long to load",
+      "stack_trace": "OrderRepository.history -> DatabaseCursor.fetch",
+      "http_status": 504,
+      "configuration": {
+        "request_timeout_ms": 5000,
+        "database_pool_size": 20
+      },
+      "resource_usage": {
+        "cpu_percent": 58,
+        "memory_percent": 63
+      },
+      "service_health": {
+        "orders-api": "healthy",
+        "orders-db": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "A background analytics export ran on a different database replica."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Slow requests consistently spend more than seven seconds in the history query."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "API and database health checks pass."
+      },
+      {
+        "action_name": "profile_request",
+        "cost": 3,
+        "observation_if_executed": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Small histories complete; large histories reproducibly exceed the five-second deadline."
+      }
+    ],
+    "most_informative_action": "profile_request"
+  },
+  {
+    "base_scenario_id": "state_001_stale_order_cache",
+    "title": "Stale cache conflicts with completed order state",
+    "root_cause": "inconsistent_system_state",
+    "initial_evidence": {
+      "logs": [
+        "transition rejected current=pending requested=refund",
+        "database order status=paid"
+      ],
+      "error_message": "Refund cannot be started from the current order status",
+      "stack_trace": "RefundService.start -> OrderStateMachine.transition",
+      "http_status": 409,
+      "configuration": {
+        "order_cache_ttl_seconds": 900
+      },
+      "resource_usage": {
+        "cpu_percent": 35,
+        "memory_percent": 49
+      },
+      "service_health": {
+        "orders-api": "healthy",
+        "order-cache": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "The customer updated their shipping address after payment."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The refund service reads pending while the payment event records a paid transition."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "All involved services and cache nodes are reachable."
+      },
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+      }
+    ],
+    "most_informative_action": "inspect_application_state"
+  },
+  {
+    "base_scenario_id": "schema_001_user_id_type",
+    "title": "User identifier type changed in producer payload",
+    "root_cause": "data_schema_mismatch",
+    "initial_evidence": {
+      "logs": [
+        "event consumer rejected field=user_id expected=integer received=string",
+        "message moved to retry queue"
+      ],
+      "error_message": "User event could not be processed",
+      "stack_trace": "EventDecoder.decode -> UserEvent.from_dict -> TypeError",
+      "http_status": null,
+      "configuration": {
+        "consumer_contract_version": "2.1",
+        "producer_contract_version": "2.2"
+      },
+      "resource_usage": {
+        "cpu_percent": 18,
+        "memory_percent": 41
+      },
+      "service_health": {
+        "event-producer": "healthy",
+        "event-consumer": "degraded"
+      }
+    },
+    "irrelevant_evidence": [
+      "Retry queue depth was already slightly elevated before deployment."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Every rejected event contains a string UUID in user_id."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer processes are all running."
+      },
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A v2.1 payload succeeds; an otherwise identical v2.2 payload is rejected."
+      }
+    ],
+    "most_informative_action": "validate_payload_schema"
+  },
+  {
+    "base_scenario_id": "auth_002_missing_scope",
+    "title": "Token lacks invoice write scope",
+    "root_cause": "authentication_authorization",
+    "initial_evidence": {
+      "logs": [
+        "invoice-api denied POST /invoices",
+        "caller subject=report-worker"
+      ],
+      "error_message": "Invoice creation was rejected",
+      "stack_trace": null,
+      "http_status": 403,
+      "configuration": {
+        "required_scope": "invoice.write",
+        "audience": "invoice-api"
+      },
+      "resource_usage": {
+        "cpu_percent": 24,
+        "memory_percent": 39
+      },
+      "service_health": {
+        "invoice-api": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "The invoice service was deployed two days ago."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Denied calls share the same caller subject."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Invoice API is healthy for permitted callers."
+      },
+      {
+        "action_name": "validate_credentials",
+        "cost": 2,
+        "observation_if_executed": "The token contains invoice.read but not invoice.write."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A token with invoice.write succeeds while the original receives 403."
+      }
+    ],
+    "most_informative_action": "validate_credentials"
+  },
+  {
+    "base_scenario_id": "auth_003_rotated_api_key",
+    "title": "Worker uses a revoked API key",
+    "root_cause": "authentication_authorization",
+    "initial_evidence": {
+      "logs": [
+        "vendor response code=401 key_id=legacy-7",
+        "nightly sync aborted"
+      ],
+      "error_message": "Vendor sync could not authenticate",
+      "stack_trace": null,
+      "http_status": 502,
+      "configuration": {
+        "credential_alias": "vendor-sync-key",
+        "rotation_enabled": true
+      },
+      "resource_usage": {
+        "cpu_percent": 16,
+        "memory_percent": 33
+      },
+      "service_health": {
+        "sync-worker": "healthy",
+        "vendor": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "The previous sync transferred fewer records than usual."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Failures began at the credential rotation time."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Vendor status reports normal operation."
+      },
+      {
+        "action_name": "validate_credentials",
+        "cost": 2,
+        "observation_if_executed": "The configured key ID was revoked after rotation."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "The replacement key succeeds and the legacy key is rejected."
+      }
+    ],
+    "most_informative_action": "validate_credentials"
+  },
+  {
+    "base_scenario_id": "auth_004_service_account_binding",
+    "title": "Service account lost role binding",
+    "root_cause": "authentication_authorization",
+    "initial_evidence": {
+      "logs": [
+        "object-store operation denied principal=exporter",
+        "export job retrying"
+      ],
+      "error_message": "Export destination rejected the write",
+      "stack_trace": null,
+      "http_status": 403,
+      "configuration": {
+        "service_account": "exporter",
+        "bucket": "daily-exports"
+      },
+      "resource_usage": {
+        "cpu_percent": 21,
+        "memory_percent": 35
+      },
+      "service_health": {
+        "exporter": "healthy",
+        "object-store": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "The export contains one unusually large file."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All writes by exporter are denied regardless of object size."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Object storage is available."
+      },
+      {
+        "action_name": "validate_credentials",
+        "cost": 2,
+        "observation_if_executed": "Exporter identity is valid but has no writer role on the bucket."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The target bucket name matches the deployment configuration."
+      }
+    ],
+    "most_informative_action": "validate_credentials"
+  },
+  {
+    "base_scenario_id": "config_002_low_client_timeout",
+    "title": "Client timeout is below normal dependency latency",
+    "root_cause": "configuration_error",
+    "initial_evidence": {
+      "logs": [
+        "pricing request cancelled at 250ms",
+        "pricing server completed duration_ms=410"
+      ],
+      "error_message": "Pricing lookup timed out",
+      "stack_trace": null,
+      "http_status": 504,
+      "configuration": {
+        "pricing_timeout_ms": 250,
+        "recommended_timeout_ms": 1000
+      },
+      "resource_usage": {
+        "cpu_percent": 28,
+        "memory_percent": 46
+      },
+      "service_health": {
+        "pricing": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "A pricing cache refresh ran earlier."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The client cancels every request at exactly 250 ms."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Pricing is healthy with p95 latency of 430 ms."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The deployment overrides the standard 1000 ms timeout with 250 ms."
+      },
+      {
+        "action_name": "profile_request",
+        "cost": 3,
+        "observation_if_executed": "The dependency returns normally after the client deadline."
+      }
+    ],
+    "most_informative_action": "validate_configuration"
+  },
+  {
+    "base_scenario_id": "config_003_missing_feature_flag",
+    "title": "Required checkout feature flag disabled",
+    "root_cause": "configuration_error",
+    "initial_evidence": {
+      "logs": [
+        "checkout path unavailable flag=payment_v2",
+        "fallback handler not registered"
+      ],
+      "error_message": "Checkout workflow is unavailable",
+      "stack_trace": null,
+      "http_status": 500,
+      "configuration": {
+        "payment_v2": false,
+        "release": "2026.08"
+      },
+      "resource_usage": {
+        "cpu_percent": 19,
+        "memory_percent": 42
+      },
+      "service_health": {
+        "checkout": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "A deprecated UI flag remains enabled."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Failures select the unregistered legacy handler."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Checkout instances pass health checks."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Release 2026.08 requires payment_v2=true, but the effective value is false."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "The same request succeeds when the flag is enabled."
+      }
+    ],
+    "most_informative_action": "validate_configuration"
+  },
+  {
+    "base_scenario_id": "config_004_bad_pool_size",
+    "title": "Database connection pool configured to zero",
+    "root_cause": "configuration_error",
+    "initial_evidence": {
+      "logs": [
+        "database client initialized max_pool_size=0",
+        "no connection available"
+      ],
+      "error_message": "Database operation could not start",
+      "stack_trace": null,
+      "http_status": 500,
+      "configuration": {
+        "database_pool_size": 0,
+        "environment": "test"
+      },
+      "resource_usage": {
+        "cpu_percent": 12,
+        "memory_percent": 30
+      },
+      "service_health": {
+        "database": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "The database certificate expires next month."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "No connection attempts are emitted after client initialization."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database accepts connections from other clients."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "An empty environment variable was parsed as pool size zero."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Direct database connectivity succeeds."
+      }
+    ],
+    "most_informative_action": "validate_configuration"
+  },
+  {
+    "base_scenario_id": "network_002_firewall_port",
+    "title": "Firewall blocks cache port after policy update",
+    "root_cause": "network_communication",
+    "initial_evidence": {
+      "logs": [
+        "cache connect timeout address=cache.internal:6379",
+        "request fell back to database"
+      ],
+      "error_message": "Cache connection timed out",
+      "stack_trace": null,
+      "http_status": 503,
+      "configuration": {
+        "cache_host": "cache.internal",
+        "cache_port": 6379
+      },
+      "resource_usage": {
+        "cpu_percent": 37,
+        "memory_percent": 55
+      },
+      "service_health": {
+        "cache": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "Cache hit rate dipped during a prior deployment."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Connections time out before any cache protocol response."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Cache is healthy within its own namespace."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "DNS resolves, but TCP port 6379 is denied by the new egress policy."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Host and port match the cache service definition."
+      }
+    ],
+    "most_informative_action": "test_connectivity"
+  },
+  {
+    "base_scenario_id": "network_003_tls_handshake",
+    "title": "TLS handshake fails through stale proxy",
+    "root_cause": "network_communication",
+    "initial_evidence": {
+      "logs": [
+        "TLS handshake aborted unknown certificate authority",
+        "proxy route=legacy-egress"
+      ],
+      "error_message": "Secure connection could not be established",
+      "stack_trace": null,
+      "http_status": 502,
+      "configuration": {
+        "proxy": "legacy-egress",
+        "tls_verify": true
+      },
+      "resource_usage": {
+        "cpu_percent": 20,
+        "memory_percent": 40
+      },
+      "service_health": {
+        "partner-api": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "Partner API published new documentation."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Failures occur during TLS negotiation before HTTP exchange."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Partner API reports normal availability."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The client still routes traffic through legacy-egress."
+      }
+    ],
+    "most_informative_action": "test_connectivity"
+  },
+  {
+    "base_scenario_id": "network_004_packet_loss",
+    "title": "Cross-zone packet loss disrupts message broker",
+    "root_cause": "network_communication",
+    "initial_evidence": {
+      "logs": [
+        "broker connection reset during publish",
+        "publish retry succeeded zone=west-b"
+      ],
+      "error_message": "Message publication is intermittent",
+      "stack_trace": null,
+      "http_status": 503,
+      "configuration": {
+        "broker_port": 9092,
+        "acks": "all"
+      },
+      "resource_usage": {
+        "cpu_percent": 32,
+        "memory_percent": 48
+      },
+      "service_health": {
+        "broker": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "One broker partition was rebalanced yesterday."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Resets affect only clients in west-a."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Broker nodes are healthy."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Cross-zone probes from west-a show 18 percent packet loss."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Publishes from west-b succeed; identical west-a publishes intermittently reset."
+      }
+    ],
+    "most_informative_action": "test_connectivity"
+  },
+  {
+    "base_scenario_id": "dependency_002_database_readonly",
+    "title": "Managed database enters read-only mode",
+    "root_cause": "external_dependency_failure",
+    "initial_evidence": {
+      "logs": [
+        "database error cannot execute INSERT in a read-only transaction",
+        "write queue growing"
+      ],
+      "error_message": "Updates cannot be saved",
+      "stack_trace": null,
+      "http_status": 503,
+      "configuration": {
+        "database_role": "primary",
+        "connection_mode": "read-write"
+      },
+      "resource_usage": {
+        "cpu_percent": 23,
+        "memory_percent": 45
+      },
+      "service_health": {
+        "app": "healthy",
+        "database": "degraded"
+      }
+    },
+    "irrelevant_evidence": [
+      "A read replica lag alert resolved earlier."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All reads succeed while writes receive read-only errors."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Managed database reports a failover in progress and read-only primary."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The application points to the documented primary endpoint."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A controlled read succeeds and a controlled write is rejected by the database."
+      }
+    ],
+    "most_informative_action": "check_service_health"
+  },
+  {
+    "base_scenario_id": "dependency_003_queue_unavailable",
+    "title": "Message queue cluster has no leader",
+    "root_cause": "external_dependency_failure",
+    "initial_evidence": {
+      "logs": [
+        "publish rejected no leader for partition",
+        "notification task retained locally"
+      ],
+      "error_message": "Notification could not be queued",
+      "stack_trace": null,
+      "http_status": 503,
+      "configuration": {
+        "topic": "notifications",
+        "acks": "all"
+      },
+      "resource_usage": {
+        "cpu_percent": 25,
+        "memory_percent": 43
+      },
+      "service_health": {
+        "notification-api": "healthy",
+        "broker": "degraded"
+      }
+    },
+    "irrelevant_evidence": [
+      "Email template cache was refreshed."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Publish attempts reach the broker and receive no-leader responses."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Broker reports the notifications partition without a leader."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "All broker nodes are reachable."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Publish continues to fail until broker leadership is restored."
+      }
+    ],
+    "most_informative_action": "check_service_health"
+  },
+  {
+    "base_scenario_id": "dependency_004_search_cluster",
+    "title": "Search cluster rejects queries during outage",
+    "root_cause": "external_dependency_failure",
+    "initial_evidence": {
+      "logs": [
+        "search response status=503 cluster_block_exception",
+        "catalog search failed"
+      ],
+      "error_message": "Search is temporarily unavailable",
+      "stack_trace": null,
+      "http_status": 503,
+      "configuration": {
+        "search_index": "products-v4",
+        "timeout_ms": 3000
+      },
+      "resource_usage": {
+        "cpu_percent": 27,
+        "memory_percent": 44
+      },
+      "service_health": {
+        "catalog": "healthy",
+        "search": "red"
+      }
+    },
+    "irrelevant_evidence": [
+      "A product import added several new categories."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Queries receive explicit cluster-block responses."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Search cluster health is red with unavailable primary shards."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Search nodes accept TCP connections."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The configured index exists and matches the current alias."
+      }
+    ],
+    "most_informative_action": "check_service_health"
+  },
+  {
+    "base_scenario_id": "resource_002_disk_full",
+    "title": "Audit service exhausts local disk",
+    "root_cause": "resource_exhaustion",
+    "initial_evidence": {
+      "logs": [
+        "write failed errno=28 no space left on device",
+        "audit batch paused"
+      ],
+      "error_message": "Audit records cannot be persisted",
+      "stack_trace": null,
+      "http_status": 507,
+      "configuration": {
+        "log_retention_days": 30,
+        "volume_gb": 20
+      },
+      "resource_usage": {
+        "cpu_percent": 17,
+        "memory_percent": 36,
+        "disk_percent": 100
+      },
+      "service_health": {
+        "audit-api": "degraded"
+      }
+    },
+    "irrelevant_evidence": [
+      "A malformed audit record was skipped."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Writes fail with errno 28 across multiple files."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "The audit volume has zero free blocks; old logs occupy 92 percent."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Retention is set to 30 days instead of the standard 7."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A small write fails before content validation."
+      }
+    ],
+    "most_informative_action": "inspect_resource_usage"
+  },
+  {
+    "base_scenario_id": "resource_003_connection_pool",
+    "title": "Database connection pool is saturated",
+    "root_cause": "resource_exhaustion",
+    "initial_evidence": {
+      "logs": [
+        "connection checkout timed out active=20 idle=0",
+        "requests waiting for pool"
+      ],
+      "error_message": "No database connection became available",
+      "stack_trace": null,
+      "http_status": 503,
+      "configuration": {
+        "database_pool_size": 20,
+        "checkout_timeout_ms": 1000
+      },
+      "resource_usage": {
+        "cpu_percent": 49,
+        "memory_percent": 61,
+        "db_connections": 20
+      },
+      "service_health": {
+        "database": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "One query logged a deprecated SQL warning."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Pool checkout failures occur while all 20 connections remain active."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "Pool utilization is 100 percent with a growing waiter queue."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database is healthy and below its server connection limit."
+      },
+      {
+        "action_name": "profile_request",
+        "cost": 3,
+        "observation_if_executed": "Several request paths retain connections during remote API calls."
+      }
+    ],
+    "most_informative_action": "inspect_resource_usage"
+  },
+  {
+    "base_scenario_id": "resource_004_cpu_throttle",
+    "title": "Image worker is CPU throttled",
+    "root_cause": "resource_exhaustion",
+    "initial_evidence": {
+      "logs": [
+        "image task exceeded worker heartbeat",
+        "container throttled_seconds_total rising"
+      ],
+      "error_message": "Image processing worker stopped responding",
+      "stack_trace": null,
+      "http_status": 503,
+      "configuration": {
+        "cpu_limit_cores": 0.25,
+        "worker_threads": 8
+      },
+      "resource_usage": {
+        "cpu_percent": 100,
+        "memory_percent": 52,
+        "throttle_percent": 76
+      },
+      "service_health": {
+        "image-api": "degraded"
+      }
+    },
+    "irrelevant_evidence": [
+      "The source image uses an uncommon color profile."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Heartbeat misses coincide with image transformations."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "The container is throttled during 76 percent of scheduled CPU time."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Eight worker threads share a 0.25-core CPU limit."
+      },
+      {
+        "action_name": "profile_request",
+        "cost": 3,
+        "observation_if_executed": "Image decoding consumes CPU continuously but makes slow progress under throttling."
+      }
+    ],
+    "most_informative_action": "inspect_resource_usage"
+  },
+  {
+    "base_scenario_id": "performance_002_lock_contention",
+    "title": "Order updates wait on database locks",
+    "root_cause": "timeout_performance_degradation",
+    "initial_evidence": {
+      "logs": [
+        "update order waited 6120ms for row lock",
+        "request deadline exceeded"
+      ],
+      "error_message": "Order update took too long",
+      "stack_trace": null,
+      "http_status": 504,
+      "configuration": {
+        "request_timeout_ms": 5000,
+        "transaction_isolation": "read_committed"
+      },
+      "resource_usage": {
+        "cpu_percent": 41,
+        "memory_percent": 50
+      },
+      "service_health": {
+        "orders-db": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "An analytics query ran against a replica."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Slow updates all wait on the same order row lock."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database is available with normal CPU and storage latency."
+      },
+      {
+        "action_name": "profile_request",
+        "cost": 3,
+        "observation_if_executed": "Nearly all request time is database lock wait, not execution."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Concurrent updates reproduce the deadline; isolated updates complete quickly."
+      }
+    ],
+    "most_informative_action": "profile_request"
+  },
+  {
+    "base_scenario_id": "performance_003_thread_contention",
+    "title": "Worker thread contention delays API",
+    "root_cause": "timeout_performance_degradation",
+    "initial_evidence": {
+      "logs": [
+        "request queued worker_wait_ms=3300",
+        "handler duration_ms=420"
+      ],
+      "error_message": "Request exceeded its service deadline",
+      "stack_trace": null,
+      "http_status": 504,
+      "configuration": {
+        "worker_threads": 2,
+        "request_timeout_ms": 3000
+      },
+      "resource_usage": {
+        "cpu_percent": 46,
+        "memory_percent": 57
+      },
+      "service_health": {
+        "api": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "Response compression ratio changed slightly."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Queue wait dominates execution time during bursts."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "Both workers are busy while queued requests grow."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Deployment has two workers instead of the standard eight."
+      },
+      {
+        "action_name": "profile_request",
+        "cost": 3,
+        "observation_if_executed": "Requests wait 3.3 seconds for a worker and execute in under half a second."
+      }
+    ],
+    "most_informative_action": "profile_request"
+  },
+  {
+    "base_scenario_id": "performance_004_large_payload",
+    "title": "Oversized response serialization is slow",
+    "root_cause": "timeout_performance_degradation",
+    "initial_evidence": {
+      "logs": [
+        "serialized items=85000 duration_ms=6800",
+        "gateway closed response stream"
+      ],
+      "error_message": "Export preview timed out",
+      "stack_trace": null,
+      "http_status": 504,
+      "configuration": {
+        "page_limit": 100000,
+        "gateway_timeout_ms": 5000
+      },
+      "resource_usage": {
+        "cpu_percent": 73,
+        "memory_percent": 69
+      },
+      "service_health": {
+        "export-api": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "One returned record contains non-ASCII text."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Only very large previews exceed the deadline."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "CPU rises during serialization without reaching its limit."
+      },
+      {
+        "action_name": "profile_request",
+        "cost": 3,
+        "observation_if_executed": "JSON serialization consumes 6.8 seconds for 85,000 items."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A 1,000-item preview succeeds; the full preview times out reproducibly."
+      }
+    ],
+    "most_informative_action": "profile_request"
+  },
+  {
+    "base_scenario_id": "state_002_replication_lag",
+    "title": "Replica serves stale account balance",
+    "root_cause": "inconsistent_system_state",
+    "initial_evidence": {
+      "logs": [
+        "withdrawal rejected displayed_balance=120 stored_balance=40",
+        "replica position behind primary"
+      ],
+      "error_message": "Balance changed before withdrawal completed",
+      "stack_trace": null,
+      "http_status": 409,
+      "configuration": {
+        "read_preference": "replica",
+        "consistency_window_ms": 5000
+      },
+      "resource_usage": {
+        "cpu_percent": 30,
+        "memory_percent": 45
+      },
+      "service_health": {
+        "account-api": "healthy",
+        "database": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "The customer refreshed the page twice."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The displayed balance came from a replica before the debit was applied there."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Primary and replica are available."
+      },
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A primary read returns 40 while an immediate replica read returns 120."
+      }
+    ],
+    "most_informative_action": "inspect_application_state"
+  },
+  {
+    "base_scenario_id": "state_003_orphaned_workflow",
+    "title": "Workflow step disagrees with job record",
+    "root_cause": "inconsistent_system_state",
+    "initial_evidence": {
+      "logs": [
+        "step finalize rejected job state=running",
+        "workflow engine state=completed"
+      ],
+      "error_message": "Job cannot be finalized",
+      "stack_trace": null,
+      "http_status": 409,
+      "configuration": {
+        "workflow": "document-import",
+        "state_ttl_seconds": 3600
+      },
+      "resource_usage": {
+        "cpu_percent": 26,
+        "memory_percent": 43
+      },
+      "service_health": {
+        "workflow-engine": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "The uploaded document filename contains spaces."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Completion event was acknowledged but the job record update is absent."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Workflow and job services are healthy."
+      },
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Workflow is completed at version 9; job record remains running at version 8."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Finalization succeeds after reconciling the job record."
+      }
+    ],
+    "most_informative_action": "inspect_application_state"
+  },
+  {
+    "base_scenario_id": "state_004_session_mismatch",
+    "title": "Session store and cookie versions disagree",
+    "root_cause": "inconsistent_system_state",
+    "initial_evidence": {
+      "logs": [
+        "session version mismatch cookie=12 store=13",
+        "cart update rejected"
+      ],
+      "error_message": "Shopping cart changed in another session",
+      "stack_trace": null,
+      "http_status": 409,
+      "configuration": {
+        "session_ttl_seconds": 1800,
+        "cookie_signing_version": 3
+      },
+      "resource_usage": {
+        "cpu_percent": 22,
+        "memory_percent": 40
+      },
+      "service_health": {
+        "cart-api": "healthy",
+        "session-store": "healthy"
+      }
+    },
+    "irrelevant_evidence": [
+      "A product in the cart changed price."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Rejected requests carry cookie session version 12."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Cart API and session store are available."
+      },
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Request succeeds after refreshing the session cookie."
+      }
+    ],
+    "most_informative_action": "inspect_application_state"
+  },
+  {
+    "base_scenario_id": "schema_002_missing_required_field",
+    "title": "Producer omits required currency field",
+    "root_cause": "data_schema_mismatch",
+    "initial_evidence": {
+      "logs": [
+        "invoice event rejected missing field currency",
+        "consumer retry scheduled"
+      ],
+      "error_message": "Invoice event could not be processed",
+      "stack_trace": null,
+      "http_status": null,
+      "configuration": {
+        "producer_contract": "invoice-3.0",
+        "consumer_contract": "invoice-2.4"
+      },
+      "resource_usage": {
+        "cpu_percent": 15,
+        "memory_percent": 37
+      },
+      "service_health": {
+        "producer": "healthy",
+        "consumer": "degraded"
+      }
+    },
+    "irrelevant_evidence": [
+      "The invoice memo is unusually long."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All rejected events omit currency."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer are running."
+      },
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Consumer requires currency, while producer 3.0 removed it without a default."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Adding currency makes the same event pass validation."
+      }
+    ],
+    "most_informative_action": "validate_payload_schema"
+  },
+  {
+    "base_scenario_id": "schema_003_timestamp_format",
+    "title": "Timestamp format changes to epoch milliseconds",
+    "root_cause": "data_schema_mismatch",
+    "initial_evidence": {
+      "logs": [
+        "parser expected RFC3339 at field created_at",
+        "received numeric token"
+      ],
+      "error_message": "Event timestamp could not be parsed",
+      "stack_trace": null,
+      "http_status": null,
+      "configuration": {
+        "consumer_contract": "events-5.1",
+        "producer_contract": "events-5.2"
+      },
+      "resource_usage": {
+        "cpu_percent": 14,
+        "memory_percent": 34
+      },
+      "service_health": {
+        "event-consumer": "degraded"
+      }
+    },
+    "irrelevant_evidence": [
+      "Event payload includes an optional debug tag."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Parser errors point to numeric created_at values."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "All event infrastructure is online."
+      },
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "RFC3339 input succeeds while numeric input fails."
+      }
+    ],
+    "most_informative_action": "validate_payload_schema"
+  },
+  {
+    "base_scenario_id": "schema_004_enum_version",
+    "title": "Consumer does not recognize new order status",
+    "root_cause": "data_schema_mismatch",
+    "initial_evidence": {
+      "logs": [
+        "unknown enum value partially_refunded for order_status",
+        "message moved to dead letter queue"
+      ],
+      "error_message": "Order event contains an unsupported value",
+      "stack_trace": null,
+      "http_status": null,
+      "configuration": {
+        "consumer_contract": "orders-1.8",
+        "producer_contract": "orders-2.0"
+      },
+      "resource_usage": {
+        "cpu_percent": 19,
+        "memory_percent": 38
+      },
+      "service_health": {
+        "producer": "healthy",
+        "consumer": "degraded"
+      }
+    },
+    "irrelevant_evidence": [
+      "The order contains a promotional discount."
+    ],
+    "actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All rejected messages use the newly introduced status."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer processes are available."
+      },
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A legacy status succeeds and partially_refunded is rejected."
+      }
+    ],
+    "most_informative_action": "validate_payload_schema"
+  }
+]

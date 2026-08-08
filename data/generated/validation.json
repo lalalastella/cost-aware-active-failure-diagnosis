@@ -1,0 +1,3343 @@
+[
+  {
+    "incident_id": "dependency_002_database_readonly__v07",
+    "base_scenario_id": "dependency_002_database_readonly",
+    "root_cause": "external_dependency_failure",
+    "logs": [
+      "database error cannot execute INSERT in a read-only transaction",
+      "write queue growing"
+    ],
+    "error_message": "Updates cannot be saved",
+    "stack_trace": null,
+    "http_status": 503,
+    "configuration": {
+      "database_role": "primary",
+      "connection_mode": "read-write"
+    },
+    "resource_usage": {
+      "cpu_percent": 25,
+      "memory_percent": 44
+    },
+    "service_health": {
+      "app": "healthy",
+      "database": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A controlled read succeeds and a controlled write is rejected by the database."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The application points to the documented primary endpoint."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All reads succeed while writes receive read-only errors."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Managed database reports a failover in progress and read-only primary."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A controlled read succeeds and a controlled write is rejected by the database.",
+      "validate_configuration": "The application points to the documented primary endpoint.",
+      "inspect_recent_logs": "All reads succeed while writes receive read-only errors.",
+      "check_service_health": "Managed database reports a failover in progress and read-only primary."
+    },
+    "irrelevant_evidence": [
+      "A read replica lag alert resolved earlier.",
+      "A non-critical metrics label was missing."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "resource_002_disk_full__v08",
+    "base_scenario_id": "resource_002_disk_full",
+    "root_cause": "resource_exhaustion",
+    "logs": [
+      "write failed errno=28 no space left on device",
+      "audit batch paused"
+    ],
+    "error_message": "Audit records cannot be persisted",
+    "stack_trace": null,
+    "http_status": 507,
+    "configuration": {
+      "log_retention_days": 30,
+      "volume_gb": 21
+    },
+    "resource_usage": {
+      "cpu_percent": 17,
+      "memory_percent": 37,
+      "disk_percent": 100
+    },
+    "service_health": {},
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Writes fail with errno 28 across multiple files."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "The audit volume has zero free blocks; old logs occupy 92 percent."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A small write fails before content validation."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Retention is set to 30 days instead of the standard 7."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "Writes fail with errno 28 across multiple files.",
+      "inspect_resource_usage": "The audit volume has zero free blocks; old logs occupy 92 percent.",
+      "replay_request": "A small write fails before content validation.",
+      "validate_configuration": "Retention is set to 30 days instead of the standard 7."
+    },
+    "irrelevant_evidence": [
+      "A malformed audit record was skipped.",
+      "Log rotation completed during the previous hour."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "dependency_002_database_readonly__v04",
+    "base_scenario_id": "dependency_002_database_readonly",
+    "root_cause": "external_dependency_failure",
+    "logs": [
+      "database error cannot execute INSERT in a read-only transaction",
+      "write queue growing"
+    ],
+    "error_message": "Updates cannot be saved",
+    "stack_trace": null,
+    "http_status": 503,
+    "configuration": {},
+    "resource_usage": {
+      "cpu_percent": 25,
+      "memory_percent": 48
+    },
+    "service_health": {
+      "app": "healthy",
+      "database": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A controlled read succeeds and a controlled write is rejected by the database."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Managed database reports a failover in progress and read-only primary."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All reads succeed while writes receive read-only errors."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The application points to the documented primary endpoint."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A controlled read succeeds and a controlled write is rejected by the database.",
+      "check_service_health": "Managed database reports a failover in progress and read-only primary.",
+      "inspect_recent_logs": "All reads succeed while writes receive read-only errors.",
+      "validate_configuration": "The application points to the documented primary endpoint."
+    },
+    "irrelevant_evidence": [
+      "A read replica lag alert resolved earlier."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "state_001_stale_order_cache__v05",
+    "base_scenario_id": "state_001_stale_order_cache",
+    "root_cause": "inconsistent_system_state",
+    "logs": [
+      "transition declined current=pending requested=refund",
+      "database order status=paid"
+    ],
+    "error_message": "Refund cannot be started from the current order status",
+    "stack_trace": "RefundService.start -> OrderStateMachine.transition",
+    "http_status": 409,
+    "configuration": {
+      "order_cache_ttl_seconds": 917
+    },
+    "resource_usage": {
+      "cpu_percent": 32,
+      "memory_percent": 48
+    },
+    "service_health": {
+      "orders-api": "healthy",
+      "order-cache": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The refund service reads pending while the payment event records a paid transition."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "All involved services and cache nodes are reachable."
+      },
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "The refund service reads pending while the payment event records a paid transition.",
+      "check_service_health": "All involved services and cache nodes are reachable.",
+      "inspect_application_state": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+      "replay_request": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+    },
+    "irrelevant_evidence": [
+      "The customer updated their shipping address after payment.",
+      "A routine health probe retried once."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "resource_002_disk_full__v10",
+    "base_scenario_id": "resource_002_disk_full",
+    "root_cause": "resource_exhaustion",
+    "logs": [
+      "write failed errno=28 no space left on device",
+      "audit batch paused"
+    ],
+    "error_message": "Audit records cannot be persisted",
+    "stack_trace": null,
+    "http_status": 507,
+    "configuration": {
+      "log_retention_days": 31,
+      "volume_gb": 20
+    },
+    "resource_usage": {
+      "cpu_percent": 17,
+      "memory_percent": 38,
+      "disk_percent": 107
+    },
+    "service_health": {
+      "audit-api": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Writes fail with errno 28 across multiple files."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Retention is set to 30 days instead of the standard 7."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "The audit volume has zero free blocks; old logs occupy 92 percent."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A small write fails before content validation."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "Writes fail with errno 28 across multiple files.",
+      "validate_configuration": "Retention is set to 30 days instead of the standard 7.",
+      "inspect_resource_usage": "The audit volume has zero free blocks; old logs occupy 92 percent.",
+      "replay_request": "A small write fails before content validation."
+    },
+    "irrelevant_evidence": [
+      "A malformed audit record was skipped.",
+      "Telemetry export was delayed briefly."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "state_001_stale_order_cache__v07",
+    "base_scenario_id": "state_001_stale_order_cache",
+    "root_cause": "inconsistent_system_state",
+    "logs": [
+      "transition rejected current=pending requested=refund",
+      "database order status=paid"
+    ],
+    "error_message": "Refund cannot be started from the current order status",
+    "stack_trace": "RefundService.start -> OrderStateMachine.transition",
+    "http_status": 409,
+    "configuration": {
+      "order_cache_ttl_seconds": 943
+    },
+    "resource_usage": {
+      "cpu_percent": 33,
+      "memory_percent": 47
+    },
+    "service_health": {
+      "orders-api": "healthy",
+      "order-cache": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+      },
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The refund service reads pending while the payment event records a paid transition."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "All involved services and cache nodes are reachable."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "Refund succeeds after cache invalidation and fails while the stale entry remains.",
+      "inspect_application_state": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+      "inspect_recent_logs": "The refund service reads pending while the payment event records a paid transition.",
+      "check_service_health": "All involved services and cache nodes are reachable."
+    },
+    "irrelevant_evidence": [
+      "The customer updated their shipping address after payment.",
+      "The tracing sampler reduced its collection rate."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "schema_004_enum_version__v00",
+    "base_scenario_id": "schema_004_enum_version",
+    "root_cause": "data_schema_mismatch",
+    "logs": [
+      "unknown enum value partially_refunded for order_status",
+      "message moved to dead letter queue"
+    ],
+    "error_message": "Order event contains an unsupported value",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {
+      "consumer_contract": "orders-1.8",
+      "producer_contract": "orders-2.0"
+    },
+    "resource_usage": {
+      "cpu_percent": 19,
+      "memory_percent": 40
+    },
+    "service_health": {
+      "producer": "healthy",
+      "consumer": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A legacy status succeeds and partially_refunded is rejected."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All rejected messages use the newly introduced status."
+      },
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer processes are available."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A legacy status succeeds and partially_refunded is rejected.",
+      "inspect_recent_logs": "All rejected messages use the newly introduced status.",
+      "validate_payload_schema": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+      "check_service_health": "Producer, broker, and consumer processes are available."
+    },
+    "irrelevant_evidence": [
+      "The order contains a promotional discount.",
+      "Log rotation completed during the previous hour."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "resource_002_disk_full__v00",
+    "base_scenario_id": "resource_002_disk_full",
+    "root_cause": "resource_exhaustion",
+    "logs": [
+      "audit batch paused",
+      "write failed errno=28 no space left on device"
+    ],
+    "error_message": "Audit records cannot be persisted",
+    "stack_trace": null,
+    "http_status": 507,
+    "configuration": {
+      "log_retention_days": 30,
+      "volume_gb": 19
+    },
+    "resource_usage": {
+      "cpu_percent": 18,
+      "memory_percent": 37,
+      "disk_percent": 97
+    },
+    "service_health": {
+      "audit-api": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Writes fail with errno 28 across multiple files."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A small write fails before content validation."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Retention is set to 30 days instead of the standard 7."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "The audit volume has zero free blocks; old logs occupy 92 percent."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "Writes fail with errno 28 across multiple files.",
+      "replay_request": "A small write fails before content validation.",
+      "validate_configuration": "Retention is set to 30 days instead of the standard 7.",
+      "inspect_resource_usage": "The audit volume has zero free blocks; old logs occupy 92 percent."
+    },
+    "irrelevant_evidence": [
+      "A malformed audit record was skipped."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "schema_004_enum_version__v09",
+    "base_scenario_id": "schema_004_enum_version",
+    "root_cause": "data_schema_mismatch",
+    "logs": [
+      "unknown enum value partially_refunded for order_status",
+      "message moved to dead letter queue"
+    ],
+    "error_message": "Order event contains an unsupported value",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {
+      "consumer_contract": "orders-1.8",
+      "producer_contract": "orders-2.0"
+    },
+    "resource_usage": {
+      "cpu_percent": 18,
+      "memory_percent": 36
+    },
+    "service_health": {
+      "producer": "healthy",
+      "consumer": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer processes are available."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All rejected messages use the newly introduced status."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A legacy status succeeds and partially_refunded is rejected."
+      }
+    ],
+    "action_outcomes": {
+      "validate_payload_schema": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+      "check_service_health": "Producer, broker, and consumer processes are available.",
+      "inspect_recent_logs": "All rejected messages use the newly introduced status.",
+      "replay_request": "A legacy status succeeds and partially_refunded is rejected."
+    },
+    "irrelevant_evidence": [
+      "The order contains a promotional discount.",
+      "A routine health probe retried once."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "config_004_bad_pool_size__v07",
+    "base_scenario_id": "config_004_bad_pool_size",
+    "root_cause": "configuration_error",
+    "logs": [
+      "database client initialized max_pool_size=0",
+      "no connection available"
+    ],
+    "error_message": "Database operation could not start",
+    "stack_trace": null,
+    "http_status": 500,
+    "configuration": {
+      "database_pool_size": 0,
+      "environment": "test"
+    },
+    "resource_usage": {
+      "cpu_percent": 13,
+      "memory_percent": 31
+    },
+    "service_health": {
+      "database": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "An empty environment variable was parsed as pool size zero."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Direct database connectivity succeeds."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database accepts connections from other clients."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "No connection attempts are emitted after client initialization."
+      }
+    ],
+    "action_outcomes": {
+      "validate_configuration": "An empty environment variable was parsed as pool size zero.",
+      "test_connectivity": "Direct database connectivity succeeds.",
+      "check_service_health": "Database accepts connections from other clients.",
+      "inspect_recent_logs": "No connection attempts are emitted after client initialization."
+    },
+    "irrelevant_evidence": [
+      "The database certificate expires next month."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "schema_004_enum_version__v06",
+    "base_scenario_id": "schema_004_enum_version",
+    "root_cause": "data_schema_mismatch",
+    "logs": [
+      "message moved to dead letter queue",
+      "unknown enum value partially_refunded for order_status"
+    ],
+    "error_message": "Order event contains an unsupported value",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {
+      "consumer_contract": "orders-1.8",
+      "producer_contract": "orders-2.0"
+    },
+    "resource_usage": {},
+    "service_health": {
+      "producer": "healthy",
+      "consumer": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer processes are available."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A legacy status succeeds and partially_refunded is rejected."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All rejected messages use the newly introduced status."
+      }
+    ],
+    "action_outcomes": {
+      "validate_payload_schema": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+      "check_service_health": "Producer, broker, and consumer processes are available.",
+      "replay_request": "A legacy status succeeds and partially_refunded is rejected.",
+      "inspect_recent_logs": "All rejected messages use the newly introduced status."
+    },
+    "irrelevant_evidence": [
+      "The order contains a promotional discount.",
+      "Log rotation completed during the previous hour."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "state_001_stale_order_cache__v11",
+    "base_scenario_id": "state_001_stale_order_cache",
+    "root_cause": "inconsistent_system_state",
+    "logs": [
+      "transition rejected current=pending requested=refund",
+      "database order status=paid"
+    ],
+    "error_message": "Refund cannot be started from the current order status",
+    "stack_trace": "RefundService.start -> OrderStateMachine.transition",
+    "http_status": 409,
+    "configuration": {
+      "order_cache_ttl_seconds": 930
+    },
+    "resource_usage": {
+      "cpu_percent": 37,
+      "memory_percent": 50
+    },
+    "service_health": {
+      "orders-api": "healthy",
+      "order-cache": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The refund service reads pending while the payment event records a paid transition."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "All involved services and cache nodes are reachable."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+      },
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "The refund service reads pending while the payment event records a paid transition.",
+      "check_service_health": "All involved services and cache nodes are reachable.",
+      "replay_request": "Refund succeeds after cache invalidation and fails while the stale entry remains.",
+      "inspect_application_state": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+    },
+    "irrelevant_evidence": [
+      "The customer updated their shipping address after payment.",
+      "A routine health probe retried once."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "dependency_002_database_readonly__v02",
+    "base_scenario_id": "dependency_002_database_readonly",
+    "root_cause": "external_dependency_failure",
+    "logs": [
+      "database error cannot execute INSERT in a read-only transaction",
+      "write queue growing"
+    ],
+    "error_message": "Updates cannot be saved",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {
+      "database_role": "primary",
+      "connection_mode": "read-write"
+    },
+    "resource_usage": {
+      "cpu_percent": 23,
+      "memory_percent": 42
+    },
+    "service_health": {
+      "app": "healthy",
+      "database": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Managed database reports a failover in progress and read-only primary."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All reads succeed while writes receive read-only errors."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A controlled read succeeds and a controlled write is rejected by the database."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The application points to the documented primary endpoint."
+      }
+    ],
+    "action_outcomes": {
+      "check_service_health": "Managed database reports a failover in progress and read-only primary.",
+      "inspect_recent_logs": "All reads succeed while writes receive read-only errors.",
+      "replay_request": "A controlled read succeeds and a controlled write is rejected by the database.",
+      "validate_configuration": "The application points to the documented primary endpoint."
+    },
+    "irrelevant_evidence": [
+      "A read replica lag alert resolved earlier.",
+      "Log rotation completed during the previous hour."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "dependency_002_database_readonly__v05",
+    "base_scenario_id": "dependency_002_database_readonly",
+    "root_cause": "external_dependency_failure",
+    "logs": [
+      "database failure cannot execute INSERT in a read-only transaction",
+      "write queue growing"
+    ],
+    "error_message": "Updates cannot be saved",
+    "stack_trace": null,
+    "http_status": 503,
+    "configuration": {
+      "database_role": "primary",
+      "connection_mode": "read-write"
+    },
+    "resource_usage": {
+      "cpu_percent": 24,
+      "memory_percent": 45
+    },
+    "service_health": {
+      "app": "healthy",
+      "database": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A controlled read succeeds and a controlled write is rejected by the database."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The application points to the documented primary endpoint."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All reads succeed while writes receive read-only errors."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Managed database reports a failover in progress and read-only primary."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A controlled read succeeds and a controlled write is rejected by the database.",
+      "validate_configuration": "The application points to the documented primary endpoint.",
+      "inspect_recent_logs": "All reads succeed while writes receive read-only errors.",
+      "check_service_health": "Managed database reports a failover in progress and read-only primary."
+    },
+    "irrelevant_evidence": [
+      "A read replica lag alert resolved earlier."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "schema_004_enum_version__v04",
+    "base_scenario_id": "schema_004_enum_version",
+    "root_cause": "data_schema_mismatch",
+    "logs": [
+      "message moved to dead letter queue",
+      "unknown enum value partially_refunded for order_status"
+    ],
+    "error_message": "Order event contains an unsupported value",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {},
+    "resource_usage": {
+      "cpu_percent": 18,
+      "memory_percent": 35
+    },
+    "service_health": {
+      "producer": "healthy",
+      "consumer": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A legacy status succeeds and partially_refunded is rejected."
+      },
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All rejected messages use the newly introduced status."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer processes are available."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A legacy status succeeds and partially_refunded is declined.",
+      "validate_payload_schema": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+      "inspect_recent_logs": "All declined messages use the newly introduced status.",
+      "check_service_health": "Producer, broker, and consumer processes are available."
+    },
+    "irrelevant_evidence": [
+      "The order contains a promotional discount.",
+      "A routine health probe retried once."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "config_004_bad_pool_size__v04",
+    "base_scenario_id": "config_004_bad_pool_size",
+    "root_cause": "configuration_error",
+    "logs": [
+      "database client initialized max_pool_size=0",
+      "no connection available"
+    ],
+    "error_message": "Database operation could not start",
+    "stack_trace": null,
+    "http_status": 500,
+    "configuration": {},
+    "resource_usage": {
+      "cpu_percent": 13,
+      "memory_percent": 31
+    },
+    "service_health": {
+      "database": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "No connection attempts are emitted after client initialization."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "An empty environment variable was parsed as pool size zero."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database accepts connections from other clients."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Direct database connectivity succeeds."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "No connection attempts are emitted after client initialization.",
+      "validate_configuration": "An empty environment variable was parsed as pool size zero.",
+      "check_service_health": "Database accepts connections from other clients.",
+      "test_connectivity": "Direct database connectivity succeeds."
+    },
+    "irrelevant_evidence": [
+      "The database certificate expires next month.",
+      "A routine health probe retried once."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "schema_004_enum_version__v01",
+    "base_scenario_id": "schema_004_enum_version",
+    "root_cause": "data_schema_mismatch",
+    "logs": [
+      "message moved to dead letter queue",
+      "unknown enum value partially_refunded for order_status"
+    ],
+    "error_message": "Order event contains an unsupported value",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {
+      "consumer_contract": "orders-1.8",
+      "producer_contract": "orders-2.0"
+    },
+    "resource_usage": {
+      "cpu_percent": 20,
+      "memory_percent": 40
+    },
+    "service_health": {
+      "producer": "healthy",
+      "consumer": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A legacy status succeeds and partially_refunded is rejected."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All rejected messages use the newly introduced status."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer processes are available."
+      },
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A legacy status succeeds and partially_refunded is declined.",
+      "inspect_recent_logs": "All rejected messages use the newly introduced status.",
+      "check_service_health": "Producer, broker, and consumer processes are available.",
+      "validate_payload_schema": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+    },
+    "irrelevant_evidence": [
+      "The order contains a promotional discount.",
+      "Log rotation completed during the previous hour."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "schema_004_enum_version__v07",
+    "base_scenario_id": "schema_004_enum_version",
+    "root_cause": "data_schema_mismatch",
+    "logs": [
+      "unknown enum value partially_refunded for order_status",
+      "message moved to dead letter queue"
+    ],
+    "error_message": "Order event contains an unsupported value",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {
+      "consumer_contract": "orders-1.8",
+      "producer_contract": "orders-2.0"
+    },
+    "resource_usage": {
+      "cpu_percent": 21,
+      "memory_percent": 37
+    },
+    "service_health": {
+      "producer": "healthy",
+      "consumer": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A legacy status succeeds and partially_refunded is rejected."
+      },
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer processes are available."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All rejected messages use the newly introduced status."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A legacy status succeeds and partially_refunded is declined.",
+      "validate_payload_schema": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+      "check_service_health": "Producer, broker, and consumer processes are available.",
+      "inspect_recent_logs": "All declined messages use the newly introduced status."
+    },
+    "irrelevant_evidence": [
+      "The order contains a promotional discount."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "config_004_bad_pool_size__v01",
+    "base_scenario_id": "config_004_bad_pool_size",
+    "root_cause": "configuration_error",
+    "logs": [
+      "database client initialized max_pool_size=0",
+      "no connection available"
+    ],
+    "error_message": "Database operation could not start",
+    "stack_trace": null,
+    "http_status": 500,
+    "configuration": {
+      "database_pool_size": 0,
+      "environment": "test"
+    },
+    "resource_usage": {
+      "cpu_percent": 12,
+      "memory_percent": 31
+    },
+    "service_health": {
+      "database": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "An empty environment variable was parsed as pool size zero."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database accepts connections from other clients."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Direct database connectivity succeeds."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "No connection attempts are emitted after client initialization."
+      }
+    ],
+    "action_outcomes": {
+      "validate_configuration": "An empty environment variable was parsed as pool size zero.",
+      "check_service_health": "Database accepts connections from other clients.",
+      "test_connectivity": "Direct database connectivity succeeds.",
+      "inspect_recent_logs": "No connection attempts are emitted after client initialization."
+    },
+    "irrelevant_evidence": [
+      "The database certificate expires next month.",
+      "The tracing sampler reduced its collection rate."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "config_004_bad_pool_size__v02",
+    "base_scenario_id": "config_004_bad_pool_size",
+    "root_cause": "configuration_error",
+    "logs": [
+      "database client initialized max_pool_size=0",
+      "no connection available"
+    ],
+    "error_message": "Database operation could not start",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {
+      "database_pool_size": 0,
+      "environment": "test"
+    },
+    "resource_usage": {
+      "cpu_percent": 12,
+      "memory_percent": 32
+    },
+    "service_health": {
+      "database": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database accepts connections from other clients."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "An empty environment variable was parsed as pool size zero."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Direct database connectivity succeeds."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "No connection attempts are emitted after client initialization."
+      }
+    ],
+    "action_outcomes": {
+      "check_service_health": "Database accepts connections from other clients.",
+      "validate_configuration": "An empty environment variable was parsed as pool size zero.",
+      "test_connectivity": "Direct database connectivity succeeds.",
+      "inspect_recent_logs": "No connection attempts are emitted after client initialization."
+    },
+    "irrelevant_evidence": [
+      "The database certificate expires next month.",
+      "A routine health probe retried once."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "dependency_002_database_readonly__v00",
+    "base_scenario_id": "dependency_002_database_readonly",
+    "root_cause": "external_dependency_failure",
+    "logs": [
+      "database failure cannot execute INSERT in a read-only transaction",
+      "write queue growing"
+    ],
+    "error_message": "Updates cannot be saved",
+    "stack_trace": null,
+    "http_status": 503,
+    "configuration": {
+      "database_role": "primary",
+      "connection_mode": "read-write"
+    },
+    "resource_usage": {
+      "cpu_percent": 24,
+      "memory_percent": 43
+    },
+    "service_health": {
+      "app": "healthy",
+      "database": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All reads succeed while writes receive read-only errors."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A controlled read succeeds and a controlled write is rejected by the database."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Managed database reports a failover in progress and read-only primary."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The application points to the documented primary endpoint."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "All reads succeed while writes receive read-only errors.",
+      "replay_request": "A controlled read succeeds and a controlled write is rejected by the database.",
+      "check_service_health": "Managed database reports a failover in progress and read-only primary.",
+      "validate_configuration": "The application points to the documented primary endpoint."
+    },
+    "irrelevant_evidence": [
+      "A read replica lag alert resolved earlier.",
+      "A routine health probe retried once."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "config_004_bad_pool_size__v03",
+    "base_scenario_id": "config_004_bad_pool_size",
+    "root_cause": "configuration_error",
+    "logs": [
+      "database client initialized max_pool_size=0",
+      "no connection available"
+    ],
+    "error_message": "Database operation could not start",
+    "stack_trace": null,
+    "http_status": 500,
+    "configuration": {
+      "database_pool_size": 0,
+      "environment": "test"
+    },
+    "resource_usage": {
+      "cpu_percent": 12,
+      "memory_percent": 31
+    },
+    "service_health": {
+      "database": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Direct database connectivity succeeds."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "An empty environment variable was parsed as pool size zero."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database accepts connections from other clients."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "No connection attempts are emitted after client initialization."
+      }
+    ],
+    "action_outcomes": {
+      "test_connectivity": "Direct database connectivity succeeds.",
+      "validate_configuration": "An empty environment variable was parsed as pool size zero.",
+      "check_service_health": "Database accepts connections from other clients.",
+      "inspect_recent_logs": "No connection attempts are emitted after client initialization."
+    },
+    "irrelevant_evidence": [
+      "The database certificate expires next month.",
+      "A routine health probe retried once."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "resource_002_disk_full__v04",
+    "base_scenario_id": "resource_002_disk_full",
+    "root_cause": "resource_exhaustion",
+    "logs": [
+      "write failed errno=28 no space left on device",
+      "audit batch paused"
+    ],
+    "error_message": "Audit records cannot be persisted",
+    "stack_trace": null,
+    "http_status": 507,
+    "configuration": {},
+    "resource_usage": {
+      "cpu_percent": 18,
+      "memory_percent": 35,
+      "disk_percent": 94
+    },
+    "service_health": {
+      "audit-api": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Writes fail with errno 28 across multiple files."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A small write fails before content validation."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "The audit volume has zero free blocks; old logs occupy 92 percent."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Retention is set to 30 days instead of the standard 7."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "Writes fail with errno 28 across multiple files.",
+      "replay_request": "A small write fails before content validation.",
+      "inspect_resource_usage": "The audit volume has zero free blocks; old logs occupy 92 percent.",
+      "validate_configuration": "Retention is set to 30 days instead of the standard 7."
+    },
+    "irrelevant_evidence": [
+      "A malformed audit record was skipped.",
+      "A non-critical metrics label was missing."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "dependency_002_database_readonly__v09",
+    "base_scenario_id": "dependency_002_database_readonly",
+    "root_cause": "external_dependency_failure",
+    "logs": [
+      "database error cannot execute INSERT in a read-only transaction",
+      "write queue growing"
+    ],
+    "error_message": "Updates cannot be saved",
+    "stack_trace": null,
+    "http_status": 503,
+    "configuration": {
+      "database_role": "primary",
+      "connection_mode": "read-write"
+    },
+    "resource_usage": {
+      "cpu_percent": 24,
+      "memory_percent": 43
+    },
+    "service_health": {
+      "app": "healthy",
+      "database": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All reads succeed while writes receive read-only errors."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Managed database reports a failover in progress and read-only primary."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A controlled read succeeds and a controlled write is rejected by the database."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The application points to the documented primary endpoint."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "All reads succeed while writes receive read-only errors.",
+      "check_service_health": "Managed database reports a failover in progress and read-only primary.",
+      "replay_request": "A controlled read succeeds and a controlled write is rejected by the database.",
+      "validate_configuration": "The application points to the documented primary endpoint."
+    },
+    "irrelevant_evidence": [
+      "A read replica lag alert resolved earlier.",
+      "The tracing sampler reduced its collection rate."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "resource_002_disk_full__v11",
+    "base_scenario_id": "resource_002_disk_full",
+    "root_cause": "resource_exhaustion",
+    "logs": [
+      "write failed errno=28 no space left on device",
+      "audit batch paused"
+    ],
+    "error_message": "Audit records cannot be persisted",
+    "stack_trace": null,
+    "http_status": 507,
+    "configuration": {
+      "log_retention_days": 28,
+      "volume_gb": 18
+    },
+    "resource_usage": {
+      "cpu_percent": 16,
+      "memory_percent": 37,
+      "disk_percent": 97
+    },
+    "service_health": {
+      "audit-api": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Writes fail with errno 28 across multiple files."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A small write fails before content validation."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "The audit volume has zero free blocks; old logs occupy 92 percent."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Retention is set to 30 days instead of the standard 7."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "Writes fail with errno 28 across multiple files.",
+      "replay_request": "A small write fails before content validation.",
+      "inspect_resource_usage": "The audit volume has zero free blocks; old logs occupy 92 percent.",
+      "validate_configuration": "Retention is set to 30 days instead of the standard 7."
+    },
+    "irrelevant_evidence": [
+      "A malformed audit record was skipped.",
+      "A non-critical metrics label was missing."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "config_004_bad_pool_size__v11",
+    "base_scenario_id": "config_004_bad_pool_size",
+    "root_cause": "configuration_error",
+    "logs": [
+      "database client initialized max_pool_size=0",
+      "no connection available"
+    ],
+    "error_message": "Database operation could not start",
+    "stack_trace": null,
+    "http_status": 500,
+    "configuration": {
+      "database_pool_size": 0,
+      "environment": "test"
+    },
+    "resource_usage": {
+      "cpu_percent": 13,
+      "memory_percent": 28
+    },
+    "service_health": {
+      "database": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database accepts connections from other clients."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "An empty environment variable was parsed as pool size zero."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "No connection attempts are emitted after client initialization."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Direct database connectivity succeeds."
+      }
+    ],
+    "action_outcomes": {
+      "check_service_health": "Database accepts connections from other clients.",
+      "validate_configuration": "An empty environment variable was parsed as pool size zero.",
+      "inspect_recent_logs": "No connection attempts are emitted after client initialization.",
+      "test_connectivity": "Direct database connectivity succeeds."
+    },
+    "irrelevant_evidence": [
+      "The database certificate expires next month.",
+      "The tracing sampler reduced its collection rate."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "schema_004_enum_version__v08",
+    "base_scenario_id": "schema_004_enum_version",
+    "root_cause": "data_schema_mismatch",
+    "logs": [
+      "unknown enum value partially_refunded for order_status",
+      "message moved to dead letter queue"
+    ],
+    "error_message": "Order event contains an unsupported value",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {
+      "consumer_contract": "orders-1.8",
+      "producer_contract": "orders-2.0"
+    },
+    "resource_usage": {
+      "cpu_percent": 18,
+      "memory_percent": 39
+    },
+    "service_health": {},
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All rejected messages use the newly introduced status."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer processes are available."
+      },
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A legacy status succeeds and partially_refunded is rejected."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "All rejected messages use the newly introduced status.",
+      "check_service_health": "Producer, broker, and consumer processes are available.",
+      "validate_payload_schema": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+      "replay_request": "A legacy status succeeds and partially_refunded is rejected."
+    },
+    "irrelevant_evidence": [
+      "The order contains a promotional discount.",
+      "Telemetry export was delayed briefly."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "config_004_bad_pool_size__v00",
+    "base_scenario_id": "config_004_bad_pool_size",
+    "root_cause": "configuration_error",
+    "logs": [
+      "database client initialized max_pool_size=0",
+      "no connection available"
+    ],
+    "error_message": "Database operation could not start",
+    "stack_trace": null,
+    "http_status": 500,
+    "configuration": {
+      "database_pool_size": 0,
+      "environment": "test"
+    },
+    "resource_usage": {
+      "cpu_percent": 13,
+      "memory_percent": 29
+    },
+    "service_health": {
+      "database": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Direct database connectivity succeeds."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database accepts connections from other clients."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "An empty environment variable was parsed as pool size zero."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "No connection attempts are emitted after client initialization."
+      }
+    ],
+    "action_outcomes": {
+      "test_connectivity": "Direct database connectivity succeeds.",
+      "check_service_health": "Database accepts connections from other clients.",
+      "validate_configuration": "An empty environment variable was parsed as pool size zero.",
+      "inspect_recent_logs": "No connection attempts are emitted after client initialization."
+    },
+    "irrelevant_evidence": [
+      "The database certificate expires next month.",
+      "Log rotation completed during the previous hour."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "resource_002_disk_full__v02",
+    "base_scenario_id": "resource_002_disk_full",
+    "root_cause": "resource_exhaustion",
+    "logs": [
+      "write did not succeed errno=28 no space left on device",
+      "audit batch paused"
+    ],
+    "error_message": "Audit records cannot be persisted",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {
+      "log_retention_days": 28,
+      "volume_gb": 19
+    },
+    "resource_usage": {
+      "cpu_percent": 17,
+      "memory_percent": 39,
+      "disk_percent": 101
+    },
+    "service_health": {
+      "audit-api": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A small write fails before content validation."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Retention is set to 30 days instead of the standard 7."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Writes fail with errno 28 across multiple files."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "The audit volume has zero free blocks; old logs occupy 92 percent."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A small write fails before content validation.",
+      "validate_configuration": "Retention is set to 30 days instead of the standard 7.",
+      "inspect_recent_logs": "Writes fail with errno 28 across multiple files.",
+      "inspect_resource_usage": "The audit volume has zero free blocks; old logs occupy 92 percent."
+    },
+    "irrelevant_evidence": [
+      "A malformed audit record was skipped.",
+      "A routine health probe retried once."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "state_001_stale_order_cache__v09",
+    "base_scenario_id": "state_001_stale_order_cache",
+    "root_cause": "inconsistent_system_state",
+    "logs": [
+      "transition rejected current=pending requested=refund",
+      "database order status=paid"
+    ],
+    "error_message": "Refund cannot be started from the current order status",
+    "stack_trace": "RefundService.start -> OrderStateMachine.transition",
+    "http_status": 409,
+    "configuration": {
+      "order_cache_ttl_seconds": 830
+    },
+    "resource_usage": {
+      "cpu_percent": 34,
+      "memory_percent": 50
+    },
+    "service_health": {
+      "orders-api": "healthy",
+      "order-cache": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "All involved services and cache nodes are reachable."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+      },
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The refund service reads pending while the payment event records a paid transition."
+      }
+    ],
+    "action_outcomes": {
+      "check_service_health": "All involved services and cache nodes are reachable.",
+      "replay_request": "Refund succeeds after cache invalidation and fails while the stale entry remains.",
+      "inspect_application_state": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+      "inspect_recent_logs": "The refund service reads pending while the payment event records a paid transition."
+    },
+    "irrelevant_evidence": [
+      "The customer updated their shipping address after payment.",
+      "A non-critical metrics label was missing."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "config_004_bad_pool_size__v05",
+    "base_scenario_id": "config_004_bad_pool_size",
+    "root_cause": "configuration_error",
+    "logs": [
+      "database client initialized max_pool_size=0",
+      "no connection available"
+    ],
+    "error_message": "Database operation could not start",
+    "stack_trace": null,
+    "http_status": 500,
+    "configuration": {
+      "database_pool_size": 0,
+      "environment": "test"
+    },
+    "resource_usage": {
+      "cpu_percent": 12,
+      "memory_percent": 28
+    },
+    "service_health": {
+      "database": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database accepts connections from other clients."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "No connection attempts are emitted after client initialization."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Direct database connectivity succeeds."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "An empty environment variable was parsed as pool size zero."
+      }
+    ],
+    "action_outcomes": {
+      "check_service_health": "Database accepts connections from other clients.",
+      "inspect_recent_logs": "No connection attempts are emitted after client initialization.",
+      "test_connectivity": "Direct database connectivity succeeds.",
+      "validate_configuration": "An empty environment variable was parsed as pool size zero."
+    },
+    "irrelevant_evidence": [
+      "The database certificate expires next month."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "config_004_bad_pool_size__v10",
+    "base_scenario_id": "config_004_bad_pool_size",
+    "root_cause": "configuration_error",
+    "logs": [
+      "database client initialized max_pool_size=0",
+      "no connection available"
+    ],
+    "error_message": "Database operation could not start",
+    "stack_trace": null,
+    "http_status": 500,
+    "configuration": {
+      "database_pool_size": 0,
+      "environment": "test"
+    },
+    "resource_usage": {
+      "cpu_percent": 11,
+      "memory_percent": 31
+    },
+    "service_health": {
+      "database": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "No connection attempts are emitted after client initialization."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database accepts connections from other clients."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Direct database connectivity succeeds."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "An empty environment variable was parsed as pool size zero."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "No connection attempts are emitted after client initialization.",
+      "check_service_health": "Database accepts connections from other clients.",
+      "test_connectivity": "Direct database connectivity succeeds.",
+      "validate_configuration": "An empty environment variable was parsed as pool size zero."
+    },
+    "irrelevant_evidence": [
+      "The database certificate expires next month.",
+      "A routine health probe retried once."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "schema_004_enum_version__v10",
+    "base_scenario_id": "schema_004_enum_version",
+    "root_cause": "data_schema_mismatch",
+    "logs": [
+      "message moved to dead letter queue",
+      "unknown enum value partially_refunded for order_status"
+    ],
+    "error_message": "Order event contains an unsupported value",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {
+      "consumer_contract": "orders-1.8",
+      "producer_contract": "orders-2.0"
+    },
+    "resource_usage": {
+      "cpu_percent": 20,
+      "memory_percent": 35
+    },
+    "service_health": {
+      "producer": "healthy",
+      "consumer": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All rejected messages use the newly introduced status."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer processes are available."
+      },
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A legacy status succeeds and partially_refunded is rejected."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "All declined messages use the newly introduced status.",
+      "check_service_health": "Producer, broker, and consumer processes are available.",
+      "validate_payload_schema": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+      "replay_request": "A legacy status succeeds and partially_refunded is rejected."
+    },
+    "irrelevant_evidence": [
+      "The order contains a promotional discount."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "state_001_stale_order_cache__v02",
+    "base_scenario_id": "state_001_stale_order_cache",
+    "root_cause": "inconsistent_system_state",
+    "logs": [
+      "transition rejected current=pending requested=refund",
+      "database order status=paid"
+    ],
+    "error_message": "Refund cannot be started from the current order status",
+    "stack_trace": "RefundService.start -> OrderStateMachine.transition",
+    "http_status": null,
+    "configuration": {
+      "order_cache_ttl_seconds": 917
+    },
+    "resource_usage": {
+      "cpu_percent": 34,
+      "memory_percent": 46
+    },
+    "service_health": {
+      "orders-api": "healthy",
+      "order-cache": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "All involved services and cache nodes are reachable."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The refund service reads pending while the payment event records a paid transition."
+      },
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "Refund succeeds after cache invalidation and fails while the stale entry remains.",
+      "check_service_health": "All involved services and cache nodes are reachable.",
+      "inspect_recent_logs": "The refund service reads pending while the payment event records a paid transition.",
+      "inspect_application_state": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+    },
+    "irrelevant_evidence": [
+      "The customer updated their shipping address after payment.",
+      "The tracing sampler reduced its collection rate."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "resource_002_disk_full__v03",
+    "base_scenario_id": "resource_002_disk_full",
+    "root_cause": "resource_exhaustion",
+    "logs": [
+      "write failed errno=28 no space left on device",
+      "audit batch paused"
+    ],
+    "error_message": "Audit records cannot be persisted",
+    "stack_trace": null,
+    "http_status": 507,
+    "configuration": {
+      "log_retention_days": 30,
+      "volume_gb": 20
+    },
+    "resource_usage": {
+      "cpu_percent": 18,
+      "memory_percent": 36,
+      "disk_percent": 104
+    },
+    "service_health": {
+      "audit-api": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "The audit volume has zero free blocks; old logs occupy 92 percent."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A small write fails before content validation."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Writes fail with errno 28 across multiple files."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Retention is set to 30 days instead of the standard 7."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_resource_usage": "The audit volume has zero free blocks; old logs occupy 92 percent.",
+      "replay_request": "A small write fails before content validation.",
+      "inspect_recent_logs": "Writes fail with errno 28 across multiple files.",
+      "validate_configuration": "Retention is set to 30 days instead of the standard 7."
+    },
+    "irrelevant_evidence": [
+      "A malformed audit record was skipped.",
+      "A routine health probe retried once."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "schema_004_enum_version__v02",
+    "base_scenario_id": "schema_004_enum_version",
+    "root_cause": "data_schema_mismatch",
+    "logs": [
+      "unknown enum value partially_refunded for order_status",
+      "message moved to dead letter queue"
+    ],
+    "error_message": "Order event contains an unsupported value",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {
+      "consumer_contract": "orders-1.8",
+      "producer_contract": "orders-2.0"
+    },
+    "resource_usage": {
+      "cpu_percent": 20,
+      "memory_percent": 41
+    },
+    "service_health": {
+      "producer": "healthy",
+      "consumer": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All rejected messages use the newly introduced status."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A legacy status succeeds and partially_refunded is rejected."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer processes are available."
+      },
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "All declined messages use the newly introduced status.",
+      "replay_request": "A legacy status succeeds and partially_refunded is rejected.",
+      "check_service_health": "Producer, broker, and consumer processes are available.",
+      "validate_payload_schema": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+    },
+    "irrelevant_evidence": [
+      "The order contains a promotional discount.",
+      "Log rotation completed during the previous hour."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "schema_004_enum_version__v03",
+    "base_scenario_id": "schema_004_enum_version",
+    "root_cause": "data_schema_mismatch",
+    "logs": [
+      "message moved to dead letter queue",
+      "unknown enum value partially_refunded for order_status"
+    ],
+    "error_message": "Order event contains an unsupported value",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {
+      "consumer_contract": "orders-1.8",
+      "producer_contract": "orders-2.0"
+    },
+    "resource_usage": {
+      "cpu_percent": 20,
+      "memory_percent": 36
+    },
+    "service_health": {
+      "producer": "healthy",
+      "consumer": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A legacy status succeeds and partially_refunded is rejected."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer processes are available."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All rejected messages use the newly introduced status."
+      }
+    ],
+    "action_outcomes": {
+      "validate_payload_schema": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+      "replay_request": "A legacy status succeeds and partially_refunded is rejected.",
+      "check_service_health": "Producer, broker, and consumer processes are available.",
+      "inspect_recent_logs": "All rejected messages use the newly introduced status."
+    },
+    "irrelevant_evidence": [
+      "The order contains a promotional discount."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "resource_002_disk_full__v06",
+    "base_scenario_id": "resource_002_disk_full",
+    "root_cause": "resource_exhaustion",
+    "logs": [
+      "write failed errno=28 no space left on device",
+      "audit batch paused"
+    ],
+    "error_message": "Audit records cannot be persisted",
+    "stack_trace": null,
+    "http_status": 507,
+    "configuration": {
+      "log_retention_days": 28,
+      "volume_gb": 19
+    },
+    "resource_usage": {},
+    "service_health": {
+      "audit-api": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A small write fails before content validation."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Writes fail with errno 28 across multiple files."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Retention is set to 30 days instead of the standard 7."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "The audit volume has zero free blocks; old logs occupy 92 percent."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A small write fails before content validation.",
+      "inspect_recent_logs": "Writes fail with errno 28 across multiple files.",
+      "validate_configuration": "Retention is set to 30 days instead of the standard 7.",
+      "inspect_resource_usage": "The audit volume has zero free blocks; old logs occupy 92 percent."
+    },
+    "irrelevant_evidence": [
+      "A malformed audit record was skipped.",
+      "Log rotation completed during the previous hour."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "state_001_stale_order_cache__v01",
+    "base_scenario_id": "state_001_stale_order_cache",
+    "root_cause": "inconsistent_system_state",
+    "logs": [
+      "transition rejected current=pending requested=refund",
+      "database order status=paid"
+    ],
+    "error_message": "Refund cannot be started from the current order status",
+    "stack_trace": "RefundService.start -> OrderStateMachine.transition",
+    "http_status": 409,
+    "configuration": {
+      "order_cache_ttl_seconds": 947
+    },
+    "resource_usage": {
+      "cpu_percent": 37,
+      "memory_percent": 48
+    },
+    "service_health": {
+      "orders-api": "healthy",
+      "order-cache": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "All involved services and cache nodes are reachable."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The refund service reads pending while the payment event records a paid transition."
+      },
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "Refund succeeds after cache invalidation and fails while the stale entry remains.",
+      "check_service_health": "All involved services and cache nodes are reachable.",
+      "inspect_recent_logs": "The refund service reads pending while the payment event records a paid transition.",
+      "inspect_application_state": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+    },
+    "irrelevant_evidence": [
+      "The customer updated their shipping address after payment."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "dependency_002_database_readonly__v01",
+    "base_scenario_id": "dependency_002_database_readonly",
+    "root_cause": "external_dependency_failure",
+    "logs": [
+      "write queue growing",
+      "database error cannot execute INSERT in a read-only transaction"
+    ],
+    "error_message": "Updates cannot be saved",
+    "stack_trace": null,
+    "http_status": 503,
+    "configuration": {
+      "database_role": "primary",
+      "connection_mode": "read-write"
+    },
+    "resource_usage": {
+      "cpu_percent": 23,
+      "memory_percent": 45
+    },
+    "service_health": {
+      "app": "healthy",
+      "database": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A controlled read succeeds and a controlled write is rejected by the database."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Managed database reports a failover in progress and read-only primary."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All reads succeed while writes receive read-only errors."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The application points to the documented primary endpoint."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A controlled read succeeds and a controlled write is rejected by the database.",
+      "check_service_health": "Managed database reports a failover in progress and read-only primary.",
+      "inspect_recent_logs": "All reads succeed while writes receive read-only errors.",
+      "validate_configuration": "The application points to the documented primary endpoint."
+    },
+    "irrelevant_evidence": [
+      "A read replica lag alert resolved earlier.",
+      "Telemetry export was delayed briefly."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "resource_002_disk_full__v01",
+    "base_scenario_id": "resource_002_disk_full",
+    "root_cause": "resource_exhaustion",
+    "logs": [
+      "audit batch paused",
+      "write failed errno=28 no space left on device"
+    ],
+    "error_message": "Audit records cannot be persisted",
+    "stack_trace": null,
+    "http_status": 507,
+    "configuration": {
+      "log_retention_days": 28,
+      "volume_gb": 21
+    },
+    "resource_usage": {
+      "cpu_percent": 18,
+      "memory_percent": 34,
+      "disk_percent": 93
+    },
+    "service_health": {
+      "audit-api": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A small write fails before content validation."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "The audit volume has zero free blocks; old logs occupy 92 percent."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Writes fail with errno 28 across multiple files."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Retention is set to 30 days instead of the standard 7."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A small write fails before content validation.",
+      "inspect_resource_usage": "The audit volume has zero free blocks; old logs occupy 92 percent.",
+      "inspect_recent_logs": "Writes fail with errno 28 across multiple files.",
+      "validate_configuration": "Retention is set to 30 days instead of the standard 7."
+    },
+    "irrelevant_evidence": [
+      "A malformed audit record was skipped.",
+      "Log rotation completed during the previous hour."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "state_001_stale_order_cache__v03",
+    "base_scenario_id": "state_001_stale_order_cache",
+    "root_cause": "inconsistent_system_state",
+    "logs": [
+      "transition rejected current=pending requested=refund",
+      "database order status=paid"
+    ],
+    "error_message": "Refund cannot be started from the current order status",
+    "stack_trace": "RefundService.start -> OrderStateMachine.transition",
+    "http_status": 409,
+    "configuration": {
+      "order_cache_ttl_seconds": 883
+    },
+    "resource_usage": {
+      "cpu_percent": 36,
+      "memory_percent": 52
+    },
+    "service_health": {
+      "orders-api": "healthy",
+      "order-cache": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+      },
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The refund service reads pending while the payment event records a paid transition."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "All involved services and cache nodes are reachable."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "Refund succeeds after cache invalidation and fails while the stale entry remains.",
+      "inspect_application_state": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+      "inspect_recent_logs": "The refund service reads pending while the payment event records a paid transition.",
+      "check_service_health": "All involved services and cache nodes are reachable."
+    },
+    "irrelevant_evidence": [
+      "The customer updated their shipping address after payment.",
+      "Telemetry export was delayed briefly."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "state_001_stale_order_cache__v08",
+    "base_scenario_id": "state_001_stale_order_cache",
+    "root_cause": "inconsistent_system_state",
+    "logs": [
+      "transition rejected current=pending requested=refund",
+      "database order status=paid"
+    ],
+    "error_message": "Refund cannot be started from the current order status",
+    "stack_trace": "RefundService.start -> OrderStateMachine.transition",
+    "http_status": 409,
+    "configuration": {
+      "order_cache_ttl_seconds": 947
+    },
+    "resource_usage": {
+      "cpu_percent": 35,
+      "memory_percent": 48
+    },
+    "service_health": {},
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The refund service reads pending while the payment event records a paid transition."
+      },
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "All involved services and cache nodes are reachable."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "Refund succeeds after cache invalidation and fails while the stale entry remains.",
+      "inspect_recent_logs": "The refund service reads pending while the payment event records a paid transition.",
+      "inspect_application_state": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+      "check_service_health": "All involved services and cache nodes are reachable."
+    },
+    "irrelevant_evidence": [
+      "The customer updated their shipping address after payment.",
+      "A non-critical metrics label was missing."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "config_004_bad_pool_size__v09",
+    "base_scenario_id": "config_004_bad_pool_size",
+    "root_cause": "configuration_error",
+    "logs": [
+      "database client initialized max_pool_size=0",
+      "no connection available"
+    ],
+    "error_message": "Database operation could not start",
+    "stack_trace": null,
+    "http_status": 500,
+    "configuration": {
+      "database_pool_size": 0,
+      "environment": "test"
+    },
+    "resource_usage": {
+      "cpu_percent": 12,
+      "memory_percent": 29
+    },
+    "service_health": {
+      "database": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "No connection attempts are emitted after client initialization."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database accepts connections from other clients."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Direct database connectivity succeeds."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "An empty environment variable was parsed as pool size zero."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "No connection attempts are emitted after client initialization.",
+      "check_service_health": "Database accepts connections from other clients.",
+      "test_connectivity": "Direct database connectivity succeeds.",
+      "validate_configuration": "An empty environment variable was parsed as pool size zero."
+    },
+    "irrelevant_evidence": [
+      "The database certificate expires next month.",
+      "Telemetry export was delayed briefly."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "schema_004_enum_version__v11",
+    "base_scenario_id": "schema_004_enum_version",
+    "root_cause": "data_schema_mismatch",
+    "logs": [
+      "unknown enum value partially_refunded for order_status",
+      "message moved to dead letter queue"
+    ],
+    "error_message": "Order event contains an unsupported value",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {
+      "consumer_contract": "orders-1.8",
+      "producer_contract": "orders-2.0"
+    },
+    "resource_usage": {
+      "cpu_percent": 18,
+      "memory_percent": 37
+    },
+    "service_health": {
+      "producer": "healthy",
+      "consumer": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A legacy status succeeds and partially_refunded is rejected."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer processes are available."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All rejected messages use the newly introduced status."
+      },
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A legacy status succeeds and partially_refunded is rejected.",
+      "check_service_health": "Producer, broker, and consumer processes are available.",
+      "inspect_recent_logs": "All rejected messages use the newly introduced status.",
+      "validate_payload_schema": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+    },
+    "irrelevant_evidence": [
+      "The order contains a promotional discount.",
+      "A non-critical metrics label was missing."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "dependency_002_database_readonly__v10",
+    "base_scenario_id": "dependency_002_database_readonly",
+    "root_cause": "external_dependency_failure",
+    "logs": [
+      "database error cannot execute INSERT in a read-only transaction",
+      "write queue growing"
+    ],
+    "error_message": "Updates cannot be saved",
+    "stack_trace": null,
+    "http_status": 503,
+    "configuration": {
+      "database_role": "primary",
+      "connection_mode": "read-write"
+    },
+    "resource_usage": {
+      "cpu_percent": 23,
+      "memory_percent": 45
+    },
+    "service_health": {
+      "app": "healthy",
+      "database": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A controlled read succeeds and a controlled write is rejected by the database."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Managed database reports a failover in progress and read-only primary."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The application points to the documented primary endpoint."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All reads succeed while writes receive read-only errors."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A controlled read succeeds and a controlled write is rejected by the database.",
+      "check_service_health": "Managed database reports a failover in progress and read-only primary.",
+      "validate_configuration": "The application points to the documented primary endpoint.",
+      "inspect_recent_logs": "All reads succeed while writes receive read-only errors."
+    },
+    "irrelevant_evidence": [
+      "A read replica lag alert resolved earlier.",
+      "A routine health probe retried once."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "config_004_bad_pool_size__v06",
+    "base_scenario_id": "config_004_bad_pool_size",
+    "root_cause": "configuration_error",
+    "logs": [
+      "database client initialized max_pool_size=0",
+      "no connection available"
+    ],
+    "error_message": "Database operation could not start",
+    "stack_trace": null,
+    "http_status": 500,
+    "configuration": {
+      "database_pool_size": 0,
+      "environment": "test"
+    },
+    "resource_usage": {},
+    "service_health": {
+      "database": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "No connection attempts are emitted after client initialization."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "An empty environment variable was parsed as pool size zero."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database accepts connections from other clients."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Direct database connectivity succeeds."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "No connection attempts are emitted after client initialization.",
+      "validate_configuration": "An empty environment variable was parsed as pool size zero.",
+      "check_service_health": "Database accepts connections from other clients.",
+      "test_connectivity": "Direct database connectivity succeeds."
+    },
+    "irrelevant_evidence": [
+      "The database certificate expires next month.",
+      "A routine health probe retried once."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "dependency_002_database_readonly__v06",
+    "base_scenario_id": "dependency_002_database_readonly",
+    "root_cause": "external_dependency_failure",
+    "logs": [
+      "database error cannot execute INSERT in a read-only transaction",
+      "write queue growing"
+    ],
+    "error_message": "Updates cannot be saved",
+    "stack_trace": null,
+    "http_status": 503,
+    "configuration": {
+      "database_role": "primary",
+      "connection_mode": "read-write"
+    },
+    "resource_usage": {},
+    "service_health": {
+      "app": "healthy",
+      "database": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Managed database reports a failover in progress and read-only primary."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All reads succeed while writes receive read-only errors."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A controlled read succeeds and a controlled write is rejected by the database."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The application points to the documented primary endpoint."
+      }
+    ],
+    "action_outcomes": {
+      "check_service_health": "Managed database reports a failover in progress and read-only primary.",
+      "inspect_recent_logs": "All reads succeed while writes receive read-only errors.",
+      "replay_request": "A controlled read succeeds and a controlled write is rejected by the database.",
+      "validate_configuration": "The application points to the documented primary endpoint."
+    },
+    "irrelevant_evidence": [
+      "A read replica lag alert resolved earlier.",
+      "A non-critical metrics label was missing."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "resource_002_disk_full__v05",
+    "base_scenario_id": "resource_002_disk_full",
+    "root_cause": "resource_exhaustion",
+    "logs": [
+      "write failed errno=28 no space left on device",
+      "audit batch paused"
+    ],
+    "error_message": "Audit records cannot be persisted",
+    "stack_trace": null,
+    "http_status": 507,
+    "configuration": {
+      "log_retention_days": 31,
+      "volume_gb": 20
+    },
+    "resource_usage": {
+      "cpu_percent": 16,
+      "memory_percent": 34,
+      "disk_percent": 107
+    },
+    "service_health": {
+      "audit-api": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Writes fail with errno 28 across multiple files."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A small write fails before content validation."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Retention is set to 30 days instead of the standard 7."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "The audit volume has zero free blocks; old logs occupy 92 percent."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "Writes fail with errno 28 across multiple files.",
+      "replay_request": "A small write fails before content validation.",
+      "validate_configuration": "Retention is set to 30 days instead of the standard 7.",
+      "inspect_resource_usage": "The audit volume has zero free blocks; old logs occupy 92 percent."
+    },
+    "irrelevant_evidence": [
+      "A malformed audit record was skipped.",
+      "Telemetry export was delayed briefly."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "config_004_bad_pool_size__v08",
+    "base_scenario_id": "config_004_bad_pool_size",
+    "root_cause": "configuration_error",
+    "logs": [
+      "database client initialized max_pool_size=0",
+      "no connection available"
+    ],
+    "error_message": "Database operation could not start",
+    "stack_trace": null,
+    "http_status": 500,
+    "configuration": {
+      "database_pool_size": 0,
+      "environment": "test"
+    },
+    "resource_usage": {
+      "cpu_percent": 13,
+      "memory_percent": 28
+    },
+    "service_health": {},
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "No connection attempts are emitted after client initialization."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "An empty environment variable was parsed as pool size zero."
+      },
+      {
+        "action_name": "test_connectivity",
+        "cost": 2,
+        "observation_if_executed": "Direct database connectivity succeeds."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Database accepts connections from other clients."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "No connection attempts are emitted after client initialization.",
+      "validate_configuration": "An empty environment variable was parsed as pool size zero.",
+      "test_connectivity": "Direct database connectivity succeeds.",
+      "check_service_health": "Database accepts connections from other clients."
+    },
+    "irrelevant_evidence": [
+      "The database certificate expires next month.",
+      "Telemetry export was delayed briefly."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "state_001_stale_order_cache__v00",
+    "base_scenario_id": "state_001_stale_order_cache",
+    "root_cause": "inconsistent_system_state",
+    "logs": [
+      "transition rejected current=pending requested=refund",
+      "database order status=paid"
+    ],
+    "error_message": "Refund cannot be started from the current order status",
+    "stack_trace": null,
+    "http_status": 409,
+    "configuration": {
+      "order_cache_ttl_seconds": 907
+    },
+    "resource_usage": {
+      "cpu_percent": 35,
+      "memory_percent": 49
+    },
+    "service_health": {
+      "orders-api": "healthy",
+      "order-cache": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "All involved services and cache nodes are reachable."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The refund service reads pending while the payment event records a paid transition."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_application_state": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+      "check_service_health": "All involved services and cache nodes are reachable.",
+      "inspect_recent_logs": "The refund service reads pending while the payment event records a paid transition.",
+      "replay_request": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+    },
+    "irrelevant_evidence": [
+      "The customer updated their shipping address after payment.",
+      "Telemetry export was delayed briefly."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "resource_002_disk_full__v07",
+    "base_scenario_id": "resource_002_disk_full",
+    "root_cause": "resource_exhaustion",
+    "logs": [
+      "write failed errno=28 no space left on device",
+      "audit batch paused"
+    ],
+    "error_message": "Audit records cannot be persisted",
+    "stack_trace": null,
+    "http_status": 507,
+    "configuration": {
+      "log_retention_days": 29,
+      "volume_gb": 21
+    },
+    "resource_usage": {
+      "cpu_percent": 17,
+      "memory_percent": 33,
+      "disk_percent": 105
+    },
+    "service_health": {
+      "audit-api": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Writes fail with errno 28 across multiple files."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "The audit volume has zero free blocks; old logs occupy 92 percent."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A small write fails before content validation."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Retention is set to 30 days instead of the standard 7."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "Writes fail with errno 28 across multiple files.",
+      "inspect_resource_usage": "The audit volume has zero free blocks; old logs occupy 92 percent.",
+      "replay_request": "A small write fails before content validation.",
+      "validate_configuration": "Retention is set to 30 days instead of the standard 7."
+    },
+    "irrelevant_evidence": [
+      "A malformed audit record was skipped.",
+      "Log rotation completed during the previous hour."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "dependency_002_database_readonly__v11",
+    "base_scenario_id": "dependency_002_database_readonly",
+    "root_cause": "external_dependency_failure",
+    "logs": [
+      "database error cannot execute INSERT in a read-only transaction",
+      "write queue growing"
+    ],
+    "error_message": "Updates cannot be saved",
+    "stack_trace": null,
+    "http_status": 503,
+    "configuration": {
+      "database_role": "primary",
+      "connection_mode": "read-write"
+    },
+    "resource_usage": {
+      "cpu_percent": 22,
+      "memory_percent": 44
+    },
+    "service_health": {
+      "app": "healthy",
+      "database": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A controlled read succeeds and a controlled write is rejected by the database."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The application points to the documented primary endpoint."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All reads succeed while writes receive read-only errors."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Managed database reports a failover in progress and read-only primary."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A controlled read succeeds and a controlled write is rejected by the database.",
+      "validate_configuration": "The application points to the documented primary endpoint.",
+      "inspect_recent_logs": "All reads succeed while writes receive read-only errors.",
+      "check_service_health": "Managed database reports a failover in progress and read-only primary."
+    },
+    "irrelevant_evidence": [
+      "A read replica lag alert resolved earlier.",
+      "Log rotation completed during the previous hour."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "state_001_stale_order_cache__v04",
+    "base_scenario_id": "state_001_stale_order_cache",
+    "root_cause": "inconsistent_system_state",
+    "logs": [
+      "transition rejected current=pending requested=refund",
+      "database order status=paid"
+    ],
+    "error_message": "Refund cannot be started from the current order status",
+    "stack_trace": "RefundService.start -> OrderStateMachine.transition",
+    "http_status": 409,
+    "configuration": {},
+    "resource_usage": {
+      "cpu_percent": 37,
+      "memory_percent": 52
+    },
+    "service_health": {
+      "orders-api": "healthy",
+      "order-cache": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "All involved services and cache nodes are reachable."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The refund service reads pending while the payment event records a paid transition."
+      },
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+      }
+    ],
+    "action_outcomes": {
+      "check_service_health": "All involved services and cache nodes are reachable.",
+      "inspect_recent_logs": "The refund service reads pending while the payment event records a paid transition.",
+      "inspect_application_state": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+      "replay_request": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+    },
+    "irrelevant_evidence": [
+      "The customer updated their shipping address after payment."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "dependency_002_database_readonly__v08",
+    "base_scenario_id": "dependency_002_database_readonly",
+    "root_cause": "external_dependency_failure",
+    "logs": [
+      "write queue growing",
+      "database error cannot execute INSERT in a read-only transaction"
+    ],
+    "error_message": "Updates cannot be saved",
+    "stack_trace": null,
+    "http_status": 503,
+    "configuration": {
+      "database_role": "primary",
+      "connection_mode": "read-write"
+    },
+    "resource_usage": {
+      "cpu_percent": 24,
+      "memory_percent": 43
+    },
+    "service_health": {},
+    "available_actions": [
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The application points to the documented primary endpoint."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Managed database reports a failover in progress and read-only primary."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A controlled read succeeds and a controlled write is rejected by the database."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All reads succeed while writes receive read-only errors."
+      }
+    ],
+    "action_outcomes": {
+      "validate_configuration": "The application points to the documented primary endpoint.",
+      "check_service_health": "Managed database reports a failover in progress and read-only primary.",
+      "replay_request": "A controlled read succeeds and a controlled write is rejected by the database.",
+      "inspect_recent_logs": "All reads succeed while writes receive read-only errors."
+    },
+    "irrelevant_evidence": [
+      "A read replica lag alert resolved earlier."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "resource_002_disk_full__v09",
+    "base_scenario_id": "resource_002_disk_full",
+    "root_cause": "resource_exhaustion",
+    "logs": [
+      "write failed errno=28 no space left on device",
+      "audit batch paused"
+    ],
+    "error_message": "Audit records cannot be persisted",
+    "stack_trace": null,
+    "http_status": 507,
+    "configuration": {
+      "log_retention_days": 29,
+      "volume_gb": 21
+    },
+    "resource_usage": {
+      "cpu_percent": 18,
+      "memory_percent": 38,
+      "disk_percent": 94
+    },
+    "service_health": {
+      "audit-api": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A small write fails before content validation."
+      },
+      {
+        "action_name": "inspect_resource_usage",
+        "cost": 1,
+        "observation_if_executed": "The audit volume has zero free blocks; old logs occupy 92 percent."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "Retention is set to 30 days instead of the standard 7."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "Writes fail with errno 28 across multiple files."
+      }
+    ],
+    "action_outcomes": {
+      "replay_request": "A small write fails before content validation.",
+      "inspect_resource_usage": "The audit volume has zero free blocks; old logs occupy 92 percent.",
+      "validate_configuration": "Retention is set to 30 days instead of the standard 7.",
+      "inspect_recent_logs": "Writes fail with errno 28 across multiple files."
+    },
+    "irrelevant_evidence": [
+      "A malformed audit record was skipped."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "state_001_stale_order_cache__v06",
+    "base_scenario_id": "state_001_stale_order_cache",
+    "root_cause": "inconsistent_system_state",
+    "logs": [
+      "transition rejected current=pending requested=refund",
+      "database order status=paid"
+    ],
+    "error_message": "Refund cannot be started from the current order status",
+    "stack_trace": "RefundService.start -> OrderStateMachine.transition",
+    "http_status": 409,
+    "configuration": {
+      "order_cache_ttl_seconds": 972
+    },
+    "resource_usage": {},
+    "service_health": {
+      "orders-api": "healthy",
+      "order-cache": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The refund service reads pending while the payment event records a paid transition."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "All involved services and cache nodes are reachable."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_application_state": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+      "inspect_recent_logs": "The refund service reads pending while the payment event records a paid transition.",
+      "replay_request": "Refund succeeds after cache invalidation and fails while the stale entry remains.",
+      "check_service_health": "All involved services and cache nodes are reachable."
+    },
+    "irrelevant_evidence": [
+      "The customer updated their shipping address after payment.",
+      "Log rotation completed during the previous hour."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "state_001_stale_order_cache__v10",
+    "base_scenario_id": "state_001_stale_order_cache",
+    "root_cause": "inconsistent_system_state",
+    "logs": [
+      "database order status=paid",
+      "transition rejected current=pending requested=refund"
+    ],
+    "error_message": "Refund cannot be started from the current order status",
+    "stack_trace": null,
+    "http_status": 409,
+    "configuration": {
+      "order_cache_ttl_seconds": 876
+    },
+    "resource_usage": {
+      "cpu_percent": 32,
+      "memory_percent": 46
+    },
+    "service_health": {
+      "orders-api": "healthy",
+      "order-cache": "healthy"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_application_state",
+        "cost": 2,
+        "observation_if_executed": "Cache contains status=pending at version 17; database contains status=paid at version 18."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "The refund service reads pending while the payment event records a paid transition."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "Refund succeeds after cache invalidation and fails while the stale entry remains."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "All involved services and cache nodes are reachable."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_application_state": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+      "inspect_recent_logs": "The refund service reads pending while the payment event records a paid transition.",
+      "replay_request": "Refund succeeds after cache invalidation and fails while the stale entry remains.",
+      "check_service_health": "All involved services and cache nodes are reachable."
+    },
+    "irrelevant_evidence": [
+      "The customer updated their shipping address after payment.",
+      "Telemetry export was delayed briefly."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "dependency_002_database_readonly__v03",
+    "base_scenario_id": "dependency_002_database_readonly",
+    "root_cause": "external_dependency_failure",
+    "logs": [
+      "database error cannot execute INSERT in a read-only transaction",
+      "write queue growing"
+    ],
+    "error_message": "Updates cannot be saved",
+    "stack_trace": null,
+    "http_status": 503,
+    "configuration": {
+      "database_role": "primary",
+      "connection_mode": "read-write"
+    },
+    "resource_usage": {
+      "cpu_percent": 24,
+      "memory_percent": 45
+    },
+    "service_health": {
+      "app": "healthy",
+      "database": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All reads succeed while writes receive read-only errors."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Managed database reports a failover in progress and read-only primary."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A controlled read succeeds and a controlled write is rejected by the database."
+      },
+      {
+        "action_name": "validate_configuration",
+        "cost": 2,
+        "observation_if_executed": "The application points to the documented primary endpoint."
+      }
+    ],
+    "action_outcomes": {
+      "inspect_recent_logs": "All reads succeed while writes receive read-only errors.",
+      "check_service_health": "Managed database reports a failover in progress and read-only primary.",
+      "replay_request": "A controlled read succeeds and a controlled write is declined by the database.",
+      "validate_configuration": "The application points to the documented primary endpoint."
+    },
+    "irrelevant_evidence": [
+      "A read replica lag alert resolved earlier.",
+      "The tracing sampler reduced its collection rate."
+    ],
+    "observations": []
+  },
+  {
+    "incident_id": "schema_004_enum_version__v05",
+    "base_scenario_id": "schema_004_enum_version",
+    "root_cause": "data_schema_mismatch",
+    "logs": [
+      "unknown enum value partially_refunded for order_status",
+      "message moved to dead letter queue"
+    ],
+    "error_message": "Order event contains an unsupported value",
+    "stack_trace": null,
+    "http_status": null,
+    "configuration": {
+      "consumer_contract": "orders-1.8",
+      "producer_contract": "orders-2.0"
+    },
+    "resource_usage": {
+      "cpu_percent": 20,
+      "memory_percent": 37
+    },
+    "service_health": {
+      "producer": "healthy",
+      "consumer": "degraded"
+    },
+    "available_actions": [
+      {
+        "action_name": "validate_payload_schema",
+        "cost": 2,
+        "observation_if_executed": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not."
+      },
+      {
+        "action_name": "replay_request",
+        "cost": 4,
+        "observation_if_executed": "A legacy status succeeds and partially_refunded is rejected."
+      },
+      {
+        "action_name": "inspect_recent_logs",
+        "cost": 1,
+        "observation_if_executed": "All rejected messages use the newly introduced status."
+      },
+      {
+        "action_name": "check_service_health",
+        "cost": 1,
+        "observation_if_executed": "Producer, broker, and consumer processes are available."
+      }
+    ],
+    "action_outcomes": {
+      "validate_payload_schema": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+      "replay_request": "A legacy status succeeds and partially_refunded is declined.",
+      "inspect_recent_logs": "All rejected messages use the newly introduced status.",
+      "check_service_health": "Producer, broker, and consumer processes are available."
+    },
+    "irrelevant_evidence": [
+      "The order contains a promotional discount.",
+      "Log rotation completed during the previous hour."
+    ],
+    "observations": []
+  }
+]
