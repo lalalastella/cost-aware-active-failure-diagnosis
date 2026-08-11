@@ -1,4 +1,4 @@
-"""Build the CS 175 Project Status Report PDF from verified project facts."""
+"""Build the CS 175 Project Progress Report PDF from verified project facts."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from reportlab.platypus import (
 
 
 ROOT = Path(__file__).parents[1]
-OUTPUT = ROOT / "output" / "pdf" / "Project_Status_Report_Group8.pdf"
+OUTPUT = ROOT / "output" / "pdf" / "Project_Progress_Report_Group8.pdf"
 
 BLACK = colors.HexColor("#111111")
 DARK_GRAY = colors.HexColor("#333333")
@@ -110,7 +110,7 @@ def header_footer(canvas, doc):
     canvas.line(doc.leftMargin, height - 0.48 * inch, width - doc.rightMargin, height - 0.48 * inch)
     canvas.setFont("Times-Roman", 8)
     canvas.setFillColor(MID_GRAY)
-    canvas.drawString(doc.leftMargin, height - 0.37 * inch, "CS 175 Project Status Report - Group 8")
+    canvas.drawString(doc.leftMargin, height - 0.37 * inch, "CS 175 Project Progress Report - Group 8")
     canvas.drawRightString(width - doc.rightMargin, 0.43 * inch, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -175,7 +175,7 @@ def build_story():
         P("University of California, Irvine", "subtitle"),
         P("CS 175: Project in AI, Summer 10w 2026", "subtitle"),
         Spacer(1, 0.40 * inch),
-        P("Project Status Report", "title"),
+        P("Project Progress Report", "title"),
         P("<i>Cost-Aware Active Failure Diagnosis with<br/>Retrieval-Augmented Language Models</i>", "subtitle"),
         Spacer(1, 0.65 * inch),
         P("<b>Group 8</b><br/><br/>Bingxi Jiang<br/>UCI NetID: bingxij<br/><br/>Stella Jiang<br/>UCI NetID: yuxuj10", "meta"),
@@ -270,7 +270,7 @@ def main() -> None:
         str(OUTPUT), pagesize=letter,
         rightMargin=0.85 * inch, leftMargin=0.85 * inch,
         topMargin=0.78 * inch, bottomMargin=0.78 * inch,
-        title="CS 175 Project Status Report - Group 8",
+        title="CS 175 Project Progress Report - Group 8",
         author="Bingxi Jiang and Stella Jiang",
         subject="Cost-Aware Active Failure Diagnosis with Retrieval-Augmented Language Models",
     )

@@ -1,6 +1,6 @@
 # CS 175: Project in AI, Summer 10w 2026
 
-## Project Status Report
+## Project Progress Report
 
 ### Cost-Aware Active Failure Diagnosis with Retrieval-Augmented Language Models
 
@@ -56,7 +56,9 @@ and `S_test` be disjoint sets of scenario IDs. The split constraint is:
 
 ```text
 g(i) in S_k  =>  i belongs only to split k
-S_train intersect S_val intersect S_test = empty
+S_train intersect S_val = empty
+S_train intersect S_test = empty
+S_val intersect S_test = empty
 ```
 
 The closest integer allocation to 70/15/15 for 32 indivisible scenarios is 22/5/5,
