@@ -1,0 +1,154 @@
+{
+  "accuracy": 0.6145833333333334,
+  "brier_score": 0.5670157877705917,
+  "confusion_matrix": [
+    [
+      12,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      10,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      12,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      11,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12
+    ]
+  ],
+  "labels": [
+    "authentication_authorization",
+    "configuration_error",
+    "network_communication",
+    "external_dependency_failure",
+    "resource_exhaustion",
+    "timeout_performance_degradation",
+    "inconsistent_system_state",
+    "data_schema_mismatch"
+  ],
+  "log_loss": 1.261592367178727,
+  "macro_f1": 0.5797174447174447,
+  "macro_precision": 0.5696153846153846,
+  "macro_recall": 0.6145833333333334,
+  "per_label": {
+    "authentication_authorization": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 12
+    },
+    "configuration_error": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 12
+    },
+    "data_schema_mismatch": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 12
+    },
+    "external_dependency_failure": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "support": 12
+    },
+    "inconsistent_system_state": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 12
+    },
+    "network_communication": {
+      "f1": 0.9090909090909091,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "support": 12
+    },
+    "resource_exhaustion": {
+      "f1": 0.08,
+      "precision": 0.07692307692307693,
+      "recall": 0.08333333333333333,
+      "support": 12
+    },
+    "timeout_performance_degradation": {
+      "f1": 0.6486486486486487,
+      "precision": 0.48,
+      "recall": 1.0,
+      "support": 12
+    }
+  },
+  "sample_count": 96,
+  "scenario_accuracy": 0.625,
+  "scenario_count": 8,
+  "top_3_recall": 0.9375
+}

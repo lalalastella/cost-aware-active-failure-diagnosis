@@ -1,35 +1,128 @@
 # Cost-Aware Active Failure Diagnosis
 
-CS 175 Group 8 project exploring root-cause classification, retrieval-augmented
-diagnosis, and cost-aware diagnostic action selection for software incidents.
+CS 175 Group 8 research project for root-cause classification, retrieval-augmented
+diagnosis, and cost-aware diagnostic action selection over synthetic software
+incidents.
 
-## Project documentation
+## What is implemented
 
-- [Product requirements](docs/prd.md)
-- [Development plan](docs/development-plan.md)
-- [Frozen technical specification](docs/spec.md)
-- [Dataset card](docs/dataset.md)
+- 32 curated base scenarios covering eight balanced root-cause categories
+- 384 deterministic incidents with twelve paired robustness variants per scenario
+- Explicit separation between public evidence, labels, and simulator-only outcomes
+- Opaque incident and scenario identifiers
+- Uniform ten-action catalog so action availability cannot reveal the label
+- Four stratified scenario-group folds with every label represented in every fold
+- Majority, rules, native TF-IDF/logistic regression, and nearest-neighbor baselines
+- Scenario-deduplicated retrieval with Precision@K, Recall@K, and MRR
+- Budget-aware simulator and six offline action-selection policies
+- Estimated information gain and cost-adjusted expected information gain
+- Provider-neutral instruction-only and RAG LLM classifiers and action policies
+- Local Ollama adapter with JSON validation, prompt versioning, caching, and audits
+- Reproducible experiment manifests, predictions, metrics, robustness tables,
+  diagnostic traces, confusion matrices, and SVG probability traces
 
-## Implemented contents
+The offline implementation has no required third-party runtime dependency.
+Sentence-transformer retrieval remains an optional adapter.
 
-- Frozen taxonomy and dataset rules in `docs/spec.md`
-- Dataclass-based schemas in `src/models.py`
-- Thirty-two curated base scenarios in `data/base_scenarios.json`
-- Dataset loading and validation in `src/scenarios.py`
-- A deterministic diagnostic simulator in `src/simulator.py`
-- A seeded variation generator in `src/generator.py`
-- Leakage-safe splitting and export in `src/dataset.py`
-- Generated train, validation, and test data in `data/generated/`
-- Automated tests in `tests/`
+## Quick start
 
-## Run the checks
+Run the tests:
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
 
-Regenerate the Week 2 dataset with:
+Regenerate the dataset:
 
 ```bash
 python3 scripts/generate_dataset.py --seed 175 --variants 12
 ```
+
+Run the full offline experiment suite:
+
+```bash
+python3 scripts/run_experiments.py --seed 175 --epochs 60
+```
+
+The command writes a versioned run under `output/experiments/` containing
+four-fold classification, retrieval, robustness, and active-diagnosis results.
+
+Audit the generated dataset and independently recompute a saved run before
+reporting results:
+
+```bash
+python3 scripts/audit_dataset.py
+python3 scripts/validate_experiment.py output/experiments/YOUR_RUN_ID
+```
+
+Build the canonical report artifact and its reproducible SQLite source snapshot:
+
+```bash
+python3 scripts/build_experiment_report.py output/experiments/YOUR_RUN_ID
+```
+
+The current validated HTML report is at
+`output/reports/offline-validation/report.html`.
+
+To run the actual sentence-embedding baseline, install `sentence-transformers`
+in your environment and execute:
+
+```bash
+python3 scripts/run_embedding_experiment.py --model all-MiniLM-L6-v2
+```
+
+## Local LLM and RAG experiments
+
+Start Ollama separately with a JSON-capable instruction model, then run:
+
+```bash
+python3 scripts/run_llm_experiments.py --model YOUR_INSTALLED_MODEL
+```
+
+Use `--limit 8` for an inexpensive smoke run. API execution is intentionally
+separate from the offline suite because model availability and runtime cost are
+environment-specific.
+
+## Leakage boundary
+
+Generated artifacts use three distinct surfaces:
+
+- `data/generated/*.json`: public evidence only
+- `data/generated/private/labels.json`: evaluation labels
+- `data/generated/private/oracle.json`: future action outcomes and perturbation
+  annotations used only by the simulator and audit code
+
+The feature builder in `src/features.py` omits identifiers and never receives a
+label or oracle object. Historical labels and successful actions enter only the
+trusted retrieval context after the retriever has been fit on training scenarios.
+
+## Main modules
+
+| Module | Responsibility |
+| --- | --- |
+| `src/models.py` | Public/private contracts and result schemas |
+| `src/generator.py` | Paired deterministic robustness variants |
+| `src/dataset.py` | Stratified group folds and artifact export |
+| `src/features.py` | Leakage-safe text and structured features |
+| `src/classifiers.py` | Majority, rules, and TF-IDF/logistic regression |
+| `src/retrieval.py` | Deduplicated retrieval and nearest neighbors |
+| `src/simulator.py` | Budget-aware diagnostic episodes |
+| `src/policies.py` | Random, fixed, cheapest, rules, EIG, and EIG/cost |
+| `src/llm.py` | Validated instruction, RAG, and LLM action adapters |
+| `src/experiments.py` | Reproducible evaluation and artifact orchestration |
+| `src/experiment_validation.py` | Independent recomputation and artifact validation |
+| `src/quality.py` | Dataset grain, balance, duplicate, and leakage audits |
+
+## Documentation
+
+- [Product requirements](docs/prd.md)
+- [Technical specification](docs/spec.md)
+- [Dataset card](docs/dataset.md)
+- [Experiment guide](docs/experiments.md)
+- [Development plan](docs/development-plan.md)
+
+## Interpretation caveat
+
+The 384 rows derive from only 32 independent causal scenarios. Report both
+incident-level and scenario-level results, use the four grouped folds, and do not
+treat generated variants as 384 independent real-world incidents.

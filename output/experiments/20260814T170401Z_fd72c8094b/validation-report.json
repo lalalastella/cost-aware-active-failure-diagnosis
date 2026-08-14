@@ -1,0 +1,24 @@
+{
+  "caveats": [
+    "Results use synthetic data and deterministic simulator outcomes.",
+    "There are 32 independent causal scenarios; generated variants are correlated.",
+    "Sentence-transformer and LLM/RAG model runs require external local model selection."
+  ],
+  "checks_performed": {
+    "ablation_metrics": 36,
+    "active_budget_metrics": 192,
+    "active_policy_metrics": 24,
+    "classification_metrics": 128,
+    "confusion_matrices": 16,
+    "retrieval_metrics": 12,
+    "retrieval_queries": 384,
+    "robustness_metrics": 192,
+    "summary_means": 16,
+    "svg_files": 40
+  },
+  "failure_count": 0,
+  "failures": [],
+  "run_id": "20260814T170401Z_fd72c8094b",
+  "status": "ready_to_share_with_caveats",
+  "validated_path": "output/experiments/20260814T170401Z_fd72c8094b"
+}

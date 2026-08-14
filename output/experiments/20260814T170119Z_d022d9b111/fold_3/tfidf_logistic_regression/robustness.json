@@ -1,0 +1,1850 @@
+{
+  "clean": {
+    "accuracy": 0.625,
+    "brier_score": 0.5928878530156938,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      "authentication_authorization",
+      "configuration_error",
+      "network_communication",
+      "external_dependency_failure",
+      "resource_exhaustion",
+      "timeout_performance_degradation",
+      "inconsistent_system_state",
+      "data_schema_mismatch"
+    ],
+    "log_loss": 1.2881878789076107,
+    "macro_f1": 0.5833333333333334,
+    "macro_precision": 0.5625,
+    "macro_recall": 0.625,
+    "per_label": {
+      "authentication_authorization": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "configuration_error": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "data_schema_mismatch": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "external_dependency_failure": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "inconsistent_system_state": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "network_communication": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "resource_exhaustion": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "timeout_performance_degradation": {
+        "f1": 0.6666666666666666,
+        "precision": 0.5,
+        "recall": 1.0,
+        "support": 1
+      }
+    },
+    "sample_count": 8,
+    "scenario_accuracy": 0.625,
+    "scenario_count": 8,
+    "top_3_recall": 0.875
+  },
+  "combined_stress": {
+    "accuracy": 0.625,
+    "brier_score": 0.6100200815830457,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      "authentication_authorization",
+      "configuration_error",
+      "network_communication",
+      "external_dependency_failure",
+      "resource_exhaustion",
+      "timeout_performance_degradation",
+      "inconsistent_system_state",
+      "data_schema_mismatch"
+    ],
+    "log_loss": 1.3855228352641962,
+    "macro_f1": 0.5833333333333334,
+    "macro_precision": 0.5625,
+    "macro_recall": 0.625,
+    "per_label": {
+      "authentication_authorization": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "configuration_error": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "data_schema_mismatch": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "external_dependency_failure": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "inconsistent_system_state": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "network_communication": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "resource_exhaustion": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "timeout_performance_degradation": {
+        "f1": 0.6666666666666666,
+        "precision": 0.5,
+        "recall": 1.0,
+        "support": 1
+      }
+    },
+    "sample_count": 8,
+    "scenario_accuracy": 0.625,
+    "scenario_count": 8,
+    "top_3_recall": 0.875
+  },
+  "irrelevant_noise": {
+    "accuracy": 0.5,
+    "brier_score": 0.569223894251324,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      "authentication_authorization",
+      "configuration_error",
+      "network_communication",
+      "external_dependency_failure",
+      "resource_exhaustion",
+      "timeout_performance_degradation",
+      "inconsistent_system_state",
+      "data_schema_mismatch"
+    ],
+    "log_loss": 1.2800723457916947,
+    "macro_f1": 0.4583333333333333,
+    "macro_precision": 0.4375,
+    "macro_recall": 0.5,
+    "per_label": {
+      "authentication_authorization": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "configuration_error": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "data_schema_mismatch": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "external_dependency_failure": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "inconsistent_system_state": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "network_communication": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "resource_exhaustion": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "timeout_performance_degradation": {
+        "f1": 0.6666666666666666,
+        "precision": 0.5,
+        "recall": 1.0,
+        "support": 1
+      }
+    },
+    "sample_count": 8,
+    "scenario_accuracy": 0.5,
+    "scenario_count": 8,
+    "top_3_recall": 1
+  },
+  "missing_configuration": {
+    "accuracy": 0.625,
+    "brier_score": 0.5945011415998209,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      "authentication_authorization",
+      "configuration_error",
+      "network_communication",
+      "external_dependency_failure",
+      "resource_exhaustion",
+      "timeout_performance_degradation",
+      "inconsistent_system_state",
+      "data_schema_mismatch"
+    ],
+    "log_loss": 1.2876099290271181,
+    "macro_f1": 0.5833333333333334,
+    "macro_precision": 0.5625,
+    "macro_recall": 0.625,
+    "per_label": {
+      "authentication_authorization": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "configuration_error": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "data_schema_mismatch": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "external_dependency_failure": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "inconsistent_system_state": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "network_communication": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "resource_exhaustion": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "timeout_performance_degradation": {
+        "f1": 0.6666666666666666,
+        "precision": 0.5,
+        "recall": 1.0,
+        "support": 1
+      }
+    },
+    "sample_count": 8,
+    "scenario_accuracy": 0.625,
+    "scenario_count": 8,
+    "top_3_recall": 0.875
+  },
+  "missing_http_status": {
+    "accuracy": 0.625,
+    "brier_score": 0.6111605288113582,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      "authentication_authorization",
+      "configuration_error",
+      "network_communication",
+      "external_dependency_failure",
+      "resource_exhaustion",
+      "timeout_performance_degradation",
+      "inconsistent_system_state",
+      "data_schema_mismatch"
+    ],
+    "log_loss": 1.383334448113607,
+    "macro_f1": 0.5416666666666666,
+    "macro_precision": 0.5,
+    "macro_recall": 0.625,
+    "per_label": {
+      "authentication_authorization": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "configuration_error": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "data_schema_mismatch": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "external_dependency_failure": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "inconsistent_system_state": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "network_communication": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "resource_exhaustion": {
+        "f1": 0.6666666666666666,
+        "precision": 0.5,
+        "recall": 1.0,
+        "support": 1
+      },
+      "timeout_performance_degradation": {
+        "f1": 0.6666666666666666,
+        "precision": 0.5,
+        "recall": 1.0,
+        "support": 1
+      }
+    },
+    "sample_count": 8,
+    "scenario_accuracy": 0.625,
+    "scenario_count": 8,
+    "top_3_recall": 0.75
+  },
+  "missing_resource_usage": {
+    "accuracy": 0.625,
+    "brier_score": 0.581228147002999,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      "authentication_authorization",
+      "configuration_error",
+      "network_communication",
+      "external_dependency_failure",
+      "resource_exhaustion",
+      "timeout_performance_degradation",
+      "inconsistent_system_state",
+      "data_schema_mismatch"
+    ],
+    "log_loss": 1.2575173234542805,
+    "macro_f1": 0.5833333333333334,
+    "macro_precision": 0.5625,
+    "macro_recall": 0.625,
+    "per_label": {
+      "authentication_authorization": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "configuration_error": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "data_schema_mismatch": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "external_dependency_failure": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "inconsistent_system_state": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "network_communication": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "resource_exhaustion": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "timeout_performance_degradation": {
+        "f1": 0.6666666666666666,
+        "precision": 0.5,
+        "recall": 1.0,
+        "support": 1
+      }
+    },
+    "sample_count": 8,
+    "scenario_accuracy": 0.625,
+    "scenario_count": 8,
+    "top_3_recall": 1
+  },
+  "missing_service_health": {
+    "accuracy": 0.625,
+    "brier_score": 0.5966082578018225,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      "authentication_authorization",
+      "configuration_error",
+      "network_communication",
+      "external_dependency_failure",
+      "resource_exhaustion",
+      "timeout_performance_degradation",
+      "inconsistent_system_state",
+      "data_schema_mismatch"
+    ],
+    "log_loss": 1.312272249334083,
+    "macro_f1": 0.5833333333333334,
+    "macro_precision": 0.5625,
+    "macro_recall": 0.625,
+    "per_label": {
+      "authentication_authorization": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "configuration_error": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "data_schema_mismatch": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "external_dependency_failure": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "inconsistent_system_state": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "network_communication": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "resource_exhaustion": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "timeout_performance_degradation": {
+        "f1": 0.6666666666666666,
+        "precision": 0.5,
+        "recall": 1.0,
+        "support": 1
+      }
+    },
+    "sample_count": 8,
+    "scenario_accuracy": 0.625,
+    "scenario_count": 8,
+    "top_3_recall": 0.875
+  },
+  "missing_stack_trace": {
+    "accuracy": 0.625,
+    "brier_score": 0.5769271813130894,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      "authentication_authorization",
+      "configuration_error",
+      "network_communication",
+      "external_dependency_failure",
+      "resource_exhaustion",
+      "timeout_performance_degradation",
+      "inconsistent_system_state",
+      "data_schema_mismatch"
+    ],
+    "log_loss": 1.2543425054209791,
+    "macro_f1": 0.5833333333333334,
+    "macro_precision": 0.5625,
+    "macro_recall": 0.625,
+    "per_label": {
+      "authentication_authorization": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "configuration_error": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "data_schema_mismatch": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "external_dependency_failure": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "inconsistent_system_state": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "network_communication": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "resource_exhaustion": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "timeout_performance_degradation": {
+        "f1": 0.6666666666666666,
+        "precision": 0.5,
+        "recall": 1.0,
+        "support": 1
+      }
+    },
+    "sample_count": 8,
+    "scenario_accuracy": 0.625,
+    "scenario_count": 8,
+    "top_3_recall": 0.875
+  },
+  "multiple_missing": {
+    "accuracy": 0.5,
+    "brier_score": 0.6001962928567085,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      "authentication_authorization",
+      "configuration_error",
+      "network_communication",
+      "external_dependency_failure",
+      "resource_exhaustion",
+      "timeout_performance_degradation",
+      "inconsistent_system_state",
+      "data_schema_mismatch"
+    ],
+    "log_loss": 1.3593279578825952,
+    "macro_f1": 0.4583333333333333,
+    "macro_precision": 0.4375,
+    "macro_recall": 0.5,
+    "per_label": {
+      "authentication_authorization": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "configuration_error": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "data_schema_mismatch": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "external_dependency_failure": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "inconsistent_system_state": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "network_communication": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "resource_exhaustion": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "timeout_performance_degradation": {
+        "f1": 0.6666666666666666,
+        "precision": 0.5,
+        "recall": 1.0,
+        "support": 1
+      }
+    },
+    "sample_count": 8,
+    "scenario_accuracy": 0.5,
+    "scenario_count": 8,
+    "top_3_recall": 0.875
+  },
+  "numeric_jitter": {
+    "accuracy": 0.625,
+    "brier_score": 0.5665286631428844,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      "authentication_authorization",
+      "configuration_error",
+      "network_communication",
+      "external_dependency_failure",
+      "resource_exhaustion",
+      "timeout_performance_degradation",
+      "inconsistent_system_state",
+      "data_schema_mismatch"
+    ],
+    "log_loss": 1.2219934146882558,
+    "macro_f1": 0.5833333333333334,
+    "macro_precision": 0.5625,
+    "macro_recall": 0.625,
+    "per_label": {
+      "authentication_authorization": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "configuration_error": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "data_schema_mismatch": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "external_dependency_failure": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "inconsistent_system_state": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "network_communication": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "resource_exhaustion": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "timeout_performance_degradation": {
+        "f1": 0.6666666666666666,
+        "precision": 0.5,
+        "recall": 1.0,
+        "support": 1
+      }
+    },
+    "sample_count": 8,
+    "scenario_accuracy": 0.625,
+    "scenario_count": 8,
+    "top_3_recall": 1
+  },
+  "paraphrase": {
+    "accuracy": 0.625,
+    "brier_score": 0.585917638293994,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      "authentication_authorization",
+      "configuration_error",
+      "network_communication",
+      "external_dependency_failure",
+      "resource_exhaustion",
+      "timeout_performance_degradation",
+      "inconsistent_system_state",
+      "data_schema_mismatch"
+    ],
+    "log_loss": 1.3001965015212162,
+    "macro_f1": 0.5833333333333334,
+    "macro_precision": 0.5625,
+    "macro_recall": 0.625,
+    "per_label": {
+      "authentication_authorization": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "configuration_error": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "data_schema_mismatch": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "external_dependency_failure": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "inconsistent_system_state": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "network_communication": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "resource_exhaustion": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "timeout_performance_degradation": {
+        "f1": 0.6666666666666666,
+        "precision": 0.5,
+        "recall": 1.0,
+        "support": 1
+      }
+    },
+    "sample_count": 8,
+    "scenario_accuracy": 0.625,
+    "scenario_count": 8,
+    "top_3_recall": 1
+  },
+  "paraphrase_noise": {
+    "accuracy": 0.625,
+    "brier_score": 0.630361390747207,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      "authentication_authorization",
+      "configuration_error",
+      "network_communication",
+      "external_dependency_failure",
+      "resource_exhaustion",
+      "timeout_performance_degradation",
+      "inconsistent_system_state",
+      "data_schema_mismatch"
+    ],
+    "log_loss": 1.4498216953244683,
+    "macro_f1": 0.5833333333333334,
+    "macro_precision": 0.5625,
+    "macro_recall": 0.625,
+    "per_label": {
+      "authentication_authorization": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "configuration_error": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "data_schema_mismatch": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "external_dependency_failure": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "inconsistent_system_state": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "network_communication": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "resource_exhaustion": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "timeout_performance_degradation": {
+        "f1": 0.6666666666666666,
+        "precision": 0.5,
+        "recall": 1.0,
+        "support": 1
+      }
+    },
+    "sample_count": 8,
+    "scenario_accuracy": 0.625,
+    "scenario_count": 8,
+    "top_3_recall": 0.75
+  }
+}

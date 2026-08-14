@@ -1,0 +1,1826 @@
+[
+  {
+    "base_scenario_id": "scenario_032",
+    "error": null,
+    "incident_id": "incident_032_v00",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.06633872469456967,
+      "configuration_error": 0.08712060513085783,
+      "data_schema_mismatch": 0.030393206241648173,
+      "external_dependency_failure": 0.08525716691553345,
+      "inconsistent_system_state": 0.5310402235629337,
+      "network_communication": 0.07705731260757513,
+      "resource_exhaustion": 0.0715231597143792,
+      "timeout_performance_degradation": 0.051269601132502875
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_012",
+    "error": null,
+    "incident_id": "incident_012_v03",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.1105868793606661,
+      "configuration_error": 0.136304892603586,
+      "data_schema_mismatch": 0.054099168931452085,
+      "external_dependency_failure": 0.16354024336783662,
+      "inconsistent_system_state": 0.11470752784800081,
+      "network_communication": 0.19929049411598082,
+      "resource_exhaustion": 0.11566136094168664,
+      "timeout_performance_degradation": 0.105809432830791
+    },
+    "supporting_evidence": [],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_024",
+    "error": null,
+    "incident_id": "incident_024_v11",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "external_dependency_failure",
+    "probabilities": {
+      "authentication_authorization": 0.08602968847222707,
+      "configuration_error": 0.08647995428288527,
+      "data_schema_mismatch": 0.07134527725442598,
+      "external_dependency_failure": 0.21829808315982277,
+      "inconsistent_system_state": 0.08153620953150209,
+      "network_communication": 0.1954606138536942,
+      "resource_exhaustion": 0.1657864030711669,
+      "timeout_performance_degradation": 0.09506377037427569
+    },
+    "supporting_evidence": [],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_024",
+    "error": null,
+    "incident_id": "incident_024_v08",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.07634086335767663,
+      "configuration_error": 0.07027271784317389,
+      "data_schema_mismatch": 0.037619385323740664,
+      "external_dependency_failure": 0.19070959726754405,
+      "inconsistent_system_state": 0.06397728027772473,
+      "network_communication": 0.15839678813448815,
+      "resource_exhaustion": 0.23164656711491466,
+      "timeout_performance_degradation": 0.17103680068073723
+    },
+    "supporting_evidence": [],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_032",
+    "error": null,
+    "incident_id": "incident_032_v06",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.06633872469456967,
+      "configuration_error": 0.08712060513085783,
+      "data_schema_mismatch": 0.030393206241648173,
+      "external_dependency_failure": 0.08525716691553345,
+      "inconsistent_system_state": 0.5310402235629337,
+      "network_communication": 0.07705731260757513,
+      "resource_exhaustion": 0.0715231597143792,
+      "timeout_performance_degradation": 0.051269601132502875
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_032",
+    "error": null,
+    "incident_id": "incident_032_v10",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.13323992169995588,
+      "configuration_error": 0.131358512112315,
+      "data_schema_mismatch": 0.045540453233761484,
+      "external_dependency_failure": 0.09871178245687261,
+      "inconsistent_system_state": 0.3307177996406292,
+      "network_communication": 0.10256988989927707,
+      "resource_exhaustion": 0.09184430008361463,
+      "timeout_performance_degradation": 0.06601734087357418
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_015",
+    "error": null,
+    "incident_id": "incident_015_v10",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.14395493090339376,
+      "configuration_error": 0.09423240663589966,
+      "data_schema_mismatch": 0.08237635066429186,
+      "external_dependency_failure": 0.09993252769698077,
+      "inconsistent_system_state": 0.1357937938024197,
+      "network_communication": 0.1642685114015849,
+      "resource_exhaustion": 0.16460103047274532,
+      "timeout_performance_degradation": 0.11484044842268401
+    },
+    "supporting_evidence": [],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_026",
+    "error": null,
+    "incident_id": "incident_026_v00",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "data_schema_mismatch",
+    "probabilities": {
+      "authentication_authorization": 0.029722991208593563,
+      "configuration_error": 0.02150800965089307,
+      "data_schema_mismatch": 0.8774971952828154,
+      "external_dependency_failure": 0.01852098283768382,
+      "inconsistent_system_state": 0.013647946333722573,
+      "network_communication": 0.014855962113137269,
+      "resource_exhaustion": 0.012586330302547464,
+      "timeout_performance_degradation": 0.011660582270606798
+    },
+    "supporting_evidence": [],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_008",
+    "error": null,
+    "incident_id": "incident_008_v10",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.06319712363934289,
+      "configuration_error": 0.169480253398348,
+      "data_schema_mismatch": 0.03524944662662816,
+      "external_dependency_failure": 0.08286275488269336,
+      "inconsistent_system_state": 0.0648628010027839,
+      "network_communication": 0.08587963125373946,
+      "resource_exhaustion": 0.42570950620023684,
+      "timeout_performance_degradation": 0.07275848299622747
+    },
+    "supporting_evidence": [],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_026",
+    "error": null,
+    "incident_id": "incident_026_v02",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "data_schema_mismatch",
+    "probabilities": {
+      "authentication_authorization": 0.032089489835398166,
+      "configuration_error": 0.022478699805598603,
+      "data_schema_mismatch": 0.8475625773927515,
+      "external_dependency_failure": 0.020497621232040332,
+      "inconsistent_system_state": 0.01940640134090467,
+      "network_communication": 0.02230862270991624,
+      "resource_exhaustion": 0.01885349389110783,
+      "timeout_performance_degradation": 0.016803093792282682
+    },
+    "supporting_evidence": [],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_003",
+    "error": null,
+    "incident_id": "incident_003_v05",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.1700758862605113,
+      "configuration_error": 0.1387423152040091,
+      "data_schema_mismatch": 0.07357305897846206,
+      "external_dependency_failure": 0.12962384469880625,
+      "inconsistent_system_state": 0.08431974541718494,
+      "network_communication": 0.09067082076042352,
+      "resource_exhaustion": 0.20275669109223904,
+      "timeout_performance_degradation": 0.11023763758836382
+    },
+    "supporting_evidence": [],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_018",
+    "error": null,
+    "incident_id": "incident_018_v01",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.01366774290836487,
+      "configuration_error": 0.026737913524991667,
+      "data_schema_mismatch": 0.016840264070754205,
+      "external_dependency_failure": 0.01620631611717159,
+      "inconsistent_system_state": 0.016953598224232053,
+      "network_communication": 0.013997110227213571,
+      "resource_exhaustion": 0.018295276305858154,
+      "timeout_performance_degradation": 0.8773017786214139
+    },
+    "supporting_evidence": [],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_032",
+    "error": null,
+    "incident_id": "incident_032_v07",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.07549425885062623,
+      "configuration_error": 0.08506528931340593,
+      "data_schema_mismatch": 0.04227308467069666,
+      "external_dependency_failure": 0.08178242020173374,
+      "inconsistent_system_state": 0.45032474983765053,
+      "network_communication": 0.08613423532391883,
+      "resource_exhaustion": 0.09269860944312033,
+      "timeout_performance_degradation": 0.08622735235884785
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_015",
+    "error": null,
+    "incident_id": "incident_015_v01",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.07267405276309057,
+      "configuration_error": 0.15258060013628524,
+      "data_schema_mismatch": 0.12278865028955974,
+      "external_dependency_failure": 0.1511812435970243,
+      "inconsistent_system_state": 0.09732368000584576,
+      "network_communication": 0.10685529198480909,
+      "resource_exhaustion": 0.21067962693760042,
+      "timeout_performance_degradation": 0.08591685428578487
+    },
+    "supporting_evidence": [],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_018",
+    "error": null,
+    "incident_id": "incident_018_v07",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.016197540530482987,
+      "configuration_error": 0.01888521723483495,
+      "data_schema_mismatch": 0.01274006569760322,
+      "external_dependency_failure": 0.017976042096922787,
+      "inconsistent_system_state": 0.014114748239420709,
+      "network_communication": 0.011624258049799146,
+      "resource_exhaustion": 0.016053180227805792,
+      "timeout_performance_degradation": 0.8924089479231304
+    },
+    "supporting_evidence": [],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_032",
+    "error": null,
+    "incident_id": "incident_032_v01",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.07898208984273296,
+      "configuration_error": 0.09025923094592457,
+      "data_schema_mismatch": 0.04099662465070727,
+      "external_dependency_failure": 0.08983966904811037,
+      "inconsistent_system_state": 0.5036121238047677,
+      "network_communication": 0.0648065167133081,
+      "resource_exhaustion": 0.07657575977137726,
+      "timeout_performance_degradation": 0.054927985223071706
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_015",
+    "error": null,
+    "incident_id": "incident_015_v03",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.09217821623326025,
+      "configuration_error": 0.14877902113574062,
+      "data_schema_mismatch": 0.1513913711602934,
+      "external_dependency_failure": 0.15749866751737374,
+      "inconsistent_system_state": 0.11059432844139643,
+      "network_communication": 0.09712252620979525,
+      "resource_exhaustion": 0.16767971290375672,
+      "timeout_performance_degradation": 0.07475615639838362
+    },
+    "supporting_evidence": [],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_003",
+    "error": null,
+    "incident_id": "incident_003_v09",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "external_dependency_failure",
+    "probabilities": {
+      "authentication_authorization": 0.1243977960914392,
+      "configuration_error": 0.1409454988330149,
+      "data_schema_mismatch": 0.1229435057217888,
+      "external_dependency_failure": 0.17221371305684274,
+      "inconsistent_system_state": 0.12501427629021253,
+      "network_communication": 0.13858094781993727,
+      "resource_exhaustion": 0.10472021634729832,
+      "timeout_performance_degradation": 0.07118404583946618
+    },
+    "supporting_evidence": [],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_008",
+    "error": null,
+    "incident_id": "incident_008_v03",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.050675304504906024,
+      "configuration_error": 0.23099579875465728,
+      "data_schema_mismatch": 0.051050254877659115,
+      "external_dependency_failure": 0.10393753202729236,
+      "inconsistent_system_state": 0.05536625940043529,
+      "network_communication": 0.06284887787888818,
+      "resource_exhaustion": 0.37920270111027027,
+      "timeout_performance_degradation": 0.06592327144589141
+    },
+    "supporting_evidence": [],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_008",
+    "error": null,
+    "incident_id": "incident_008_v05",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.05601587901061562,
+      "configuration_error": 0.2380154744960932,
+      "data_schema_mismatch": 0.0400892697997255,
+      "external_dependency_failure": 0.07162074421176888,
+      "inconsistent_system_state": 0.04811176162452634,
+      "network_communication": 0.08352029291720338,
+      "resource_exhaustion": 0.3875979607829307,
+      "timeout_performance_degradation": 0.0750286171571364
+    },
+    "supporting_evidence": [],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_012",
+    "error": null,
+    "incident_id": "incident_012_v05",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.06999049931519885,
+      "configuration_error": 0.11225774832755053,
+      "data_schema_mismatch": 0.0331792129919185,
+      "external_dependency_failure": 0.1714696588298887,
+      "inconsistent_system_state": 0.06018275782341183,
+      "network_communication": 0.34468477502461226,
+      "resource_exhaustion": 0.1176718435983709,
+      "timeout_performance_degradation": 0.0905635040890485
+    },
+    "supporting_evidence": [],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_018",
+    "error": null,
+    "incident_id": "incident_018_v04",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.03618715026780732,
+      "configuration_error": 0.050699536785549386,
+      "data_schema_mismatch": 0.023719515382111776,
+      "external_dependency_failure": 0.022909389496737494,
+      "inconsistent_system_state": 0.024728403800775765,
+      "network_communication": 0.055486360893749635,
+      "resource_exhaustion": 0.028299044348271428,
+      "timeout_performance_degradation": 0.7579705990249971
+    },
+    "supporting_evidence": [],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_032",
+    "error": null,
+    "incident_id": "incident_032_v05",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.05423422585923667,
+      "configuration_error": 0.05441850493606114,
+      "data_schema_mismatch": 0.024270309807941516,
+      "external_dependency_failure": 0.053425340377563274,
+      "inconsistent_system_state": 0.6386622695258767,
+      "network_communication": 0.06507241057310234,
+      "resource_exhaustion": 0.06534420919947638,
+      "timeout_performance_degradation": 0.04457272972074189
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_018",
+    "error": null,
+    "incident_id": "incident_018_v10",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.029779242651252855,
+      "configuration_error": 0.037458448061291214,
+      "data_schema_mismatch": 0.023842118446034392,
+      "external_dependency_failure": 0.027592403899622194,
+      "inconsistent_system_state": 0.02888418130291479,
+      "network_communication": 0.034257773712241174,
+      "resource_exhaustion": 0.04475346680822168,
+      "timeout_performance_degradation": 0.7734323651184216
+    },
+    "supporting_evidence": [],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_026",
+    "error": null,
+    "incident_id": "incident_026_v11",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "data_schema_mismatch",
+    "probabilities": {
+      "authentication_authorization": 0.14721358944652857,
+      "configuration_error": 0.08280047367523216,
+      "data_schema_mismatch": 0.5543400987273713,
+      "external_dependency_failure": 0.050716631859739715,
+      "inconsistent_system_state": 0.046975248920956586,
+      "network_communication": 0.04651195419177459,
+      "resource_exhaustion": 0.037501412302742704,
+      "timeout_performance_degradation": 0.03394059087565443
+    },
+    "supporting_evidence": [],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_003",
+    "error": null,
+    "incident_id": "incident_003_v04",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.18568076032797723,
+      "configuration_error": 0.1275570346487693,
+      "data_schema_mismatch": 0.07229085399550846,
+      "external_dependency_failure": 0.14764722759264204,
+      "inconsistent_system_state": 0.0983275285514562,
+      "network_communication": 0.12552909939387225,
+      "resource_exhaustion": 0.13174264019396165,
+      "timeout_performance_degradation": 0.11122485529581291
+    },
+    "supporting_evidence": [],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_026",
+    "error": null,
+    "incident_id": "incident_026_v01",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "data_schema_mismatch",
+    "probabilities": {
+      "authentication_authorization": 0.03024125055175186,
+      "configuration_error": 0.02541661580335808,
+      "data_schema_mismatch": 0.8626020982803015,
+      "external_dependency_failure": 0.02206940375102347,
+      "inconsistent_system_state": 0.01738365818407526,
+      "network_communication": 0.014662340814946117,
+      "resource_exhaustion": 0.014422281330892286,
+      "timeout_performance_degradation": 0.013202351283651407
+    },
+    "supporting_evidence": [],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_026",
+    "error": null,
+    "incident_id": "incident_026_v09",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "data_schema_mismatch",
+    "probabilities": {
+      "authentication_authorization": 0.06009362700094865,
+      "configuration_error": 0.03296315675156401,
+      "data_schema_mismatch": 0.7588576314549959,
+      "external_dependency_failure": 0.04283219579419454,
+      "inconsistent_system_state": 0.03329333824403795,
+      "network_communication": 0.022860040161263254,
+      "resource_exhaustion": 0.021626876082061413,
+      "timeout_performance_degradation": 0.027473134510934333
+    },
+    "supporting_evidence": [],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_024",
+    "error": null,
+    "incident_id": "incident_024_v06",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.07905701167051844,
+      "configuration_error": 0.06871839910994196,
+      "data_schema_mismatch": 0.037385531094480305,
+      "external_dependency_failure": 0.21728494869919593,
+      "inconsistent_system_state": 0.0626801724741938,
+      "network_communication": 0.15019525571383677,
+      "resource_exhaustion": 0.2206723310470832,
+      "timeout_performance_degradation": 0.16400635019074963
+    },
+    "supporting_evidence": [],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_032",
+    "error": null,
+    "incident_id": "incident_032_v04",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.07266493487213062,
+      "configuration_error": 0.061225663774588296,
+      "data_schema_mismatch": 0.029320305293647677,
+      "external_dependency_failure": 0.07410856442929158,
+      "inconsistent_system_state": 0.5529523767014368,
+      "network_communication": 0.08951293363103184,
+      "resource_exhaustion": 0.06698346400314484,
+      "timeout_performance_degradation": 0.05323175729472834
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_012",
+    "error": null,
+    "incident_id": "incident_012_v06",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.09652264700762418,
+      "configuration_error": 0.10982800356397524,
+      "data_schema_mismatch": 0.041172529497312677,
+      "external_dependency_failure": 0.1922831309943973,
+      "inconsistent_system_state": 0.09863188855483916,
+      "network_communication": 0.25437239044568727,
+      "resource_exhaustion": 0.11606706878548649,
+      "timeout_performance_degradation": 0.09112234115067763
+    },
+    "supporting_evidence": [],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_024",
+    "error": null,
+    "incident_id": "incident_024_v04",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "external_dependency_failure",
+    "probabilities": {
+      "authentication_authorization": 0.06854706660845825,
+      "configuration_error": 0.06875093850339176,
+      "data_schema_mismatch": 0.03569841813358462,
+      "external_dependency_failure": 0.30742505049755353,
+      "inconsistent_system_state": 0.05768921201803856,
+      "network_communication": 0.18793602694509348,
+      "resource_exhaustion": 0.20154178645135748,
+      "timeout_performance_degradation": 0.07241150084252225
+    },
+    "supporting_evidence": [],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_015",
+    "error": null,
+    "incident_id": "incident_015_v00",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.09575029740797343,
+      "configuration_error": 0.14939641557768493,
+      "data_schema_mismatch": 0.12544790501346387,
+      "external_dependency_failure": 0.16275473085408226,
+      "inconsistent_system_state": 0.11456174845009715,
+      "network_communication": 0.10144660730251327,
+      "resource_exhaustion": 0.17290791491929022,
+      "timeout_performance_degradation": 0.07773438047489489
+    },
+    "supporting_evidence": [],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_026",
+    "error": null,
+    "incident_id": "incident_026_v05",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "data_schema_mismatch",
+    "probabilities": {
+      "authentication_authorization": 0.021760614689002172,
+      "configuration_error": 0.018302406629004987,
+      "data_schema_mismatch": 0.8971469839507645,
+      "external_dependency_failure": 0.01641296680263716,
+      "inconsistent_system_state": 0.011985008923059672,
+      "network_communication": 0.01144099841774212,
+      "resource_exhaustion": 0.012137355026618928,
+      "timeout_performance_degradation": 0.01081366556117055
+    },
+    "supporting_evidence": [],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_003",
+    "error": null,
+    "incident_id": "incident_003_v03",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.18862862260881055,
+      "configuration_error": 0.1436926780544564,
+      "data_schema_mismatch": 0.09387652567767084,
+      "external_dependency_failure": 0.14700926767136674,
+      "inconsistent_system_state": 0.0918023790428971,
+      "network_communication": 0.09620798949961067,
+      "resource_exhaustion": 0.13694599451441467,
+      "timeout_performance_degradation": 0.10183654293077309
+    },
+    "supporting_evidence": [],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_032",
+    "error": null,
+    "incident_id": "incident_032_v11",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.19117676427305788,
+      "configuration_error": 0.07372763025588301,
+      "data_schema_mismatch": 0.03906355002337077,
+      "external_dependency_failure": 0.07380463283142875,
+      "inconsistent_system_state": 0.4206349474276038,
+      "network_communication": 0.0721909646578788,
+      "resource_exhaustion": 0.07801535652759574,
+      "timeout_performance_degradation": 0.051386154003181195
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_024",
+    "error": null,
+    "incident_id": "incident_024_v00",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.07905701167051844,
+      "configuration_error": 0.06871839910994196,
+      "data_schema_mismatch": 0.037385531094480305,
+      "external_dependency_failure": 0.21728494869919593,
+      "inconsistent_system_state": 0.0626801724741938,
+      "network_communication": 0.15019525571383677,
+      "resource_exhaustion": 0.2206723310470832,
+      "timeout_performance_degradation": 0.16400635019074963
+    },
+    "supporting_evidence": [],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_012",
+    "error": null,
+    "incident_id": "incident_012_v07",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.06893345534141192,
+      "configuration_error": 0.09644440241436894,
+      "data_schema_mismatch": 0.050008937107569186,
+      "external_dependency_failure": 0.22651007722221592,
+      "inconsistent_system_state": 0.06166579988222462,
+      "network_communication": 0.34508074118613125,
+      "resource_exhaustion": 0.08530776113643763,
+      "timeout_performance_degradation": 0.06604882570964048
+    },
+    "supporting_evidence": [],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_018",
+    "error": null,
+    "incident_id": "incident_018_v03",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.017716879803120606,
+      "configuration_error": 0.020450866882770875,
+      "data_schema_mismatch": 0.016793020923367086,
+      "external_dependency_failure": 0.016090733741165594,
+      "inconsistent_system_state": 0.017529712213648227,
+      "network_communication": 0.0190150887763669,
+      "resource_exhaustion": 0.020126154291803214,
+      "timeout_performance_degradation": 0.8722775433677575
+    },
+    "supporting_evidence": [],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_015",
+    "error": null,
+    "incident_id": "incident_015_v05",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.11705187128114554,
+      "configuration_error": 0.1665885009699631,
+      "data_schema_mismatch": 0.09492132951499824,
+      "external_dependency_failure": 0.11189347720668787,
+      "inconsistent_system_state": 0.09152268525518364,
+      "network_communication": 0.22027052317837192,
+      "resource_exhaustion": 0.08983818856173083,
+      "timeout_performance_degradation": 0.10791342403191889
+    },
+    "supporting_evidence": [],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_015",
+    "error": null,
+    "incident_id": "incident_015_v07",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.14030669636444457,
+      "configuration_error": 0.16876032438048952,
+      "data_schema_mismatch": 0.09347378250327827,
+      "external_dependency_failure": 0.10754881854519102,
+      "inconsistent_system_state": 0.1727268087751529,
+      "network_communication": 0.10478136114745948,
+      "resource_exhaustion": 0.1442144640513176,
+      "timeout_performance_degradation": 0.06818774423266659
+    },
+    "supporting_evidence": [],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_024",
+    "error": null,
+    "incident_id": "incident_024_v01",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.08119766287106253,
+      "configuration_error": 0.07657616829966621,
+      "data_schema_mismatch": 0.04679226186636492,
+      "external_dependency_failure": 0.17406015222525112,
+      "inconsistent_system_state": 0.0694738565775993,
+      "network_communication": 0.11260835306311366,
+      "resource_exhaustion": 0.22573960731178808,
+      "timeout_performance_degradation": 0.21355193778515422
+    },
+    "supporting_evidence": [],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_012",
+    "error": null,
+    "incident_id": "incident_012_v02",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "external_dependency_failure",
+    "probabilities": {
+      "authentication_authorization": 0.09523974419395033,
+      "configuration_error": 0.11240487470140603,
+      "data_schema_mismatch": 0.03776327897683533,
+      "external_dependency_failure": 0.22504998474490032,
+      "inconsistent_system_state": 0.09324470229285846,
+      "network_communication": 0.22075295847634457,
+      "resource_exhaustion": 0.12409051110167642,
+      "timeout_performance_degradation": 0.09145394551202861
+    },
+    "supporting_evidence": [],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_008",
+    "error": null,
+    "incident_id": "incident_008_v01",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.03586208360156264,
+      "configuration_error": 0.25721122760319726,
+      "data_schema_mismatch": 0.041224688394969,
+      "external_dependency_failure": 0.06636618809003571,
+      "inconsistent_system_state": 0.0425590836250591,
+      "network_communication": 0.057081441376048786,
+      "resource_exhaustion": 0.4431068128963043,
+      "timeout_performance_degradation": 0.05658847441282317
+    },
+    "supporting_evidence": [],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_008",
+    "error": null,
+    "incident_id": "incident_008_v04",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.07497624764384749,
+      "configuration_error": 0.21251704137959815,
+      "data_schema_mismatch": 0.0477573130947543,
+      "external_dependency_failure": 0.09328597615648541,
+      "inconsistent_system_state": 0.0672086467802425,
+      "network_communication": 0.13644910367177512,
+      "resource_exhaustion": 0.2942109674980777,
+      "timeout_performance_degradation": 0.07359470377521929
+    },
+    "supporting_evidence": [],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_008",
+    "error": null,
+    "incident_id": "incident_008_v06",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.04833320572949378,
+      "configuration_error": 0.2654363491729365,
+      "data_schema_mismatch": 0.04040790487335372,
+      "external_dependency_failure": 0.0756655697418023,
+      "inconsistent_system_state": 0.04827508353148338,
+      "network_communication": 0.0631830910912647,
+      "resource_exhaustion": 0.39741749065816656,
+      "timeout_performance_degradation": 0.06128130520149897
+    },
+    "supporting_evidence": [],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_003",
+    "error": null,
+    "incident_id": "incident_003_v10",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.23166563078843955,
+      "configuration_error": 0.09306454582564522,
+      "data_schema_mismatch": 0.054801054374979445,
+      "external_dependency_failure": 0.10488073870226969,
+      "inconsistent_system_state": 0.1064756110708996,
+      "network_communication": 0.12292798425709084,
+      "resource_exhaustion": 0.16626398577558493,
+      "timeout_performance_degradation": 0.11992044920509082
+    },
+    "supporting_evidence": [],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_015",
+    "error": null,
+    "incident_id": "incident_015_v02",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.13763352861908704,
+      "configuration_error": 0.09312781995783298,
+      "data_schema_mismatch": 0.07405256791061543,
+      "external_dependency_failure": 0.10469335579722776,
+      "inconsistent_system_state": 0.15023136310883076,
+      "network_communication": 0.12097625175560625,
+      "resource_exhaustion": 0.21041238129471598,
+      "timeout_performance_degradation": 0.10887273155608378
+    },
+    "supporting_evidence": [],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_018",
+    "error": null,
+    "incident_id": "incident_018_v00",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.011001786865174473,
+      "configuration_error": 0.01770782163642148,
+      "data_schema_mismatch": 0.00955609912671992,
+      "external_dependency_failure": 0.010409367175561617,
+      "inconsistent_system_state": 0.010727439721170389,
+      "network_communication": 0.012138596523377353,
+      "resource_exhaustion": 0.01282305739598932,
+      "timeout_performance_degradation": 0.9156358315555855
+    },
+    "supporting_evidence": [],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_018",
+    "error": null,
+    "incident_id": "incident_018_v05",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.013633661638096995,
+      "configuration_error": 0.019748476654729685,
+      "data_schema_mismatch": 0.009420801693396723,
+      "external_dependency_failure": 0.00955291657414481,
+      "inconsistent_system_state": 0.011732702494175662,
+      "network_communication": 0.019026356944496205,
+      "resource_exhaustion": 0.013207566634102427,
+      "timeout_performance_degradation": 0.9036775173668574
+    },
+    "supporting_evidence": [],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_003",
+    "error": null,
+    "incident_id": "incident_003_v00",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.19305212716067954,
+      "configuration_error": 0.14260287332106697,
+      "data_schema_mismatch": 0.07374946871967507,
+      "external_dependency_failure": 0.15015767485509754,
+      "inconsistent_system_state": 0.09474549300873962,
+      "network_communication": 0.09978842418861007,
+      "resource_exhaustion": 0.14034314603588366,
+      "timeout_performance_degradation": 0.10556079271024756
+    },
+    "supporting_evidence": [],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_018",
+    "error": null,
+    "incident_id": "incident_018_v09",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.019782329266311797,
+      "configuration_error": 0.0364759164827603,
+      "data_schema_mismatch": 0.031108671083383672,
+      "external_dependency_failure": 0.03017106289594895,
+      "inconsistent_system_state": 0.024289770472098647,
+      "network_communication": 0.03075184165038525,
+      "resource_exhaustion": 0.02405990006001711,
+      "timeout_performance_degradation": 0.8033605080890943
+    },
+    "supporting_evidence": [],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_032",
+    "error": null,
+    "incident_id": "incident_032_v09",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.11014503309598751,
+      "configuration_error": 0.08588830034608043,
+      "data_schema_mismatch": 0.03891938657050754,
+      "external_dependency_failure": 0.07242497779113928,
+      "inconsistent_system_state": 0.4924954797094287,
+      "network_communication": 0.06418205550501394,
+      "resource_exhaustion": 0.08383431027127948,
+      "timeout_performance_degradation": 0.05211045671056302
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_012",
+    "error": null,
+    "incident_id": "incident_012_v00",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.09074660151073338,
+      "configuration_error": 0.11005961618879394,
+      "data_schema_mismatch": 0.038081805935386764,
+      "external_dependency_failure": 0.2095747563254935,
+      "inconsistent_system_state": 0.08957671108084289,
+      "network_communication": 0.2571656875583496,
+      "resource_exhaustion": 0.11758323363231388,
+      "timeout_performance_degradation": 0.087211587768086
+    },
+    "supporting_evidence": [],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_003",
+    "error": null,
+    "incident_id": "incident_003_v07",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.15666267150009042,
+      "configuration_error": 0.13926195211106301,
+      "data_schema_mismatch": 0.1045551446544621,
+      "external_dependency_failure": 0.10344990821980941,
+      "inconsistent_system_state": 0.11550186093241059,
+      "network_communication": 0.09437598432221375,
+      "resource_exhaustion": 0.15942438028750064,
+      "timeout_performance_degradation": 0.1267680979724501
+    },
+    "supporting_evidence": [],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_024",
+    "error": null,
+    "incident_id": "incident_024_v02",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "external_dependency_failure",
+    "probabilities": {
+      "authentication_authorization": 0.06726851746989469,
+      "configuration_error": 0.057061665835140364,
+      "data_schema_mismatch": 0.030301237632444734,
+      "external_dependency_failure": 0.2668045284047561,
+      "inconsistent_system_state": 0.05659697185149481,
+      "network_communication": 0.16573038681716673,
+      "resource_exhaustion": 0.16947311107520957,
+      "timeout_performance_degradation": 0.18676358091389297
+    },
+    "supporting_evidence": [],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_018",
+    "error": null,
+    "incident_id": "incident_018_v02",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.021660021193304804,
+      "configuration_error": 0.03821413220373525,
+      "data_schema_mismatch": 0.015858027575298944,
+      "external_dependency_failure": 0.021318095175554483,
+      "inconsistent_system_state": 0.021231646392696323,
+      "network_communication": 0.024196671751039966,
+      "resource_exhaustion": 0.026186414660474104,
+      "timeout_performance_degradation": 0.8313349910478962
+    },
+    "supporting_evidence": [],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_008",
+    "error": null,
+    "incident_id": "incident_008_v07",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.07362399037637389,
+      "configuration_error": 0.2532042171759928,
+      "data_schema_mismatch": 0.04600838709700269,
+      "external_dependency_failure": 0.06487944350422495,
+      "inconsistent_system_state": 0.07570038894280569,
+      "network_communication": 0.06311953643712406,
+      "resource_exhaustion": 0.3682778325777553,
+      "timeout_performance_degradation": 0.055186203888720566
+    },
+    "supporting_evidence": [],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_012",
+    "error": null,
+    "incident_id": "incident_012_v09",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "external_dependency_failure",
+    "probabilities": {
+      "authentication_authorization": 0.08093124614117274,
+      "configuration_error": 0.17267683606050738,
+      "data_schema_mismatch": 0.10455928986987878,
+      "external_dependency_failure": 0.2251606413806242,
+      "inconsistent_system_state": 0.0699925623999396,
+      "network_communication": 0.12108050561077686,
+      "resource_exhaustion": 0.13423367676432743,
+      "timeout_performance_degradation": 0.09136524177277307
+    },
+    "supporting_evidence": [],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_008",
+    "error": null,
+    "incident_id": "incident_008_v00",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.04177700192174725,
+      "configuration_error": 0.2740541631372949,
+      "data_schema_mismatch": 0.03675166904517552,
+      "external_dependency_failure": 0.07157510319293905,
+      "inconsistent_system_state": 0.04039554148330178,
+      "network_communication": 0.053941699792414435,
+      "resource_exhaustion": 0.42651932296161715,
+      "timeout_performance_degradation": 0.05498549846550996
+    },
+    "supporting_evidence": [],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_018",
+    "error": null,
+    "incident_id": "incident_018_v08",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.010633324185103035,
+      "configuration_error": 0.01797397339055193,
+      "data_schema_mismatch": 0.00858034565464827,
+      "external_dependency_failure": 0.010157771719072436,
+      "inconsistent_system_state": 0.010002761859599137,
+      "network_communication": 0.011938365753348253,
+      "resource_exhaustion": 0.011728900028319462,
+      "timeout_performance_degradation": 0.9189845574093575
+    },
+    "supporting_evidence": [],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_024",
+    "error": null,
+    "incident_id": "incident_024_v10",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.08393697010576096,
+      "configuration_error": 0.07248292776254787,
+      "data_schema_mismatch": 0.04325873757302524,
+      "external_dependency_failure": 0.19743238376309288,
+      "inconsistent_system_state": 0.0699626300483225,
+      "network_communication": 0.11718142763594679,
+      "resource_exhaustion": 0.16499944977966916,
+      "timeout_performance_degradation": 0.2507454733316346
+    },
+    "supporting_evidence": [],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_032",
+    "error": null,
+    "incident_id": "incident_032_v08",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.06271184979327873,
+      "configuration_error": 0.044335993957399115,
+      "data_schema_mismatch": 0.03423092228249707,
+      "external_dependency_failure": 0.06416755815816354,
+      "inconsistent_system_state": 0.5883290823332212,
+      "network_communication": 0.07535697829562367,
+      "resource_exhaustion": 0.06908561556110908,
+      "timeout_performance_degradation": 0.061781999618707555
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_003",
+    "error": null,
+    "incident_id": "incident_003_v08",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.18313757928878052,
+      "configuration_error": 0.14230496512631782,
+      "data_schema_mismatch": 0.07364943551787698,
+      "external_dependency_failure": 0.148829698006038,
+      "inconsistent_system_state": 0.09473850566527689,
+      "network_communication": 0.11233721290999006,
+      "resource_exhaustion": 0.1395221089622873,
+      "timeout_performance_degradation": 0.10548049452343242
+    },
+    "supporting_evidence": [],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_026",
+    "error": null,
+    "incident_id": "incident_026_v10",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "data_schema_mismatch",
+    "probabilities": {
+      "authentication_authorization": 0.09180525551310484,
+      "configuration_error": 0.04788572951490071,
+      "data_schema_mismatch": 0.5790322829240654,
+      "external_dependency_failure": 0.055340408347643685,
+      "inconsistent_system_state": 0.05642140861533189,
+      "network_communication": 0.06618116699910659,
+      "resource_exhaustion": 0.05685182820448876,
+      "timeout_performance_degradation": 0.0464819198813581
+    },
+    "supporting_evidence": [],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_012",
+    "error": null,
+    "incident_id": "incident_012_v11",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.10266258356364538,
+      "configuration_error": 0.29361950422188826,
+      "data_schema_mismatch": 0.07821077304126763,
+      "external_dependency_failure": 0.13456341904391994,
+      "inconsistent_system_state": 0.05000895581029572,
+      "network_communication": 0.1423459186460386,
+      "resource_exhaustion": 0.1431048165981472,
+      "timeout_performance_degradation": 0.05548402907479725
+    },
+    "supporting_evidence": [],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_015",
+    "error": null,
+    "incident_id": "incident_015_v06",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.1023165757552658,
+      "configuration_error": 0.14456620741146467,
+      "data_schema_mismatch": 0.11938806669977568,
+      "external_dependency_failure": 0.15398730653179385,
+      "inconsistent_system_state": 0.11590834981428089,
+      "network_communication": 0.11823272364991712,
+      "resource_exhaustion": 0.16299153577229084,
+      "timeout_performance_degradation": 0.08260923436521114
+    },
+    "supporting_evidence": [],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_015",
+    "error": null,
+    "incident_id": "incident_015_v04",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.12058218675589016,
+      "configuration_error": 0.13752271943973673,
+      "data_schema_mismatch": 0.09503018771291354,
+      "external_dependency_failure": 0.1081245287470572,
+      "inconsistent_system_state": 0.11310953737288464,
+      "network_communication": 0.1911755537978591,
+      "resource_exhaustion": 0.1291536317975877,
+      "timeout_performance_degradation": 0.10530165437607082
+    },
+    "supporting_evidence": [],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_032",
+    "error": null,
+    "incident_id": "incident_032_v02",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.0845308770595721,
+      "configuration_error": 0.08401436021868726,
+      "data_schema_mismatch": 0.02994567096793821,
+      "external_dependency_failure": 0.0652474319133622,
+      "inconsistent_system_state": 0.5610191244439783,
+      "network_communication": 0.06584924097528068,
+      "resource_exhaustion": 0.06315964304025712,
+      "timeout_performance_degradation": 0.046233651380924126
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_026",
+    "error": null,
+    "incident_id": "incident_026_v03",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "data_schema_mismatch",
+    "probabilities": {
+      "authentication_authorization": 0.07291172032786675,
+      "configuration_error": 0.04272233928504133,
+      "data_schema_mismatch": 0.7061780645449183,
+      "external_dependency_failure": 0.0500180424906732,
+      "inconsistent_system_state": 0.033986273242571724,
+      "network_communication": 0.035729825380156816,
+      "resource_exhaustion": 0.031777289984283606,
+      "timeout_performance_degradation": 0.026676444744488322
+    },
+    "supporting_evidence": [],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_018",
+    "error": null,
+    "incident_id": "incident_018_v06",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.011001786865174473,
+      "configuration_error": 0.01770782163642148,
+      "data_schema_mismatch": 0.00955609912671992,
+      "external_dependency_failure": 0.010409367175561617,
+      "inconsistent_system_state": 0.010727439721170389,
+      "network_communication": 0.012138596523377353,
+      "resource_exhaustion": 0.01282305739598932,
+      "timeout_performance_degradation": 0.9156358315555855
+    },
+    "supporting_evidence": [],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_018",
+    "error": null,
+    "incident_id": "incident_018_v11",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.05366280348730195,
+      "configuration_error": 0.10474808558307738,
+      "data_schema_mismatch": 0.03613863301088662,
+      "external_dependency_failure": 0.04394408996564713,
+      "inconsistent_system_state": 0.035556456391311206,
+      "network_communication": 0.03476528934090041,
+      "resource_exhaustion": 0.05297280904147577,
+      "timeout_performance_degradation": 0.6382118331793996
+    },
+    "supporting_evidence": [],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_024",
+    "error": null,
+    "incident_id": "incident_024_v05",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.08294463022437294,
+      "configuration_error": 0.07441303998540086,
+      "data_schema_mismatch": 0.040418963005277794,
+      "external_dependency_failure": 0.1774154983332644,
+      "inconsistent_system_state": 0.06344005355989865,
+      "network_communication": 0.2013108831798316,
+      "resource_exhaustion": 0.17713638054565603,
+      "timeout_performance_degradation": 0.1829205511662977
+    },
+    "supporting_evidence": [],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_012",
+    "error": null,
+    "incident_id": "incident_012_v01",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.06548660633980345,
+      "configuration_error": 0.17552577949033676,
+      "data_schema_mismatch": 0.11230369999539608,
+      "external_dependency_failure": 0.15675930356579262,
+      "inconsistent_system_state": 0.08844412732497216,
+      "network_communication": 0.17128223178050442,
+      "resource_exhaustion": 0.1573100945161397,
+      "timeout_performance_degradation": 0.07288815698705488
+    },
+    "supporting_evidence": [],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_008",
+    "error": null,
+    "incident_id": "incident_008_v02",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.04300057040256821,
+      "configuration_error": 0.1774204202889923,
+      "data_schema_mismatch": 0.02424915505063743,
+      "external_dependency_failure": 0.06226751534584056,
+      "inconsistent_system_state": 0.04761821587830309,
+      "network_communication": 0.05047108011631069,
+      "resource_exhaustion": 0.5442601896637538,
+      "timeout_performance_degradation": 0.05071285325359399
+    },
+    "supporting_evidence": [],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_003",
+    "error": null,
+    "incident_id": "incident_003_v06",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.18365085061038172,
+      "configuration_error": 0.13984542777422507,
+      "data_schema_mismatch": 0.07866074661228205,
+      "external_dependency_failure": 0.14563268760885856,
+      "inconsistent_system_state": 0.09645608679942697,
+      "network_communication": 0.1011893296443805,
+      "resource_exhaustion": 0.14992785041958628,
+      "timeout_performance_degradation": 0.10463702053085894
+    },
+    "supporting_evidence": [],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_026",
+    "error": null,
+    "incident_id": "incident_026_v06",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "data_schema_mismatch",
+    "probabilities": {
+      "authentication_authorization": 0.03076746487950062,
+      "configuration_error": 0.022285722770631487,
+      "data_schema_mismatch": 0.870177526978698,
+      "external_dependency_failure": 0.01916155030497643,
+      "inconsistent_system_state": 0.014270834176633843,
+      "network_communication": 0.015356574392320334,
+      "resource_exhaustion": 0.015525331362929705,
+      "timeout_performance_degradation": 0.012454995134309543
+    },
+    "supporting_evidence": [],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_003",
+    "error": null,
+    "incident_id": "incident_003_v01",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.12340514431556637,
+      "configuration_error": 0.1789114227951493,
+      "data_schema_mismatch": 0.09133509399077959,
+      "external_dependency_failure": 0.1786873503463246,
+      "inconsistent_system_state": 0.11399920803849045,
+      "network_communication": 0.07351961359523813,
+      "resource_exhaustion": 0.1485261114375814,
+      "timeout_performance_degradation": 0.09161605548087014
+    },
+    "supporting_evidence": [],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_008",
+    "error": null,
+    "incident_id": "incident_008_v09",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.07070568481053663,
+      "configuration_error": 0.22391160355490325,
+      "data_schema_mismatch": 0.04863961159126426,
+      "external_dependency_failure": 0.06351178784091943,
+      "inconsistent_system_state": 0.08319810306892904,
+      "network_communication": 0.07014040261801209,
+      "resource_exhaustion": 0.3803342935639913,
+      "timeout_performance_degradation": 0.059558512951444056
+    },
+    "supporting_evidence": [],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_012",
+    "error": null,
+    "incident_id": "incident_012_v10",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "external_dependency_failure",
+    "probabilities": {
+      "authentication_authorization": 0.11468439277117025,
+      "configuration_error": 0.1397870991549214,
+      "data_schema_mismatch": 0.05130741658825652,
+      "external_dependency_failure": 0.17844748227555632,
+      "inconsistent_system_state": 0.11229309244453343,
+      "network_communication": 0.17308930287183755,
+      "resource_exhaustion": 0.12008270054715717,
+      "timeout_performance_degradation": 0.11030851334656729
+    },
+    "supporting_evidence": [],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_003",
+    "error": null,
+    "incident_id": "incident_003_v11",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "external_dependency_failure",
+    "probabilities": {
+      "authentication_authorization": 0.15903212768130293,
+      "configuration_error": 0.10980922274101204,
+      "data_schema_mismatch": 0.08363673246199141,
+      "external_dependency_failure": 0.1819126171751544,
+      "inconsistent_system_state": 0.1538075931135957,
+      "network_communication": 0.07269048394846542,
+      "resource_exhaustion": 0.11486104126387024,
+      "timeout_performance_degradation": 0.12425018161460791
+    },
+    "supporting_evidence": [],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_024",
+    "error": null,
+    "incident_id": "incident_024_v07",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.14786265380478222,
+      "configuration_error": 0.11408276513877204,
+      "data_schema_mismatch": 0.04742413946732621,
+      "external_dependency_failure": 0.15190254429608843,
+      "inconsistent_system_state": 0.061391081972322584,
+      "network_communication": 0.13077320554986044,
+      "resource_exhaustion": 0.20667810326975228,
+      "timeout_performance_degradation": 0.13988550650109577
+    },
+    "supporting_evidence": [],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_012",
+    "error": null,
+    "incident_id": "incident_012_v04",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.09002025837906565,
+      "configuration_error": 0.09837279538446972,
+      "data_schema_mismatch": 0.032802763992415405,
+      "external_dependency_failure": 0.1950276962725606,
+      "inconsistent_system_state": 0.08243611769803531,
+      "network_communication": 0.3246356646730288,
+      "resource_exhaustion": 0.10625765622363187,
+      "timeout_performance_degradation": 0.07044704737679261
+    },
+    "supporting_evidence": [],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_032",
+    "error": null,
+    "incident_id": "incident_032_v03",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.09740268014069736,
+      "configuration_error": 0.13124532149869086,
+      "data_schema_mismatch": 0.04810371238139894,
+      "external_dependency_failure": 0.1209121190108338,
+      "inconsistent_system_state": 0.3330053387376177,
+      "network_communication": 0.10376660504053477,
+      "resource_exhaustion": 0.09682694462312136,
+      "timeout_performance_degradation": 0.0687372785671052
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_015",
+    "error": null,
+    "incident_id": "incident_015_v09",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.14584646268500048,
+      "configuration_error": 0.22308515254688283,
+      "data_schema_mismatch": 0.09156501670476398,
+      "external_dependency_failure": 0.1216542800373724,
+      "inconsistent_system_state": 0.07849974207708457,
+      "network_communication": 0.10734418623738354,
+      "resource_exhaustion": 0.14626234475894212,
+      "timeout_performance_degradation": 0.08574281495257013
+    },
+    "supporting_evidence": [],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_026",
+    "error": null,
+    "incident_id": "incident_026_v07",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "data_schema_mismatch",
+    "probabilities": {
+      "authentication_authorization": 0.0634106497291024,
+      "configuration_error": 0.03315313930522048,
+      "data_schema_mismatch": 0.7585103207913209,
+      "external_dependency_failure": 0.0403461695581935,
+      "inconsistent_system_state": 0.029822478021387246,
+      "network_communication": 0.022857770630559045,
+      "resource_exhaustion": 0.02265160148231996,
+      "timeout_performance_degradation": 0.02924787048189659
+    },
+    "supporting_evidence": [],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_015",
+    "error": null,
+    "incident_id": "incident_015_v08",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "data_schema_mismatch",
+    "probabilities": {
+      "authentication_authorization": 0.09212929363689858,
+      "configuration_error": 0.14913320506263592,
+      "data_schema_mismatch": 0.22008832996139435,
+      "external_dependency_failure": 0.16020454531484762,
+      "inconsistent_system_state": 0.08986876355018557,
+      "network_communication": 0.10658800826206025,
+      "resource_exhaustion": 0.10834148931541185,
+      "timeout_performance_degradation": 0.07364636489656583
+    },
+    "supporting_evidence": [],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_015",
+    "error": null,
+    "incident_id": "incident_015_v11",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "external_dependency_failure",
+    "probabilities": {
+      "authentication_authorization": 0.09806306697355283,
+      "configuration_error": 0.11720055006088556,
+      "data_schema_mismatch": 0.13964621159792187,
+      "external_dependency_failure": 0.19935967751479655,
+      "inconsistent_system_state": 0.10965618334881341,
+      "network_communication": 0.08608505521502757,
+      "resource_exhaustion": 0.1293363065731988,
+      "timeout_performance_degradation": 0.1206529487158035
+    },
+    "supporting_evidence": [],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_024",
+    "error": null,
+    "incident_id": "incident_024_v09",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.08429713510810977,
+      "configuration_error": 0.09925586629653635,
+      "data_schema_mismatch": 0.06111444394849109,
+      "external_dependency_failure": 0.156384132774097,
+      "inconsistent_system_state": 0.08620408887960727,
+      "network_communication": 0.1275951979542021,
+      "resource_exhaustion": 0.2444612281255289,
+      "timeout_performance_degradation": 0.14068790691342745
+    },
+    "supporting_evidence": [],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_008",
+    "error": null,
+    "incident_id": "incident_008_v11",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.05140794822346988,
+      "configuration_error": 0.21817775045426904,
+      "data_schema_mismatch": 0.06291171599254043,
+      "external_dependency_failure": 0.08581420070316995,
+      "inconsistent_system_state": 0.06539068527195088,
+      "network_communication": 0.08529438064336518,
+      "resource_exhaustion": 0.3627612986180183,
+      "timeout_performance_degradation": 0.06824202009321635
+    },
+    "supporting_evidence": [],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_024",
+    "error": null,
+    "incident_id": "incident_024_v03",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.08828947260921254,
+      "configuration_error": 0.0840428112357854,
+      "data_schema_mismatch": 0.05345209277952551,
+      "external_dependency_failure": 0.1669025900674613,
+      "inconsistent_system_state": 0.07488254650239423,
+      "network_communication": 0.11280701115266399,
+      "resource_exhaustion": 0.21629317502954892,
+      "timeout_performance_degradation": 0.20333030062340807
+    },
+    "supporting_evidence": [],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_008",
+    "error": null,
+    "incident_id": "incident_008_v08",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.04080357260082208,
+      "configuration_error": 0.29768633652466736,
+      "data_schema_mismatch": 0.03588282555427193,
+      "external_dependency_failure": 0.07025629242370292,
+      "inconsistent_system_state": 0.03610687536128256,
+      "network_communication": 0.04946891684569265,
+      "resource_exhaustion": 0.4164780686913433,
+      "timeout_performance_degradation": 0.053317111998217176
+    },
+    "supporting_evidence": [],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_026",
+    "error": null,
+    "incident_id": "incident_026_v08",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "data_schema_mismatch",
+    "probabilities": {
+      "authentication_authorization": 0.022666482945940127,
+      "configuration_error": 0.01972805601207078,
+      "data_schema_mismatch": 0.8995633756196333,
+      "external_dependency_failure": 0.015536028607134962,
+      "inconsistent_system_state": 0.011391290093697288,
+      "network_communication": 0.010920458724150673,
+      "resource_exhaustion": 0.010472406527521608,
+      "timeout_performance_degradation": 0.00972190146985119
+    },
+    "supporting_evidence": [],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_012",
+    "error": null,
+    "incident_id": "incident_012_v08",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.06338899515459036,
+      "configuration_error": 0.24534286200509947,
+      "data_schema_mismatch": 0.030708297201613107,
+      "external_dependency_failure": 0.17171905427835277,
+      "inconsistent_system_state": 0.061683829306136535,
+      "network_communication": 0.2550826942117589,
+      "resource_exhaustion": 0.10492493337984786,
+      "timeout_performance_degradation": 0.06714933446260103
+    },
+    "supporting_evidence": [],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_026",
+    "error": null,
+    "incident_id": "incident_026_v04",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "data_schema_mismatch",
+    "probabilities": {
+      "authentication_authorization": 0.0644621319118832,
+      "configuration_error": 0.04361811106311722,
+      "data_schema_mismatch": 0.7253837566796155,
+      "external_dependency_failure": 0.03810887892141515,
+      "inconsistent_system_state": 0.02913308549457088,
+      "network_communication": 0.04271312836808244,
+      "resource_exhaustion": 0.02635568498428655,
+      "timeout_performance_degradation": 0.030225222577029042
+    },
+    "supporting_evidence": [],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_003",
+    "error": null,
+    "incident_id": "incident_003_v02",
+    "model_name": "tfidf_logistic_regression",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.2190215295534578,
+      "configuration_error": 0.09776681146587332,
+      "data_schema_mismatch": 0.050276409731227406,
+      "external_dependency_failure": 0.1087729109803652,
+      "inconsistent_system_state": 0.11908635134875183,
+      "network_communication": 0.11959168366629348,
+      "resource_exhaustion": 0.16577276867254434,
+      "timeout_performance_degradation": 0.11971153458148652
+    },
+    "supporting_evidence": [],
+    "truth": "authentication_authorization"
+  }
+]

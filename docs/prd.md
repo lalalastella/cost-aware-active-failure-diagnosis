@@ -275,8 +275,9 @@ The project is complete when:
 
 - Synthetic scenarios may be easier or more regular than real incidents.
 - Closely related labels may remain ambiguous without additional evidence.
-- With 32 indivisible base scenarios, a near-70/15/15 leakage-safe split cannot put
-  all eight labels into each held-out split; metrics must disclose label coverage.
+- With only four scenarios per label, uncertainty remains high even under
+  stratified four-fold scenario-group evaluation; metrics must report fold
+  variation and scenario-level support.
 - LLM results may vary by model version, sampling parameters, and service access.
 - Retrieved labels can bias the LLM or create unsupported explanations.
 - Simulator-defined outcomes simplify the uncertainty of real diagnostic actions.
@@ -286,4 +287,3 @@ The project is complete when:
 If all core experiments finish early, run a small cross-domain transfer experiment
 on simulated equipment incidents. This moonshot must not delay the required software
 incident evaluation.
-

@@ -1,0 +1,2882 @@
+[
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.44795870541189753,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4156141368766454,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3402603398750718,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_032_v00",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.3919079928397073,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.362595384313097,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.36152625879529277,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_012_v03",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.38712835529427825,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.36891076276104035,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.36634054876705713,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_024_v11",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4100052646115317,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3606088502317428,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.34367403126994184,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_024_v08",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4421448516680237,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4120103662850432,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3340435695405831,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_032_v06",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.39469394669890523,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.38134773317738424,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_002",
+        "incident_id": "incident_002_v00",
+        "key_observation": "The token contains invoice.read but not invoice.write.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3692278521315668,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_032_v10",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.4059395615784617,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.37444944296979094,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3626454015976822,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_015_v10",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5813172558373636,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_025",
+        "incident_id": "incident_025_v00",
+        "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.41740383112897467,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.23279665549619297,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_026_v00",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.46362789995791437,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3647230558057738,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.2953756001797772,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_008_v10",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.6319554783305349,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_025",
+        "incident_id": "incident_025_v00",
+        "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.3595328549566198,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_002",
+        "incident_id": "incident_002_v00",
+        "key_observation": "The token contains invoice.read but not invoice.write.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.22489073231678117,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_026_v02",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3916898977331445,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3737420192371,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.37118004838930174,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_003_v05",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_017",
+        "incident_id": "incident_017_v00",
+        "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5866215425991412,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4206243327800613,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_006",
+        "incident_id": "incident_006_v00",
+        "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+        "root_cause": "configuration_error",
+        "similarity": 0.31469221143143106,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_018_v01",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4104032041872322,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3674507397571067,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3061649200561938,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_032_v07",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3998466183249938,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3815850492658084,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.36715663133336257,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_015_v01",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_017",
+        "incident_id": "incident_017_v00",
+        "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.6157417019044287,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4070010368992889,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_006",
+        "incident_id": "incident_006_v00",
+        "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+        "root_cause": "configuration_error",
+        "similarity": 0.29171355485354616,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_018_v07",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4343651046472213,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4017567087718115,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3358934580415226,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_032_v01",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.39592799363375375,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.38688038041631756,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.35534346037049086,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_015_v03",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3871794366119056,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3733114192005232,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3615267321086895,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_003_v09",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.43829723644746355,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3827978449150342,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.2884066365561287,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_008_v03",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.42408156190943386,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.410446674466176,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.27728112304065405,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_008_v05",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.42445298991999053,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.3932527071961209,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.38034723141482085,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_012_v05",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_017",
+        "incident_id": "incident_017_v00",
+        "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5928186090354782,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.38043235853000484,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_006",
+        "incident_id": "incident_006_v00",
+        "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+        "root_cause": "configuration_error",
+        "similarity": 0.33229664104670625,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_018_v04",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4557703600742757,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.44486740361123295,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3386034895156472,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_032_v05",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_017",
+        "incident_id": "incident_017_v00",
+        "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5598163426738089,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.43849195775016625,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_006",
+        "incident_id": "incident_006_v00",
+        "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3018057137037541,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_018_v10",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.46981802225342384,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_025",
+        "incident_id": "incident_025_v00",
+        "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.41865488885603147,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_002",
+        "incident_id": "incident_002_v00",
+        "key_observation": "The token contains invoice.read but not invoice.write.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.24487779941666318,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_026_v11",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.40489126278326704,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3866822421341073,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3862281147643382,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_003_v04",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5869758509964822,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_025",
+        "incident_id": "incident_025_v00",
+        "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.40750051076920923,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.2282293792026325,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_026_v01",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.563305820796767,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_025",
+        "incident_id": "incident_025_v00",
+        "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.391067893686357,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_002",
+        "incident_id": "incident_002_v00",
+        "key_observation": "The token contains invoice.read but not invoice.write.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.22023544199609907,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_026_v09",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4114420299143449,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3751589749806704,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.34266216821174217,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_024_v06",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4481409066355046,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.41559198147155185,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3390193243183097,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_032_v04",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.4145008312212093,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.38524142909077397,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.37259886149465327,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_012_v06",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4000265155495679,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.38124057444912496,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.3787907245901958,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_024_v04",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.4035501206109663,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.39509165630861975,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3627668549491934,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_015_v00",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5794323497845817,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_025",
+        "incident_id": "incident_025_v00",
+        "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.4133692927862758,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.22406337329906084,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_026_v05",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.39658294519097226,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3783697110065001,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3769324828563234,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_003_v03",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.37042209466163545,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.34893806391671656,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_002",
+        "incident_id": "incident_002_v00",
+        "key_observation": "The token contains invoice.read but not invoice.write.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3418823872531252,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_032_v11",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.40233365466418247,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.37636566002401844,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.337243545262807,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_024_v00",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.38937204446475276,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.362046749251193,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3619951228773525,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_012_v07",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_017",
+        "incident_id": "incident_017_v00",
+        "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.617317270482643,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3967444003451765,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_006",
+        "incident_id": "incident_006_v00",
+        "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+        "root_cause": "configuration_error",
+        "similarity": 0.273581536477744,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_018_v03",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4144127769037498,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3807076460005668,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.3656019838426326,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_015_v05",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.380772541491267,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3727914982824544,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.3582508647119957,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_015_v07",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4109126877456343,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.40295161859751255,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3608893135790217,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_024_v01",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.3975188973961832,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.3947778796234558,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.38182235186422114,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_012_v02",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.42151758329723754,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.41753953592735765,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.28745225861523616,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_008_v01",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.4103804639633622,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3941173181126544,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3200776423058996,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_008_v04",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4269277934332615,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3861893181521524,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_021",
+        "incident_id": "incident_021_v00",
+        "key_observation": "Memory climbs to the 512 MB container limit immediately before termination.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.28881152455408815,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_008_v06",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3997371213793001,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3977942896794547,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_002",
+        "incident_id": "incident_002_v00",
+        "key_observation": "The token contains invoice.read but not invoice.write.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3848749506587562,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_003_v10",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.4135936930409917,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3842678652326157,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_002",
+        "incident_id": "incident_002_v00",
+        "key_observation": "The token contains invoice.read but not invoice.write.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.37186352187696,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_015_v02",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_017",
+        "incident_id": "incident_017_v00",
+        "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.634906210721714,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.43038623148935545,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_006",
+        "incident_id": "incident_006_v00",
+        "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+        "root_cause": "configuration_error",
+        "similarity": 0.30847463806056086,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_018_v00",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_017",
+        "incident_id": "incident_017_v00",
+        "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.6361271378650588,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.424280518121885,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_006",
+        "incident_id": "incident_006_v00",
+        "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3006568809910117,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_018_v05",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.40489126278326704,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3866822421341073,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3862281147643382,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_003_v00",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_017",
+        "incident_id": "incident_017_v00",
+        "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5667386542121243,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4142873057096734,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_006",
+        "incident_id": "incident_006_v00",
+        "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+        "root_cause": "configuration_error",
+        "similarity": 0.29542747565316296,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_018_v09",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3905449707944371,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.34937332488028094,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.29259109362562336,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_032_v09",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.41619092037202343,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.38698353395063345,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3742837952488446,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_012_v00",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.41291668166787016,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.384271674554969,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_002",
+        "incident_id": "incident_002_v00",
+        "key_observation": "The token contains invoice.read but not invoice.write.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.37726443575659924,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_003_v07",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4238732492092164,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3965354316454252,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.35514288349147727,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_024_v02",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_017",
+        "incident_id": "incident_017_v00",
+        "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5791200622117952,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4721419188563298,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_006",
+        "incident_id": "incident_006_v00",
+        "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3379228541110677,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_018_v02",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.4084466378983788,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3966779841649043,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.27324169103218926,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_008_v07",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.3447347950429617,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3398348150488945,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.33474431581052083,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_012_v09",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.42860970889177663,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4144905189119669,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.2850214550345789,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_008_v00",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_017",
+        "incident_id": "incident_017_v00",
+        "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.6189666718706786,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4455725035698518,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_006",
+        "incident_id": "incident_006_v00",
+        "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3193592329680449,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_018_v08",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4306629723183345,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3694718084501827,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.32758401373020213,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_024_v10",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.44446586585333414,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4350939546372968,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3372746802745064,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_032_v08",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.40489126278326704,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3866822421341073,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3862281147643382,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_003_v08",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5480560715032562,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_025",
+        "incident_id": "incident_025_v00",
+        "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.2634803478416112,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_002",
+        "incident_id": "incident_002_v00",
+        "key_observation": "The token contains invoice.read but not invoice.write.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.24333482699738013,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_026_v10",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.34049828906891366,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.335658525782925,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.33063058457682526,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_012_v11",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.4000381850760282,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3913091154528611,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.35762963782058366,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_015_v06",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.4035501206109663,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.39509165630861975,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3627668549491934,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_015_v04",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.43252995307474934,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4232868244520468,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_002",
+        "incident_id": "incident_002_v00",
+        "key_observation": "The token contains invoice.read but not invoice.write.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.35236892451090024,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_032_v02",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.500778662341116,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_025",
+        "incident_id": "incident_025_v00",
+        "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.339900299917654,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_002",
+        "incident_id": "incident_002_v00",
+        "key_observation": "The token contains invoice.read but not invoice.write.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.24704407650937724,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_026_v03",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_017",
+        "incident_id": "incident_017_v00",
+        "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5887773327721674,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.45496533856878385,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_006",
+        "incident_id": "incident_006_v00",
+        "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3250377537524568,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_018_v06",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_017",
+        "incident_id": "incident_017_v00",
+        "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5048545262015187,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3482468659016107,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_006",
+        "incident_id": "incident_006_v00",
+        "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3420804148488041,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_018_v11",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.389003080168094,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.364046650833568,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.32491790816550264,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_024_v05",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.3623060166247088,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.35715628338420435,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3446336407639654,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_012_v01",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.45180084702799495,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.39771448580557045,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.2911034999798398,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_008_v02",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.40141716341261585,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.38295452005174885,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.38226991447318315,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_003_v06",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.4661726682519067,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_025",
+        "incident_id": "incident_025_v00",
+        "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.4594474193192945,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_002",
+        "incident_id": "incident_002_v00",
+        "key_observation": "The token contains invoice.read but not invoice.write.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.25636202187245116,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_026_v06",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.40320718507391873,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3847077661336474,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3846351679912704,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_003_v01",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.407003463410724,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.38468216768215935,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.27974912061237567,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_008_v09",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.3721208328379029,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3705330466381826,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.36955494270515216,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_012_v10",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3782657763666378,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.369742622831536,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.36487742380501514,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_003_v11",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.37693047110675554,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3526020851018994,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.33635679458803774,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_024_v07",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.42644202904577494,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.3965152417974417,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3835026985744876,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_012_v04",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_030",
+        "incident_id": "incident_030_v00",
+        "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.41151189576876196,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3732809514850588,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.35667463916873465,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_032_v03",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3820587790373148,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3646096061337513,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3508230602782358,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_015_v09",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5584096344487316,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_025",
+        "incident_id": "incident_025_v00",
+        "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.4009554480237909,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_002",
+        "incident_id": "incident_002_v00",
+        "key_observation": "The token contains invoice.read but not invoice.write.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.22902995562410353,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_026_v07",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.37383213670613497,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.3567513085534,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_025",
+        "incident_id": "incident_025_v00",
+        "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.35511359164032436,
+        "useful_action": "validate_payload_schema"
+      }
+    ],
+    "query_incident_id": "incident_015_v08",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.368768831089925,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.3519970010020716,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_025",
+        "incident_id": "incident_025_v00",
+        "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.3504943960829355,
+        "useful_action": "validate_payload_schema"
+      }
+    ],
+    "query_incident_id": "incident_015_v11",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.38850988375951667,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.38098284908383667,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.341213764991921,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_024_v09",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.393194373309731,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.39234424573024435,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_021",
+        "incident_id": "incident_021_v00",
+        "key_observation": "Memory climbs to the 512 MB container limit immediately before termination.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.31121702278561447,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_008_v11",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4066823368330523,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.34907721692345295,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_021",
+        "incident_id": "incident_021_v00",
+        "key_observation": "Memory climbs to the 512 MB container limit immediately before termination.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3359307818211778,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_024_v03",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.42860970889177663,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4144905189119669,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.2850214550345789,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_008_v08",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.6097577642869747,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_025",
+        "incident_id": "incident_025_v00",
+        "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.41168206459084616,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.22960548183110327,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_026_v08",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_006",
+        "incident_id": "incident_006_v00",
+        "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4116030518722837,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_016",
+        "incident_id": "incident_016_v00",
+        "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+        "root_cause": "network_communication",
+        "similarity": 0.3998280886849988,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.3717690107072527,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_012_v08",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.494845627126034,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_025",
+        "incident_id": "incident_025_v00",
+        "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.4557393221183878,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_011",
+        "incident_id": "incident_011_v00",
+        "key_observation": "Broker reports the notifications partition without a leader.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.2541773267396782,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_026_v04",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4073840272451338,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.4073071498690691,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_002",
+        "incident_id": "incident_002_v00",
+        "key_observation": "The token contains invoice.read but not invoice.write.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3942461796345537,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_003_v02",
+    "true_label": "authentication_authorization"
+  }
+]

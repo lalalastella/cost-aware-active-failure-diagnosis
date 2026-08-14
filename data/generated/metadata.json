@@ -1,59 +1,189 @@
 {
-  "seed": 175,
-  "variants_per_scenario": 12,
-  "incident_count": 384,
-  "scenario_count": 32,
-  "split_rule": "base_scenario_id",
-  "splits": {
-    "train": {
-      "scenario_count": 22,
-      "incident_count": 264,
+  "active_fold": 0,
+  "folds": [
+    {
       "base_scenario_ids": [
-        "auth_001_expired_token",
-        "auth_002_missing_scope",
-        "auth_003_rotated_api_key",
-        "config_002_low_client_timeout",
-        "config_003_missing_feature_flag",
-        "dependency_001_payment_outage",
-        "dependency_003_queue_unavailable",
-        "dependency_004_search_cluster",
-        "network_001_dns_failure",
-        "network_003_tls_handshake",
-        "network_004_packet_loss",
-        "performance_001_slow_query",
-        "performance_002_lock_contention",
-        "performance_003_thread_contention",
-        "resource_001_memory_limit",
-        "resource_003_connection_pool",
-        "schema_001_user_id_type",
-        "schema_002_missing_required_field",
-        "schema_003_timestamp_format",
-        "state_002_replication_lag",
-        "state_003_orphaned_workflow",
-        "state_004_session_mismatch"
-      ]
+        "scenario_001",
+        "scenario_005",
+        "scenario_010",
+        "scenario_014",
+        "scenario_019",
+        "scenario_023",
+        "scenario_028",
+        "scenario_031"
+      ],
+      "fold_index": 0,
+      "label_counts": {
+        "authentication_authorization": 1,
+        "configuration_error": 1,
+        "data_schema_mismatch": 1,
+        "external_dependency_failure": 1,
+        "inconsistent_system_state": 1,
+        "network_communication": 1,
+        "resource_exhaustion": 1,
+        "timeout_performance_degradation": 1
+      },
+      "scenario_count": 8
+    },
+    {
+      "base_scenario_ids": [
+        "scenario_003",
+        "scenario_008",
+        "scenario_012",
+        "scenario_015",
+        "scenario_018",
+        "scenario_024",
+        "scenario_026",
+        "scenario_032"
+      ],
+      "fold_index": 1,
+      "label_counts": {
+        "authentication_authorization": 1,
+        "configuration_error": 1,
+        "data_schema_mismatch": 1,
+        "external_dependency_failure": 1,
+        "inconsistent_system_state": 1,
+        "network_communication": 1,
+        "resource_exhaustion": 1,
+        "timeout_performance_degradation": 1
+      },
+      "scenario_count": 8
+    },
+    {
+      "base_scenario_ids": [
+        "scenario_004",
+        "scenario_007",
+        "scenario_009",
+        "scenario_013",
+        "scenario_020",
+        "scenario_022",
+        "scenario_027",
+        "scenario_029"
+      ],
+      "fold_index": 2,
+      "label_counts": {
+        "authentication_authorization": 1,
+        "configuration_error": 1,
+        "data_schema_mismatch": 1,
+        "external_dependency_failure": 1,
+        "inconsistent_system_state": 1,
+        "network_communication": 1,
+        "resource_exhaustion": 1,
+        "timeout_performance_degradation": 1
+      },
+      "scenario_count": 8
+    },
+    {
+      "base_scenario_ids": [
+        "scenario_002",
+        "scenario_006",
+        "scenario_011",
+        "scenario_016",
+        "scenario_017",
+        "scenario_021",
+        "scenario_025",
+        "scenario_030"
+      ],
+      "fold_index": 3,
+      "label_counts": {
+        "authentication_authorization": 1,
+        "configuration_error": 1,
+        "data_schema_mismatch": 1,
+        "external_dependency_failure": 1,
+        "inconsistent_system_state": 1,
+        "network_communication": 1,
+        "resource_exhaustion": 1,
+        "timeout_performance_degradation": 1
+      },
+      "scenario_count": 8
+    }
+  ],
+  "incident_count": 384,
+  "n_folds": 4,
+  "scenario_count": 32,
+  "seed": 175,
+  "split_rule": "stratified_base_scenario_group",
+  "splits": {
+    "test": {
+      "base_scenario_ids": [
+        "scenario_001",
+        "scenario_005",
+        "scenario_010",
+        "scenario_014",
+        "scenario_019",
+        "scenario_023",
+        "scenario_028",
+        "scenario_031"
+      ],
+      "incident_count": 96,
+      "label_counts": {
+        "authentication_authorization": 1,
+        "configuration_error": 1,
+        "data_schema_mismatch": 1,
+        "external_dependency_failure": 1,
+        "inconsistent_system_state": 1,
+        "network_communication": 1,
+        "resource_exhaustion": 1,
+        "timeout_performance_degradation": 1
+      },
+      "scenario_count": 8
+    },
+    "train": {
+      "base_scenario_ids": [
+        "scenario_002",
+        "scenario_004",
+        "scenario_006",
+        "scenario_007",
+        "scenario_009",
+        "scenario_011",
+        "scenario_013",
+        "scenario_016",
+        "scenario_017",
+        "scenario_020",
+        "scenario_021",
+        "scenario_022",
+        "scenario_025",
+        "scenario_027",
+        "scenario_029",
+        "scenario_030"
+      ],
+      "incident_count": 192,
+      "label_counts": {
+        "authentication_authorization": 2,
+        "configuration_error": 2,
+        "data_schema_mismatch": 2,
+        "external_dependency_failure": 2,
+        "inconsistent_system_state": 2,
+        "network_communication": 2,
+        "resource_exhaustion": 2,
+        "timeout_performance_degradation": 2
+      },
+      "scenario_count": 16
     },
     "validation": {
-      "scenario_count": 5,
-      "incident_count": 60,
       "base_scenario_ids": [
-        "config_004_bad_pool_size",
-        "dependency_002_database_readonly",
-        "resource_002_disk_full",
-        "schema_004_enum_version",
-        "state_001_stale_order_cache"
-      ]
-    },
-    "test": {
-      "scenario_count": 5,
-      "incident_count": 60,
-      "base_scenario_ids": [
-        "auth_004_service_account_binding",
-        "config_001_wrong_endpoint",
-        "network_002_firewall_port",
-        "performance_004_large_payload",
-        "resource_004_cpu_throttle"
-      ]
+        "scenario_003",
+        "scenario_008",
+        "scenario_012",
+        "scenario_015",
+        "scenario_018",
+        "scenario_024",
+        "scenario_026",
+        "scenario_032"
+      ],
+      "incident_count": 96,
+      "label_counts": {
+        "authentication_authorization": 1,
+        "configuration_error": 1,
+        "data_schema_mismatch": 1,
+        "external_dependency_failure": 1,
+        "inconsistent_system_state": 1,
+        "network_communication": 1,
+        "resource_exhaustion": 1,
+        "timeout_performance_degradation": 1
+      },
+      "scenario_count": 8
     }
-  }
+  },
+  "variants_per_scenario": 12
 }

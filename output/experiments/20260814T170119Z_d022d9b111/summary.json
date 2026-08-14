@@ -1,0 +1,163 @@
+{
+  "active_diagnosis": {
+    "cheapest_first": {
+      "average_actions": 3.53125,
+      "average_cost": 4.375,
+      "average_entropy_reduction": -0.14172404905683722,
+      "corrected_after_evidence_rate": 0.16666666666666666,
+      "final_accuracy": 0.75,
+      "initial_accuracy": 0.6875
+    },
+    "cost_adjusted_expected_information_gain": {
+      "average_actions": 3.71875,
+      "average_cost": 5.71875,
+      "average_entropy_reduction": -0.17867734939070332,
+      "corrected_after_evidence_rate": 0.08333333333333333,
+      "final_accuracy": 0.71875,
+      "initial_accuracy": 0.6875
+    },
+    "expected_information_gain": {
+      "average_actions": 3.375,
+      "average_cost": 6.84375,
+      "average_entropy_reduction": -0.1645086887941737,
+      "corrected_after_evidence_rate": 0.08333333333333333,
+      "final_accuracy": 0.71875,
+      "initial_accuracy": 0.6875
+    },
+    "fixed_order": {
+      "average_actions": 3.5625,
+      "average_cost": 4.40625,
+      "average_entropy_reduction": -0.1322379807217196,
+      "corrected_after_evidence_rate": 0.20833333333333331,
+      "final_accuracy": 0.71875,
+      "initial_accuracy": 0.6875
+    },
+    "random": {
+      "average_actions": 3.46875,
+      "average_cost": 6.625,
+      "average_entropy_reduction": -0.16289911469503304,
+      "corrected_after_evidence_rate": 0.125,
+      "final_accuracy": 0.71875,
+      "initial_accuracy": 0.6875
+    },
+    "rule_based": {
+      "average_actions": 3.5625,
+      "average_cost": 4.78125,
+      "average_entropy_reduction": -0.14017117624296235,
+      "corrected_after_evidence_rate": 0.08333333333333333,
+      "final_accuracy": 0.6875,
+      "initial_accuracy": 0.6875
+    }
+  },
+  "classification": {
+    "embedding_nearest_neighbor": {
+      "accuracy": {
+        "mean": 0.5755208333333334,
+        "std": 0.12365450627169357
+      },
+      "brier_score": {
+        "mean": 0.596225029055474,
+        "std": 0.018493835991330143
+      },
+      "log_loss": {
+        "mean": 1.4368710695768778,
+        "std": 0.2845712944863863
+      },
+      "macro_f1": {
+        "mean": 0.531136826167519,
+        "std": 0.1012811845234612
+      },
+      "scenario_accuracy": {
+        "mean": 0.59375,
+        "std": 0.1875
+      },
+      "top_3_recall": {
+        "mean": 0.890625,
+        "std": 0.07341102261064572
+      }
+    },
+    "majority": {
+      "accuracy": {
+        "mean": 0.125,
+        "std": 0.0
+      },
+      "brier_score": {
+        "mean": 0.875,
+        "std": 0.0
+      },
+      "log_loss": {
+        "mean": 2.0794415416798357,
+        "std": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.027777777777777776,
+        "std": 0.0
+      },
+      "scenario_accuracy": {
+        "mean": 0.125,
+        "std": 0.0
+      },
+      "top_3_recall": {
+        "mean": 0.375,
+        "std": 0.0
+      }
+    },
+    "rules": {
+      "accuracy": {
+        "mean": 0.6536458333333334,
+        "std": 0.12993025862546984
+      },
+      "brier_score": {
+        "mean": 0.48319167078469444,
+        "std": 0.1609498256179186
+      },
+      "log_loss": {
+        "mean": 1.3172979014971358,
+        "std": 0.6136103215615222
+      },
+      "macro_f1": {
+        "mean": 0.5899302627035505,
+        "std": 0.1596209511354088
+      },
+      "scenario_accuracy": {
+        "mean": 0.6875,
+        "std": 0.1613743060919757
+      },
+      "top_3_recall": {
+        "mean": 0.8125,
+        "std": 0.11998022599424303
+      }
+    },
+    "tfidf_logistic_regression": {
+      "accuracy": {
+        "mean": 0.6302083333333333,
+        "std": 0.07090478422452133
+      },
+      "brier_score": {
+        "mean": 0.5941383677506455,
+        "std": 0.02038712941275037
+      },
+      "log_loss": {
+        "mean": 1.3273301484574909,
+        "std": 0.055415533482460526
+      },
+      "macro_f1": {
+        "mean": 0.5828727863577651,
+        "std": 0.05163253012540065
+      },
+      "scenario_accuracy": {
+        "mean": 0.625,
+        "std": 0.10206207261596575
+      },
+      "top_3_recall": {
+        "mean": 0.8932291666666666,
+        "std": 0.0402313549522794
+      }
+    }
+  },
+  "retrieval": {
+    "mean_reciprocal_rank": 0.6888020833333334,
+    "precision_at_k": 0.4227430555555555,
+    "recall_at_k": 0.6341145833333333
+  }
+}

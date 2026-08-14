@@ -1,43 +1,60 @@
 import unittest
 
-from src.models import DiagnosticAction, DiagnosticState, Incident, RootCause
-from src.simulator import InvalidDiagnosticAction, execute_action
-
-
-def make_state() -> DiagnosticState:
-    action = DiagnosticAction("check_service_health", 2, "dependency is unavailable")
-    incident = Incident(
-        incident_id="incident-1",
-        base_scenario_id="dependency-1",
-        root_cause=RootCause.EXTERNAL_DEPENDENCY_FAILURE,
-        logs=[],
-        error_message=None,
-        stack_trace=None,
-        http_status=502,
-        configuration={},
-        resource_usage={},
-        service_health={},
-        available_actions=[action],
-        action_outcomes={action.action_name: action.observation_if_executed},
-        irrelevant_evidence=[],
-    )
-    return DiagnosticState(incident=incident)
+from src.classifiers import RuleBasedClassifier
+from src.policies import CheapestFirstPolicy
+from src.simulator import (
+    InvalidDiagnosticAction,
+    execute_action,
+    make_state,
+    run_episode,
+)
+from tests.helpers import records
 
 
 class SimulatorTests(unittest.TestCase):
-    def test_execute_returns_observation_and_tracks_cost(self) -> None:
-        state = make_state()
-        observation = execute_action(state, "check_service_health")
-        self.assertEqual(observation, "dependency is unavailable")
-        self.assertEqual(state.incident.observations, [observation])
-        self.assertEqual(state.action_count, 1)
-        self.assertEqual(state.accumulated_cost, 2)
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.values = records(1)
 
-    def test_action_cannot_be_executed_twice(self) -> None:
-        state = make_state()
-        execute_action(state, "check_service_health")
+    def test_execution_reveals_private_observation_and_tracks_cost(self) -> None:
+        record = self.values[0]
+        state = make_state(record)
+        action = state.remaining_actions[0]
+        expected = state.oracle.action_outcomes[action.action_name].observation
+        observation = execute_action(state, action.action_name)
+        self.assertEqual(observation, expected)
+        self.assertEqual(state.action_count, 1)
+        self.assertEqual(state.accumulated_cost, action.cost)
+        self.assertNotIn(action.action_name, {item.action_name for item in state.remaining_actions})
+
+    def test_repeated_or_over_budget_action_is_rejected(self) -> None:
+        state = make_state(self.values[0], max_actions=1)
+        action = state.affordable_actions[0].action_name
+        execute_action(state, action)
         with self.assertRaises(InvalidDiagnosticAction):
-            execute_action(state, "check_service_health")
+            execute_action(state, action)
+
+    def test_states_are_isolated_between_policies(self) -> None:
+        record = self.values[0]
+        first = make_state(record)
+        execute_action(first, first.remaining_actions[0].action_name)
+        second = make_state(record)
+        self.assertEqual(second.incident.observations, [])
+
+    def test_episode_produces_auditable_trace(self) -> None:
+        classifier = RuleBasedClassifier().fit(self.values)
+        episode = run_episode(
+            self.values[0],
+            classifier,
+            CheapestFirstPolicy(),
+            confidence_threshold=1.0,
+            max_actions=2,
+            max_cost=3,
+            min_actions=1,
+        )
+        self.assertGreaterEqual(episode.action_count, 1)
+        self.assertEqual(len(episode.steps), episode.action_count)
+        self.assertEqual(episode.steps[-1].accumulated_cost, episode.accumulated_cost)
 
 
 if __name__ == "__main__":

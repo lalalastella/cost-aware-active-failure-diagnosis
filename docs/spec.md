@@ -1,6 +1,6 @@
 # Project Specification
 
-Status: **Frozen for dataset generation (Week 1)**
+Status: **Dataset contract v2 (leakage-safe experimental pipeline)**
 
 This document defines the labels, data contract, diagnostic actions, costs, and
 split policy for the synthetic incident dataset. Changes after dataset generation
@@ -84,7 +84,7 @@ producer, consumer, or stored representation.
 | --- | --- | --- |
 | `incident_id` | string | Unique generated incident identifier |
 | `base_scenario_id` | string | Stable parent scenario; unit of dataset splitting |
-| `root_cause` | enum | Hidden ground-truth taxonomy label |
+| `root_cause` | enum | Hidden ground truth stored only in the label artifact |
 | `logs` | list[string] | Ordered application or infrastructure log excerpts |
 | `error_message` | string/null | User-visible or top-level error |
 | `stack_trace` | string/null | Optional stack trace excerpt |
@@ -92,14 +92,15 @@ producer, consumer, or stored representation.
 | `configuration` | object | Non-secret configuration evidence |
 | `resource_usage` | object | CPU, memory, disk, pool, or worker observations |
 | `service_health` | object | Health summaries for involved services |
-| `available_actions` | list[DiagnosticAction] | Actions not yet executed |
-| `action_outcomes` | object | Simulator-only mapping from action name to observation |
-| `irrelevant_evidence` | list[string] | Explicit noise used for controlled evaluation |
+| `request_trace` | list[string] | Optional caller/service request path evidence |
+| `available_actions` | list[DiagnosticAction] | Uniform visible action names, descriptions, and costs |
+| `action_outcomes` | object | Private simulator mapping, never part of a public incident |
 | `observations` | list[string] | Results accumulated during active diagnosis |
 
 Secrets and real credentials must never appear in incidents. Optional evidence may
-be missing, but identifiers, root cause, available actions, and action outcomes are
-required.
+be missing. Public incident JSON, label JSON, and simulator oracle JSON are
+separate artifacts. Feature builders must omit identifiers and must never accept a
+label or oracle object.
 
 ## Diagnostic actions and normalized costs
 
@@ -121,7 +122,9 @@ The same action name normally has the same cost across scenarios.
 | `replay_request` | 4 | Controlled end-to-end reproduction result |
 
 Scenario authors may use a new action only after adding it to this table with a
-stable name, cost, and definition.
+stable name, cost, and definition. Generated incidents expose the complete catalog
+so action availability cannot reveal a scenario's label. Future observations are
+private until the simulator executes an action.
 
 ## Base-scenario requirements
 
@@ -138,8 +141,11 @@ scenario.
 
 Split by `base_scenario_id`, **never by generated incident**. All variants descended
 from one base scenario must remain in exactly one of train, validation, or test.
-The target ratio is 70/15/15 by base scenario. A seeded deterministic shuffle assigns
-scenario IDs; generated incident IDs must not influence the assignment.
+Use four stratified scenario-group folds. Each fold contains one scenario from
+every root-cause label. For a single active split, one fold is test, the next is
+validation, and the remaining two are training, producing a 16/8/8 scenario split.
+Rotate the test fold for final cross-validation results. Generated incident IDs
+must not influence assignment.
 
 ## Week 1 evaluation definitions
 
@@ -149,4 +155,3 @@ scenario IDs; generated incident IDs must not influence the assignment.
 - Retrieval metrics: Precision@K, Recall@K, and mean reciprocal rank.
 - Active diagnosis metrics: final accuracy, number of actions, accumulated cost,
   and solved-within-budget rate.
-

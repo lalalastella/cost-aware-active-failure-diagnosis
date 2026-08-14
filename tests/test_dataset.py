@@ -1,48 +1,52 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from src.dataset import split_incidents, write_dataset
-from src.generator import generate_dataset
-from src.scenarios import load_base_scenarios
+from src.dataset import (
+    load_exported_records,
+    make_stratified_group_folds,
+    split_incidents,
+    write_dataset,
+)
+from src.models import ROOT_CAUSES
 from src.validation import validate_dataset
-
-
-SCENARIO_PATH = Path(__file__).parents[1] / "data" / "base_scenarios.json"
+from tests.helpers import records
 
 
 class DatasetTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        scenarios = load_base_scenarios(SCENARIO_PATH)
-        cls.incidents = generate_dataset(scenarios, 12, 175)
+        cls.records = records(2)
 
-    def test_scenario_splits_have_no_overlap(self) -> None:
-        splits, assignments = split_incidents(self.incidents, 175)
-        self.assertEqual([len(assignments[name]) for name in ("train", "validation", "test")], [22, 5, 5])
-        self.assertFalse(assignments["train"] & assignments["validation"])
-        self.assertFalse(assignments["train"] & assignments["test"])
-        self.assertFalse(assignments["validation"] & assignments["test"])
-        for name, values in splits.items():
-            self.assertTrue({item.base_scenario_id for item in values} <= assignments[name])
-        held_out_labels = {
-            item.root_cause for name in ("validation", "test") for item in splits[name]
-        }
-        self.assertEqual(len(held_out_labels), 8)
+    def test_four_group_folds_each_cover_all_labels(self) -> None:
+        folds = make_stratified_group_folds(self.records, 4, 175)
+        self.assertEqual([len(fold) for fold in folds], [8, 8, 8, 8])
+        self.assertFalse(any(folds[i] & folds[j] for i in range(4) for j in range(i + 1, 4)))
+        labels = {record.base_scenario_id: record.root_cause for record in self.records}
+        for fold in folds:
+            self.assertEqual({labels[scenario_id] for scenario_id in fold}, set(ROOT_CAUSES))
 
-    def test_dataset_passes_validation(self) -> None:
-        _, assignments = split_incidents(self.incidents, 175)
-        report = validate_dataset(self.incidents, assignments)
-        self.assertEqual(report.incident_count, 384)
-        self.assertEqual(report.scenario_count, 32)
-        self.assertEqual(set(report.label_counts.values()), {48})
+    def test_default_split_is_16_8_8_with_every_label(self) -> None:
+        splits, assignments = split_incidents(self.records, 175)
+        self.assertEqual([len(assignments[name]) for name in ("train", "validation", "test")], [16, 8, 8])
+        validate_dataset(self.records, assignments)
+        self.assertEqual([len(splits[name]) for name in ("train", "validation", "test")], [32, 16, 16])
 
-    def test_export_writes_all_split_files(self) -> None:
+    def test_export_separates_public_labels_and_oracle(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            metadata = write_dataset(directory, self.incidents, 175, 12)
-            for filename in ("incidents.json", "train.json", "validation.json", "test.json", "metadata.json"):
-                self.assertTrue((Path(directory) / filename).is_file())
-            self.assertEqual(metadata["incident_count"], 384)
+            metadata = write_dataset(directory, self.records, 175, 2)
+            public = json.loads((Path(directory) / "test.json").read_text())
+            labels = json.loads((Path(directory) / "private" / "labels.json").read_text())
+            oracle = json.loads((Path(directory) / "private" / "oracle.json").read_text())
+            self.assertNotIn("root_cause", public[0])
+            self.assertNotIn("action_outcomes", public[0])
+            self.assertIn("root_cause", labels[0])
+            self.assertNotIn("root_cause", oracle[0])
+            self.assertIn("action_outcomes", oracle[0])
+            self.assertEqual(metadata["splits"]["test"]["scenario_count"], 8)
+            loaded = load_exported_records(directory, "test")
+            self.assertEqual(len(loaded), 16)
 
 
 if __name__ == "__main__":

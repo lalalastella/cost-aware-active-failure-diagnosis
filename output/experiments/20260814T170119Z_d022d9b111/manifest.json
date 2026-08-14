@@ -1,0 +1,30 @@
+{
+  "config": {
+    "active_max_actions": 4,
+    "active_max_cost": 8,
+    "classifiers": [
+      "majority",
+      "rules",
+      "tfidf_logistic_regression",
+      "embedding_nearest_neighbor"
+    ],
+    "logistic_epochs": 60,
+    "n_folds": 4,
+    "policies": [
+      "random",
+      "fixed_order",
+      "cheapest_first",
+      "rule_based",
+      "expected_information_gain",
+      "cost_adjusted_expected_information_gain"
+    ],
+    "retriever": "tfidf_scenario_retriever",
+    "seed": 175
+  },
+  "environment": {
+    "platform": "Linux-6.8.0-1052-azure-x86_64-with-glibc2.39",
+    "python": "3.12.1 (main, Mar 11 2026, 12:17:56) [GCC 13.3.0]"
+  },
+  "run_id": "20260814T170119Z_d022d9b111",
+  "started_at": "2026-08-14T17:01:19.517506+00:00"
+}

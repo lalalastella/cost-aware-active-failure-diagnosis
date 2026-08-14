@@ -1,0 +1,2882 @@
+[
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4490652487762875,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3829916879917684,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3284678847402087,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_030_v03",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.4180770366526014,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3946981854995771,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.36440249576872186,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_011_v01",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.4548285330037773,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4460729385935826,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3923313028397763,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_016_v00",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.4180770366526014,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3946981854995771,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.36440249576872186,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_011_v09",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5678587631667668,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3173377817134258,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.30363135849429346,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_017_v09",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.44425163966278053,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4336320131636805,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.38010414425702976,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_016_v05",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.40576344567745165,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.38613256508438804,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.36826290629826164,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_030_v09",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.4548285330037773,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4460729385935826,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3923313028397763,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_016_v04",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.6137196478519669,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.27735437952733377,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.2604913343690366,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_017_v10",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5170614129774324,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3967094477599547,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3052334124906801,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_006_v01",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_004",
+        "incident_id": "incident_004_v00",
+        "key_observation": "Exporter identity is valid but has no writer role on the bucket.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.44898981113709985,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.31994970573806364,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_022",
+        "incident_id": "incident_022_v00",
+        "key_observation": "The audit volume has zero free blocks; old logs occupy 92 percent.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.30070596176481296,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_002_v08",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.41650374609939717,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.41219690635941264,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.3447029534182184,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_006_v10",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.38394783852577125,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.37220160907257505,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.37074145307456047,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_011_v03",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.40311877149301545,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_007",
+        "incident_id": "incident_007_v00",
+        "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3978631836875045,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3540739603629016,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_021_v07",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5157819101895059,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.41349410020298294,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.3015836523255691,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_006_v00",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_004",
+        "incident_id": "incident_004_v00",
+        "key_observation": "Exporter identity is valid but has no writer role on the bucket.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.47901019503797826,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.34134220230920925,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3174078007428208,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_002_v00",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.4079602375281544,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3854361553297473,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.3560433198373632,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_011_v07",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_027",
+        "incident_id": "incident_027_v00",
+        "key_observation": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5736760881757574,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5171677442464503,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.2644651590724498,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_025_v01",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3885002353497967,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.38792825069807957,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.3567824691350541,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_011_v05",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4996236412012653,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.38333051706069304,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3127618136454619,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_006_v11",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5760928243113771,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.309344146153349,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.2968439231382936,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_017_v01",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_004",
+        "incident_id": "incident_004_v00",
+        "key_observation": "Exporter identity is valid but has no writer role on the bucket.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.4949629520080738,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.33553181521443876,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3318223067134414,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_002_v02",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.6347351590565428,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.29675157583235706,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.284645886622727,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_017_v00",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4580947323047197,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3664265604394584,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.33467672428660017,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_030_v10",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.43577255484525296,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4114041710232881,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.3777464929440843,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_011_v02",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4589745945733814,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3997971540619558,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3412847546356934,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_030_v06",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5157819101895059,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.41349410020298294,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.3015836523255691,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_006_v04",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_027",
+        "incident_id": "incident_027_v00",
+        "key_observation": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5371995682926698,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.49735952723871385,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.27387290938488273,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_025_v11",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4322676143249594,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4113544591074062,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3583085143505591,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_030_v01",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.49639717271885825,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3979536665046559,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.3537332809487411,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_006_v08",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.4061835825152419,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.37188934453617833,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.35691280474698556,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_011_v10",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.39217820534601666,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.38983823838888815,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3655700121644542,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_030_v11",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5112855251275984,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4086705752294887,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.2962966258469454,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_006_v06",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4313873142833757,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4228537816312395,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.37704488030484046,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_030_v08",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5393736059475478,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3547298731944447,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.337583609793935,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_017_v11",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4269186470554007,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_007",
+        "incident_id": "incident_007_v00",
+        "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4213527726926176,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.35146348606467315,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_021_v06",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.6093634728829589,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.2863983482359035,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.25864236988762634,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_017_v03",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.45088588586974354,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.44020395581537813,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.39639900516848564,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_016_v01",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.42418881587513146,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4160230457977459,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3659017381413276,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_016_v08",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.4148065749005843,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.391904496388936,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.36201839402982866,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_011_v04",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_004",
+        "incident_id": "incident_004_v00",
+        "key_observation": "Exporter identity is valid but has no writer role on the bucket.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.47092758429159776,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.3314311624056347,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.319238412796061,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_002_v01",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.6127979489363277,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3204174357717522,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.2777731160083572,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_017_v06",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.42653116264663266,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_007",
+        "incident_id": "incident_007_v00",
+        "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+        "root_cause": "configuration_error",
+        "similarity": 0.42097034004148914,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.35039214619369474,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_021_v02",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.6216009735372361,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3250943927629044,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.31900169150824464,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_017_v04",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.429535401351663,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.41961252827671347,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3667533797588121,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_030_v00",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3825767215198064,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_007",
+        "incident_id": "incident_007_v00",
+        "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3775889469618392,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.36925317280788217,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_021_v10",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.41003521036782814,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_007",
+        "incident_id": "incident_007_v00",
+        "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+        "root_cause": "configuration_error",
+        "similarity": 0.40468945074602247,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.32076360101310286,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_021_v09",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_027",
+        "incident_id": "incident_027_v00",
+        "key_observation": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5652643077123974,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5326362706462696,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.2616528870128948,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_025_v00",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.41203715819850095,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.4022755927079649,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.36224491544523635,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_016_v11",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.480453014263801,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3736721668505487,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.3128030213457284,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_006_v03",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.44671960404756667,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4365387031596742,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3962288135928864,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_016_v02",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.40568577170543046,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_007",
+        "incident_id": "incident_007_v00",
+        "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4003967171006357,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3554221444702558,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_021_v05",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3865937637694131,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3741880315885413,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_007",
+        "incident_id": "incident_007_v00",
+        "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3693096230527608,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_021_v03",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.4190672895692785,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3984395957791626,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3823938376862039,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_016_v10",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_027",
+        "incident_id": "incident_027_v00",
+        "key_observation": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5621833189359067,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.52059266373724,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.2591669827882242,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_025_v09",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.4457488030416945,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.437167996330893,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.384499203428749,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_016_v07",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5081668475961623,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.40738922643207637,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.29713103709378524,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_006_v07",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4185580681525952,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_007",
+        "incident_id": "incident_007_v00",
+        "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4131011933195683,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3676348592841513,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_021_v00",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.6389971910254654,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.2987441623229268,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.275809000982454,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_017_v02",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_004",
+        "incident_id": "incident_004_v00",
+        "key_observation": "Exporter identity is valid but has no writer role on the bucket.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.43599587012684005,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.38186888092682814,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3406674278954619,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_002_v03",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_027",
+        "incident_id": "incident_027_v00",
+        "key_observation": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5408443843638349,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5096259076631818,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.2783608050398292,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_025_v08",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.41065664930302126,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3956659333373122,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.36048354680926864,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_011_v06",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4037696710718976,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.394442022675624,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3763403602889699,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_030_v07",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5170614129774324,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3967094477599547,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3052334124906801,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_006_v09",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4185580681525952,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_007",
+        "incident_id": "incident_007_v00",
+        "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4131011933195683,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3676348592841513,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_021_v04",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_004",
+        "incident_id": "incident_004_v00",
+        "key_observation": "Exporter identity is valid but has no writer role on the bucket.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.4350857714101447,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.36187815535164397,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.2844770403336067,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_002_v11",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.43269498154069336,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3827676613397866,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.3542013393567773,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_011_v08",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_004",
+        "incident_id": "incident_004_v00",
+        "key_observation": "Exporter identity is valid but has no writer role on the bucket.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.4684698713342608,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.3284077042433544,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3025531916955068,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_002_v05",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.44158201352593146,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.4311205013571684,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.38821945052532447,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_016_v09",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_027",
+        "incident_id": "incident_027_v00",
+        "key_observation": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5497889473377852,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5273669900041662,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.25448956064620964,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_025_v07",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_027",
+        "incident_id": "incident_027_v00",
+        "key_observation": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5634800186563658,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5491112875375376,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.26082696473829453,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_025_v02",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.561183144926783,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_027",
+        "incident_id": "incident_027_v00",
+        "key_observation": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5019172808260112,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.27684869883334257,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_025_v06",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4568038169662902,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4495149701695656,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.3272633855118205,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_006_v02",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_027",
+        "incident_id": "incident_027_v00",
+        "key_observation": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.481827773730585,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.45204919393529,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.2837946897103741,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_025_v10",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.5157088274305406,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4104405583437701,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.2950098202914815,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_006_v05",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_004",
+        "incident_id": "incident_004_v00",
+        "key_observation": "Exporter identity is valid but has no writer role on the bucket.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.46150980293972976,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.33793936585020873,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3017541630923101,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_002_v09",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.6293774142431736,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.2977275342876207,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.2921477243552363,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_017_v08",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_027",
+        "incident_id": "incident_027_v00",
+        "key_observation": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5647118584512869,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5320712391304901,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.25944332558891275,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_025_v04",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.42770925473146654,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.40883819416161354,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.378107084751075,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_016_v03",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.6264608402046197,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3047434659251723,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.2914726027354856,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_017_v07",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.6328328500952229,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.2888780119598703,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.2779868806125678,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_017_v05",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_013",
+        "incident_id": "incident_013_v00",
+        "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+        "root_cause": "network_communication",
+        "similarity": 0.45042195253640377,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.44605843464803346,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.39588094345672326,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_016_v06",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_004",
+        "incident_id": "incident_004_v00",
+        "key_observation": "Exporter identity is valid but has no writer role on the bucket.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.47215905009026554,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.33596067759587084,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3112304608154081,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_002_v06",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.43668562444608505,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4044207525378059,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.37279673199894836,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_030_v02",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_004",
+        "incident_id": "incident_004_v00",
+        "key_observation": "Exporter identity is valid but has no writer role on the bucket.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.4683182481870168,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.33784358474322546,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.29607256590510606,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_002_v07",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_004",
+        "incident_id": "incident_004_v00",
+        "key_observation": "Exporter identity is valid but has no writer role on the bucket.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.4551224392623939,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.36632393201916597,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_020",
+        "incident_id": "incident_020_v00",
+        "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.36227399791954734,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_002_v10",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_027",
+        "incident_id": "incident_027_v00",
+        "key_observation": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.47580690413845905,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.4464004343695288,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.2802484208756526,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_025_v03",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.42653116264663266,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_007",
+        "incident_id": "incident_007_v00",
+        "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+        "root_cause": "configuration_error",
+        "similarity": 0.42097034004148914,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3336681051173796,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_021_v01",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.41003521036782814,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_007",
+        "incident_id": "incident_007_v00",
+        "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+        "root_cause": "configuration_error",
+        "similarity": 0.40468945074602247,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.32076360101310286,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_021_v11",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_004",
+        "incident_id": "incident_004_v00",
+        "key_observation": "Exporter identity is valid but has no writer role on the bucket.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.47901019503797826,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.34134220230920925,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3174078007428208,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_002_v04",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4185580681525952,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_007",
+        "incident_id": "incident_007_v00",
+        "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4131011933195683,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3676348592841513,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_021_v08",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4287759117122762,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.37916968009957747,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.35054239508201734,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_011_v11",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4153006959114259,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.40497597706742827,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3613573489683764,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_030_v05",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.434771650172304,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4247278123706461,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_029",
+        "incident_id": "incident_029_v00",
+        "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.37122428470910257,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_030_v04",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_027",
+        "incident_id": "incident_027_v00",
+        "key_observation": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.563664489822134,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5309373403897596,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.25250059784049644,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_025_v05",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.4148065749005843,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.391904496388936,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.36201839402982866,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_011_v00",
+    "true_label": "external_dependency_failure"
+  }
+]

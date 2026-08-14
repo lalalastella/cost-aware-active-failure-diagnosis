@@ -6,7 +6,7 @@
 | --- | --- |
 | Team | Bingxi Jiang and Stella Jiang |
 | Duration | Five project weeks |
-| Current phase | Week 2 complete; ready for Week 3 |
+| Current phase | Weeks 1-4 implemented; final experiment validation in progress |
 | Source of truth | [prd.md](prd.md), [spec.md](spec.md), and [dataset.md](dataset.md) |
 
 ## 1. Delivery principles
@@ -21,21 +21,18 @@
 
 ## 2. Current repository baseline
 
-Completed as of Week 2:
+Current implemented baseline:
 
 - 32 validated base scenarios, four per root-cause label
 - 384 generated incidents, 48 per label
 - Seeded variation generation
-- Leakage-safe 22/5/5 base-scenario split
-- 264 train, 60 validation, and 60 test incidents
-- Diagnostic simulator with action and cost tracking
-- Dataset validation and machine-readable metadata
-- 15 automated tests passing
-- Independent acceptance audit covering all 32 scenarios and 128 actions
-
-Known constraint: validation and test each contain five base scenarios and therefore
-cannot individually cover all eight labels. The held-out union covers all labels.
-See [dataset.md](dataset.md) for the evaluation implications.
+- Four stratified scenario-group folds with all eight labels in every fold
+- Default 192/96/96 train, validation, and test incident split
+- Explicit public, label, and simulator-oracle data boundaries
+- Four classification baselines and scenario-deduplicated retrieval
+- Six offline active policies plus provider-neutral LLM/RAG policies
+- Reproducible metrics, robustness results, traces, and SVG figures
+- 30 automated tests covering data, model, retrieval, policy, and LLM contracts
 
 ## 3. Milestone overview
 
@@ -43,9 +40,9 @@ See [dataset.md](dataset.md) for the evaluation implications.
 | --- | --- | --- | --- |
 | 1 | Specification and pilot design | Complete | Frozen schema and eight pilot scenarios pass tests |
 | 2 | Dataset, generator, simulator, and split | Complete | 350-450 validated incidents generated without scenario leakage |
-| 3 | Traditional classification and retrieval baselines | Not started | Four baselines and initial retrieval results are reproducible |
-| 4 | LLM, RAG, and active diagnosis | Not started | LLM/RAG classifiers and required action policies run end to end |
-| 5 | Final experiments and communication | Not started | Ablations, analysis, demo, report, and presentation are complete |
+| 3 | Traditional classification and retrieval baselines | Implemented | Four baselines and retrieval results run reproducibly |
+| 4 | LLM, RAG, and active diagnosis | Implemented | Offline policies and optional local LLM/RAG paths run end to end |
+| 5 | Final experiments and communication | In progress | Final model run, error analysis, report, and presentation |
 
 ## 4. Week 1 - Freeze the specification
 
@@ -113,7 +110,7 @@ Complete.
 ### Status
 
 Complete. Current output: 384 incidents, eight labels with 48 incidents each,
-15/15 automated tests passing.
+four balanced group folds, and separate public/private artifacts.
 
 ## 6. Week 3 - Traditional baselines and retrieval
 
@@ -282,10 +279,7 @@ applicable.
 
 ## 11. Immediate next actions
 
-1. Implement the shared incident-to-text function.
-2. Add evaluation utilities with an explicit label list.
-3. Implement the majority and rule baselines first.
-4. Add TF-IDF with Logistic Regression.
-5. Add embedding nearest-neighbor retrieval.
-6. Run Week 3 experiments and review errors before starting LLM work.
-
+1. Freeze and run the final offline seed/configuration.
+2. Run the selected local LLM and RAG model with cached deterministic prompts.
+3. Complete error analysis and compare policy accuracy/cost frontiers.
+4. Convert validated artifacts into final report and presentation figures.

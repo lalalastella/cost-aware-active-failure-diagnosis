@@ -6,18 +6,31 @@ import json
 from pathlib import Path
 from typing import Any
 
-from .models import BaseScenario, DiagnosticAction, RootCause
+from .actions import ACTION_CATALOG
+from .models import ActionOutcome, BaseScenario, DiagnosticAction, RootCause
 
 
 def scenario_from_dict(data: dict[str, Any]) -> BaseScenario:
+    most_informative = data["most_informative_action"]
     actions = tuple(
         DiagnosticAction(
             action_name=action["action_name"],
             cost=action["cost"],
-            observation_if_executed=action["observation_if_executed"],
+            description=ACTION_CATALOG[action["action_name"]][1],
         )
         for action in data["actions"]
     )
+    outcomes = {
+        action["action_name"]: ActionOutcome(
+            outcome_code=(
+                "diagnostic"
+                if action["action_name"] == most_informative
+                else "supporting"
+            ),
+            observation=action["observation_if_executed"],
+        )
+        for action in data["actions"]
+    }
     return BaseScenario(
         base_scenario_id=data["base_scenario_id"],
         title=data["title"],
@@ -25,7 +38,9 @@ def scenario_from_dict(data: dict[str, Any]) -> BaseScenario:
         initial_evidence=data["initial_evidence"],
         irrelevant_evidence=tuple(data["irrelevant_evidence"]),
         actions=actions,
-        most_informative_action=data["most_informative_action"],
+        action_outcomes=outcomes,
+        most_informative_action=most_informative,
+        resolution_summary=data.get("resolution_summary", ""),
     )
 
 
@@ -37,4 +52,3 @@ def load_base_scenarios(path: str | Path) -> list[BaseScenario]:
     if len(ids) != len(set(ids)):
         raise ValueError("base_scenario_id values must be unique")
     return scenarios
-
