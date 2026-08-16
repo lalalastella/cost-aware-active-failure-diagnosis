@@ -1,7 +1,9 @@
-"""Build the CS 175 Project Progress Report PDF from verified project facts."""
+"""Build the CS 175 progress-report PDF from the latest validated offline run."""
 
 from __future__ import annotations
 
+import json
+from datetime import datetime
 from pathlib import Path
 
 from reportlab.graphics.shapes import Drawing, Line, Rect, String
@@ -11,7 +13,6 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
 from reportlab.platypus import (
-    KeepTogether,
     PageBreak,
     Paragraph,
     SimpleDocTemplate,
@@ -23,70 +24,139 @@ from reportlab.platypus import (
 
 ROOT = Path(__file__).parents[1]
 OUTPUT = ROOT / "output" / "pdf" / "Project_Progress_Report_Group8.pdf"
+RUNS = ROOT / "output" / "experiments"
 
-BLACK = colors.HexColor("#111111")
-DARK_GRAY = colors.HexColor("#333333")
-MID_GRAY = colors.HexColor("#666666")
-RULE_GRAY = colors.HexColor("#999999")
-LIGHT_GRAY = colors.HexColor("#F2F2F2")
+BLACK = colors.HexColor("#111827")
+DARK_GRAY = colors.HexColor("#374151")
+MID_GRAY = colors.HexColor("#6B7280")
+RULE_GRAY = colors.HexColor("#9CA3AF")
+LIGHT_GRAY = colors.HexColor("#F3F4F6")
+PALE_BLUE = colors.HexColor("#DBEAFE")
+BLUE = colors.HexColor("#2563EB")
+GOLD = colors.HexColor("#D97706")
 
 
 def styles():
     base = getSampleStyleSheet()
     return {
         "title": ParagraphStyle(
-            "Title", parent=base["Title"], fontName="Times-Bold",
-            fontSize=19, leading=24, textColor=BLACK, alignment=TA_CENTER,
+            "Title",
+            parent=base["Title"],
+            fontName="Times-Bold",
+            fontSize=19,
+            leading=24,
+            textColor=BLACK,
+            alignment=TA_CENTER,
             spaceAfter=16,
         ),
         "subtitle": ParagraphStyle(
-            "Subtitle", parent=base["Normal"], fontName="Times-Roman",
-            fontSize=12, leading=16, textColor=BLACK, alignment=TA_CENTER,
+            "Subtitle",
+            parent=base["Normal"],
+            fontName="Times-Roman",
+            fontSize=12,
+            leading=16,
+            textColor=BLACK,
+            alignment=TA_CENTER,
             spaceAfter=12,
         ),
         "meta": ParagraphStyle(
-            "Meta", parent=base["Normal"], fontName="Times-Roman",
-            fontSize=11, leading=17, alignment=TA_CENTER, textColor=BLACK,
+            "Meta",
+            parent=base["Normal"],
+            fontName="Times-Roman",
+            fontSize=10.5,
+            leading=16,
+            alignment=TA_CENTER,
+            textColor=BLACK,
         ),
         "h1": ParagraphStyle(
-            "H1", parent=base["Heading1"], fontName="Times-Bold",
-            fontSize=13, leading=16, textColor=BLACK, spaceBefore=11,
-            spaceAfter=6, keepWithNext=True,
+            "H1",
+            parent=base["Heading1"],
+            fontName="Times-Bold",
+            fontSize=13,
+            leading=16,
+            textColor=BLACK,
+            spaceBefore=10,
+            spaceAfter=6,
+            keepWithNext=True,
         ),
         "h2": ParagraphStyle(
-            "H2", parent=base["Heading2"], fontName="Times-Bold",
-            fontSize=11, leading=14, textColor=DARK_GRAY, spaceBefore=8,
-            spaceAfter=5, keepWithNext=True,
+            "H2",
+            parent=base["Heading2"],
+            fontName="Times-Bold",
+            fontSize=10.8,
+            leading=14,
+            textColor=DARK_GRAY,
+            spaceBefore=8,
+            spaceAfter=5,
+            keepWithNext=True,
         ),
         "body": ParagraphStyle(
-            "Body", parent=base["BodyText"], fontName="Times-Roman",
-            fontSize=10.25, leading=14, alignment=TA_LEFT, spaceAfter=7,
+            "Body",
+            parent=base["BodyText"],
+            fontName="Times-Roman",
+            fontSize=9.8,
+            leading=13.4,
+            alignment=TA_LEFT,
+            spaceAfter=6,
         ),
         "bullet": ParagraphStyle(
-            "Bullet", parent=base["BodyText"], fontName="Times-Roman",
-            fontSize=10.1, leading=13.5, leftIndent=16, firstLineIndent=-8,
-            bulletIndent=4, spaceAfter=3,
+            "Bullet",
+            parent=base["BodyText"],
+            fontName="Times-Roman",
+            fontSize=9.6,
+            leading=13,
+            leftIndent=16,
+            firstLineIndent=-8,
+            bulletIndent=4,
+            spaceAfter=3,
         ),
         "code": ParagraphStyle(
-            "Code", parent=base["Code"], fontName="Courier", fontSize=8.2,
-            leading=11, leftIndent=18, rightIndent=18, borderColor=RULE_GRAY,
-            borderWidth=0.4, borderPadding=7, backColor=LIGHT_GRAY, spaceAfter=8,
+            "Code",
+            parent=base["Code"],
+            fontName="Courier",
+            fontSize=8.1,
+            leading=10.8,
+            leftIndent=18,
+            rightIndent=18,
+            borderColor=RULE_GRAY,
+            borderWidth=0.4,
+            borderPadding=7,
+            backColor=LIGHT_GRAY,
+            spaceAfter=8,
         ),
         "caption": ParagraphStyle(
-            "Caption", parent=base["Normal"], fontName="Times-Italic",
-            fontSize=8.5, leading=11, alignment=TA_CENTER, textColor=MID_GRAY,
+            "Caption",
+            parent=base["Normal"],
+            fontName="Times-Italic",
+            fontSize=8.3,
+            leading=10.5,
+            alignment=TA_CENTER,
+            textColor=MID_GRAY,
             spaceAfter=7,
         ),
         "small": ParagraphStyle(
-            "Small", parent=base["Normal"], fontName="Times-Roman", fontSize=9, leading=11.5,
+            "Small",
+            parent=base["Normal"],
+            fontName="Times-Roman",
+            fontSize=8.6,
+            leading=11.2,
+            textColor=DARK_GRAY,
         ),
         "table": ParagraphStyle(
-            "Table", parent=base["Normal"], fontName="Times-Roman",
-            fontSize=8.3, leading=10.2, textColor=BLACK,
+            "Table",
+            parent=base["Normal"],
+            fontName="Times-Roman",
+            fontSize=8.0,
+            leading=9.8,
+            textColor=BLACK,
         ),
         "table_header": ParagraphStyle(
-            "TableHeader", parent=base["Normal"], fontName="Times-Bold",
-            fontSize=8.3, leading=10.2, textColor=BLACK,
+            "TableHeader",
+            parent=base["Normal"],
+            fontName="Times-Bold",
+            fontSize=8.0,
+            leading=9.8,
+            textColor=BLACK,
         ),
     }
 
@@ -107,29 +177,88 @@ def header_footer(canvas, doc):
     width, height = letter
     canvas.setStrokeColor(RULE_GRAY)
     canvas.setLineWidth(0.5)
-    canvas.line(doc.leftMargin, height - 0.48 * inch, width - doc.rightMargin, height - 0.48 * inch)
+    canvas.line(
+        doc.leftMargin,
+        height - 0.48 * inch,
+        width - doc.rightMargin,
+        height - 0.48 * inch,
+    )
     canvas.setFont("Times-Roman", 8)
     canvas.setFillColor(MID_GRAY)
-    canvas.drawString(doc.leftMargin, height - 0.37 * inch, "CS 175 Project Progress Report - Group 8")
+    canvas.drawString(
+        doc.leftMargin,
+        height - 0.37 * inch,
+        "CS 175 Project Progress Report - Group 8",
+    )
     canvas.drawRightString(width - doc.rightMargin, 0.43 * inch, f"Page {doc.page}")
     canvas.restoreState()
 
 
 def title_page(canvas, doc):
-    """Leave the formal title page free of running headers and page numbers."""
-    return None
+    """Leave the title page free of running headers and page numbers."""
+
+
+def latest_validated_run() -> Path:
+    candidates = [
+        path
+        for path in RUNS.iterdir()
+        if path.is_dir()
+        and (path / "summary.json").exists()
+        and (path / "validation-report.json").exists()
+    ]
+    if not candidates:
+        raise FileNotFoundError("No validated experiment run was found")
+    return sorted(candidates, key=lambda path: path.name)[-1]
+
+
+def load_results():
+    run = latest_validated_run()
+    summary = json.loads((run / "summary.json").read_text())
+    validation = json.loads((run / "validation-report.json").read_text())
+    manifest = json.loads((run / "manifest.json").read_text())
+    quality = json.loads((ROOT / "output" / "audits" / "dataset-quality.json").read_text())
+    if validation["failure_count"]:
+        raise RuntimeError("Latest experiment run has validation failures")
+    return run, summary, validation, manifest, quality
 
 
 def pipeline_diagram() -> Drawing:
     drawing = Drawing(455, 102)
-    labels = ["Incident\nevidence", "Root-cause\nmodel", "Action\npolicy", "Simulator\nobservation"]
+    labels = [
+        "Incident\nevidence",
+        "Root-cause\nprobabilities",
+        "Action\npolicy",
+        "Simulator\nobservation",
+    ]
     x_positions = [4, 120, 236, 352]
     for index, (label, x) in enumerate(zip(labels, x_positions)):
-        fill = colors.white if index < 3 else LIGHT_GRAY
-        drawing.add(Rect(x, 35, 96, 42, fillColor=fill, strokeColor=BLACK, strokeWidth=0.8))
-        lines = label.split("\n")
-        drawing.add(String(x + 48, 59, lines[0], textAnchor="middle", fontName="Times-Bold", fontSize=8.4, fillColor=BLACK))
-        drawing.add(String(x + 48, 46, lines[1], textAnchor="middle", fontName="Times-Roman", fontSize=8.1, fillColor=BLACK))
+        fill = colors.white if index < 3 else PALE_BLUE
+        drawing.add(
+            Rect(x, 35, 96, 42, fillColor=fill, strokeColor=BLACK, strokeWidth=0.8)
+        )
+        first, second = label.split("\n")
+        drawing.add(
+            String(
+                x + 48,
+                59,
+                first,
+                textAnchor="middle",
+                fontName="Times-Bold",
+                fontSize=8.2,
+                fillColor=BLACK,
+            )
+        )
+        drawing.add(
+            String(
+                x + 48,
+                46,
+                second,
+                textAnchor="middle",
+                fontName="Times-Roman",
+                fontSize=8.0,
+                fillColor=BLACK,
+            )
+        )
         if index < 3:
             drawing.add(Line(x + 96, 56, x + 114, 56, strokeColor=BLACK, strokeWidth=1))
             drawing.add(Line(x + 110, 60, x + 114, 56, strokeColor=BLACK, strokeWidth=1))
@@ -137,129 +266,500 @@ def pipeline_diagram() -> Drawing:
     drawing.add(Line(400, 35, 400, 16, strokeColor=DARK_GRAY, strokeWidth=0.9))
     drawing.add(Line(400, 16, 52, 16, strokeColor=DARK_GRAY, strokeWidth=0.9))
     drawing.add(Line(52, 16, 52, 35, strokeColor=DARK_GRAY, strokeWidth=0.9))
-    drawing.add(String(226, 4, "append observation and update belief/cost", textAnchor="middle", fontName="Times-Italic", fontSize=7.4, fillColor=DARK_GRAY))
+    drawing.add(
+        String(
+            226,
+            4,
+            "append observation and update belief/cost",
+            textAnchor="middle",
+            fontName="Times-Italic",
+            fontSize=7.4,
+            fillColor=DARK_GRAY,
+        )
+    )
+    return drawing
+
+
+def horizontal_bar_chart(
+    title: str,
+    subtitle: str,
+    rows: list[tuple[str, float]],
+    maximum: float,
+    color=BLUE,
+) -> Drawing:
+    row_gap = 22
+    height = 54 + len(rows) * row_gap + 20
+    drawing = Drawing(455, height)
+    drawing.add(
+        String(4, height - 15, title, fontName="Times-Bold", fontSize=10, fillColor=BLACK)
+    )
+    drawing.add(
+        String(4, height - 29, subtitle, fontName="Times-Roman", fontSize=7.8, fillColor=MID_GRAY)
+    )
+    plot_x = 178
+    plot_width = 232
+    top_y = height - 51
+    for ratio in (0.0, 0.5, 1.0):
+        x = plot_x + plot_width * ratio
+        drawing.add(Line(x, 22, x, top_y + 13, strokeColor=LIGHT_GRAY, strokeWidth=0.7))
+        drawing.add(
+            String(
+                x,
+                8,
+                f"{maximum * ratio:.1f}",
+                textAnchor="middle",
+                fontName="Times-Roman",
+                fontSize=7.2,
+                fillColor=MID_GRAY,
+            )
+        )
+    for index, (label, value) in enumerate(rows):
+        y = top_y - index * row_gap
+        drawing.add(
+            String(4, y + 2, label, fontName="Times-Roman", fontSize=8.2, fillColor=BLACK)
+        )
+        width = max(1.0, min(plot_width, value / maximum * plot_width))
+        drawing.add(
+            Rect(
+                plot_x,
+                y - 2,
+                width,
+                11,
+                fillColor=color if index else GOLD,
+                strokeColor=None,
+            )
+        )
+        drawing.add(
+            String(
+                min(plot_x + width + 5, 430),
+                y,
+                f"{value:.3f}" if maximum <= 1 else f"{value:.2f}",
+                fontName="Courier-Bold",
+                fontSize=7.5,
+                fillColor=BLACK,
+            )
+        )
     return drawing
 
 
 def table(data, widths, header=True):
     wrapped = [
-        [P(str(value), "table_header" if header and row_index == 0 else "table") for value in row]
+        [
+            P(str(value), "table_header" if header and row_index == 0 else "table")
+            for value in row
+        ]
         for row_index, row in enumerate(data)
     ]
-    t = Table(wrapped, colWidths=widths, repeatRows=1 if header else 0, hAlign="LEFT")
+    result = Table(
+        wrapped,
+        colWidths=widths,
+        repeatRows=1 if header else 0,
+        hAlign="LEFT",
+    )
     commands = [
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("FONTNAME", (0, 0), (-1, -1), "Times-Roman"),
-        ("FONTSIZE", (0, 0), (-1, -1), 8.5),
-        ("LEADING", (0, 0), (-1, -1), 10.5),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("GRID", (0, 0), (-1, -1), 0.4, RULE_GRAY),
         ("LEFTPADDING", (0, 0), (-1, -1), 5),
         ("RIGHTPADDING", (0, 0), (-1, -1), 5),
         ("TOPPADDING", (0, 0), (-1, -1), 4),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-        ("ROWBACKGROUNDS", (0, 1 if header else 0), (-1, -1), [colors.white, LIGHT_GRAY]),
+        (
+            "ROWBACKGROUNDS",
+            (0, 1 if header else 0),
+            (-1, -1),
+            [colors.white, LIGHT_GRAY],
+        ),
     ]
     if header:
-        commands.extend([
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#D9D9D9")),
-            ("TEXTCOLOR", (0, 0), (-1, 0), BLACK),
-            ("FONTNAME", (0, 0), (-1, 0), "Times-Bold"),
-        ])
-    t.setStyle(TableStyle(commands))
-    return t
+        commands.extend(
+            [
+                ("BACKGROUND", (0, 0), (-1, 0), PALE_BLUE),
+                ("TEXTCOLOR", (0, 0), (-1, 0), BLACK),
+            ]
+        )
+    result.setStyle(TableStyle(commands))
+    return result
+
+
+def metric_mean(metric) -> float:
+    return float(metric["mean"] if isinstance(metric, dict) else metric)
 
 
 def build_story():
-    story = [Spacer(1, 1.05 * inch)]
+    run, summary, validation, manifest, quality = load_results()
+    classification = summary["classification"]
+    active = summary["active_diagnosis"]
+    retrieval = summary["retrieval"]
+    robustness = summary["robustness"]["tfidf_logistic_regression"]
+    ablations = summary["ablations"]
+    checks = sum(validation["checks_performed"].values())
+    eig_cost = active["expected_information_gain"]["average_cost"]
+    adjusted_cost = active["cost_adjusted_expected_information_gain"]["average_cost"]
+    eig_savings = (eig_cost - adjusted_cost) / eig_cost
+    report_date = datetime.fromisoformat(manifest["started_at"]).strftime("%B %d, %Y")
+
+    classifier_rows = [
+        ("Manual rules", classification["rules"]["macro_f1"]["mean"]),
+        (
+            "TF-IDF + logistic regression",
+            classification["tfidf_logistic_regression"]["macro_f1"]["mean"],
+        ),
+        (
+            "TF-IDF nearest neighbor",
+            classification["tfidf_nearest_neighbor"]["macro_f1"]["mean"],
+        ),
+        ("Majority", classification["majority"]["macro_f1"]["mean"]),
+    ]
+    policy_cost_rows = sorted(
+        [
+            ("Cheapest first", active["cheapest_first"]["average_cost"]),
+            ("Fixed order", active["fixed_order"]["average_cost"]),
+            ("Rule based", active["rule_based"]["average_cost"]),
+            ("Cost-adjusted EIG", adjusted_cost),
+            ("Random", active["random"]["average_cost"]),
+            ("EIG", eig_cost),
+        ],
+        key=lambda item: item[1],
+    )
+
+    story = [Spacer(1, 0.95 * inch)]
     story += [
         P("University of California, Irvine", "subtitle"),
         P("CS 175: Project in AI, Summer 10w 2026", "subtitle"),
-        Spacer(1, 0.40 * inch),
+        Spacer(1, 0.35 * inch),
         P("Project Progress Report", "title"),
-        P("<i>Cost-Aware Active Failure Diagnosis with<br/>Retrieval-Augmented Language Models</i>", "subtitle"),
-        Spacer(1, 0.65 * inch),
-        P("<b>Group 8</b><br/><br/>Bingxi Jiang<br/>UCI NetID: bingxij<br/><br/>Stella Jiang<br/>UCI NetID: yuxuj10", "meta"),
-        Spacer(1, 0.85 * inch),
-        P("August 11, 2026", "meta"),
+        P(
+            "<i>Cost-Aware Active Failure Diagnosis with<br/>"
+            "Retrieval-Augmented Language Models</i>",
+            "subtitle",
+        ),
+        Spacer(1, 0.55 * inch),
+        P(
+            "<b>Group 8</b><br/><br/>Bingxi Jiang<br/>UCI NetID: bingxij"
+            "<br/><br/>Stella Jiang<br/>UCI NetID: yuxuj10",
+            "meta",
+        ),
+        Spacer(1, 0.55 * inch),
+        P(report_date, "meta"),
+        Spacer(1, 0.18 * inch),
+        P(f"Validated offline run: {run.name}", "meta"),
         PageBreak(),
-        P("1. Project Summary", "h1"),
-        P("This project develops a decision-support system for diagnosing failures in software services and APIs when the available evidence is incomplete, noisy, or misleading. Given logs, error messages, HTTP status codes, configuration, resource measurements, service-health summaries, and previously executed tests, the final system will rank eight possible root-cause categories, retrieve similar historical incidents, cite supporting evidence, and recommend the next diagnostic action. A deterministic simulator returns the outcome of the selected action so the system can update its diagnosis. The main research goal is to determine whether retrieval-augmented language models improve classification and whether cost-aware action selection can reach accurate diagnoses using fewer or less expensive tests. The current proof-of-concept implements the complete synthetic incident environment, dataset pipeline, leakage-safe split, and sequential diagnostic simulator. Classification, retrieval, and action-selection experiments are the next milestone."),
+        P("1. Technical Summary", "h1"),
+        P(
+            "The offline pipeline is implemented end to end: leakage-controlled data, "
+            "four scenario-group folds, four classifiers, scenario-deduplicated retrieval, "
+            "six active policies, robustness and ablation experiments, saved traces, and "
+            "independent validation. LLM and RAG adapters are implemented, but no LLM or "
+            "sentence-transformer result is claimed because a final local model has not "
+            "been selected and run."
+        ),
+    ]
+
+    headline_data = [
+        ["Headline", "Validated result", "Interpretation"],
+        [
+            "Best mean macro F1",
+            f"{classification['rules']['macro_f1']['mean']:.3f}",
+            "Rules lead by 0.007, but TF-IDF is much more stable across folds.",
+        ],
+        [
+            "Retrieval MRR",
+            f"{retrieval['mean_reciprocal_rank']:.3f}",
+            "Promising enough for RAG testing; not yet evidence of diagnosis gain.",
+        ],
+        [
+            "Best active baseline",
+            f"{active['cheapest_first']['final_accuracy']:.3f} at cost "
+            f"{active['cheapest_first']['average_cost']:.2f}",
+            "Cheapest-first is both cheaper and more accurate than measured EIG variants.",
+        ],
+        [
+            "EIG pair cost reduction",
+            f"{eig_savings:.1%}",
+            "Cost adjustment helps within the EIG pair at equal final accuracy.",
+        ],
+    ]
+    story += [
+        table(headline_data, [1.45 * inch, 1.35 * inch, 3.55 * inch]),
+        Spacer(1, 8),
+        P(
+            "<b>Interpretation boundary.</b> These are synthetic results from 32 "
+            "independent causal scenarios. The 384 generated rows are correlated variants, "
+            "not 384 independent production incidents."
+        ),
         pipeline_diagram(),
-        P("Figure 1. Planned end-to-end active diagnosis loop. The current prototype implements the incident environment and simulator.", "caption"),
-        P("2. Approach/Algorithm", "h1"),
+        P(
+            "Figure 1. Implemented active-diagnosis loop. Outcomes stay private until the "
+            "selected action is executed.",
+            "caption",
+        ),
+        PageBreak(),
+        P("2. Approach and Evaluation Design", "h1"),
         P("2.1 Incident environment and taxonomy", "h2"),
-        P("We model diagnosis as a partially observed sequential decision process with a hidden root cause. The root-cause variable belongs to eight frozen categories: authentication/authorization, configuration error, network communication, external dependency failure, resource exhaustion, timeout/performance degradation, inconsistent system state, and data/schema mismatch. An incident state contains natural-language evidence, structured measurements, available diagnostic actions, prior observations, and accumulated cost. Each action has a normalized integer cost from 1 to 5 and a scenario-defined observation. The current catalog has 32 manually designed base scenarios, four for each category, and exactly four actions per scenario."),
-        P("2.2 Dataset generation and leakage control", "h2"),
-        P("For each base scenario, the generator creates 12 variants while preserving the hidden causal structure. A seeded pseudo-random process changes log wording, continuous numeric values, evidence order, optional missing fields, and irrelevant warnings. It does not perturb categorical values such as HTTP status codes. Each generated incident receives a stable identifier. With seed 175, the process produces 384 unique incidents, including 48 examples for each root-cause category."),
-        P("All variants derived from the same base scenario are assigned to one split. Let <i>g(i)</i> denote the base-scenario ID for incident <i>i</i>, and let the three <i>S</i> sets contain disjoint scenario IDs:", "body"),
-        P("g(i) in S_k  =&gt;  i belongs only to split k<br/>S_train, S_validation, and S_test are pairwise disjoint", "code"),
-        P("The closest integer allocation to 70/15/15 for 32 indivisible scenarios is 22/5/5, yielding 264 training, 60 validation, and 60 test incidents. Group-level splitting prevents paraphrased variants of the same causal template from appearing in both training and evaluation data."),
-        P("2.3 Diagnostic simulator", "h2"),
-        P("At step <i>t</i>, the state contains the initial evidence, returned observations, available actions, action count, and accumulated cost. If policy <i>pi</i> selects action <i>a_t</i>, the simulator returns the scenario-defined observation and applies:"),
-        P("s_(t+1) = append(s_t, O(a_t))<br/>n_(t+1) = n_t + 1<br/>C_(t+1) = C_t + cost(a_t)", "code"),
-        P("An action cannot be executed twice. This common environment will allow random, fixed-order, cheapest-first, rule-based, information-gain, direct-LLM, and retrieval-augmented policies to be compared under identical evidence and budgets."),
-        P("2.4 Planned diagnosis and action selection", "h2"),
-        P("The classification stage will establish majority-class, rule-based, TF-IDF/Logistic Regression, and embedding nearest-neighbor baselines before comparing an instruction-only LLM with a retrieval-augmented LLM. The retriever will index training incidents only. All approaches will return scores over the same eight labels."),
-        P("For belief distribution p_t(y), uncertainty is H(Y|s_t) = -sum_y p_t(y) log p_t(y). For action a, expected information gain is the current entropy minus expected posterior entropy. The cost-aware policy selects:", "body"),
-        P("a* = argmax_a  EIG(a | s_t) / cost(a)", "code"),
-        P("These classifiers and policies are designed but not yet implemented; this report does not claim classification or active-policy accuracy."),
-        P("2.5 Changes from the proposal", "h2"),
-        P("We fixed the original 32-40 scenario range at 32 and generated 12 variants per scenario, producing 384 incidents. This narrower target preserves category balance and leaves time for evaluation. We also formalized the 1-5 cost scale, added schema validation, made generation byte-reproducible, and documented that five-scenario held-out splits cannot each contain all eight labels."),
-        P("3. Schedule/Milestones, Remaining Goals and Challenges", "h1"),
+        P(
+            "Diagnosis is a partially observed sequential decision process with one hidden "
+            "root cause among eight frozen categories. Evidence includes logs, errors, HTTP "
+            "status, configuration, resource measurements, service health, and prior "
+            "observations. Every incident exposes the same ten action names and costs so "
+            "action availability cannot reveal the label."
+        ),
+        P("2.2 Dataset, privacy boundary, and grouped folds", "h2"),
+        P(
+            "The dataset contains 32 manually authored causal scenarios, four per label. "
+            "Each scenario generates twelve paired variants, producing 384 public incident "
+            "states. Public evidence, labels, and future simulator outcomes are stored "
+            "separately. Feature construction never receives labels, oracle outcomes, IDs, "
+            "or perturbation tags."
+        ),
+        P(
+            "Four stratified scenario-group folds each hold out one scenario from every "
+            "label: 8 scenarios and 96 variants per test fold. The other 24 scenarios are "
+            "available for training. Rotating the test fold evaluates every scenario once "
+            "without allowing variants of one causal template to cross folds."
+        ),
+        P("2.3 Classification and retrieval", "h2"),
+        P(
+            "The suite compares majority class, manual rules, native TF-IDF with multinomial "
+            "logistic regression, and TF-IDF nearest-neighbor classification. The primary "
+            "metric is eight-label macro F1. Accuracy, scenario accuracy, top-three recall, "
+            "Brier score, log loss, label support, predictions, and confusion matrices are "
+            "also saved. Retrieval is fit on training scenarios only and returns at most one "
+            "representative per scenario."
+        ),
+        P("2.4 Active diagnosis", "h2"),
+        P(
+            "All policies use the same initial states, maximum of four actions, maximum cost "
+            "of eight, and stopping rule. The active updater is trained with initial "
+            "training incidents plus one single-action state for each training scenario/action."
+        ),
+        P(
+            "s_(t+1) = append(s_t, O(a_t))<br/>"
+            "C_(t+1) = C_t + cost(a_t)<br/>"
+            "a* = argmax_a EIG(a | s_t) / cost(a)",
+            "code",
+        ),
+        P("2.5 LLM and RAG implementation status", "h2"),
+        P(
+            "Instruction-only, RAG, and LLM action adapters are implemented with structured "
+            "eight-label probabilities, evidence-ID validation, prompt versioning, caching, "
+            "and explicit error retention. A final model-specific run remains pending."
+        ),
+        PageBreak(),
+        P("3. Milestones and Validation", "h1"),
     ]
 
     milestone_data = [
-        ["Milestone", "Planned target", "Status", "Evidence"],
-        ["Week 1", "Taxonomy, schema, costs, metrics, pilots", "Complete", "Specification, typed models, 8 pilots"],
-        ["Week 2", "Scenarios, generator, simulator, safe split", "Complete", "32 scenarios, 384 incidents, 22/5/5 split"],
-        ["Week 3", "Four traditional baselines", "Next", "Dataset and interfaces ready"],
-        ["Week 4", "LLM, RAG, information gain, LLM policies", "Pending", "Algorithms specified"],
-        ["Week 5", "Experiments, analysis, demo, final materials", "Pending", "Evaluation design documented"],
-    ]
-    story += [
-        table(milestone_data, [0.75 * inch, 2.15 * inch, 0.7 * inch, 2.9 * inch]),
-        Spacer(1, 7),
-        P("The current implementation includes typed schemas, scenario loading, seeded generation, dataset export, validation, and the sequential simulator. Fifteen automated tests pass. An independent acceptance audit executed all 128 catalog actions and verified observations, counts, and cumulative costs. Seed 175 regenerates byte-identical files."),
-        KeepTogether([
-            P("3.2 Remaining development targets", "h2"),
-            bullet("Implement a shared incident-to-text representation and evaluation interface."),
-            bullet("Build majority, rule-based, TF-IDF/Logistic Regression, and embedding nearest-neighbor baselines."),
-            bullet("Establish classification and retrieval results before adding LLM components."),
-            bullet("Add validated structured LLM diagnosis, RAG, and seven active-diagnosis policies."),
-            bullet("Run robustness tests, ablations, diagnostic traces, error analysis, and the interactive demo."),
-        ]),
-        P("3.3 Current limitations and anticipated challenges", "h2"),
-        P("The current prototype executes incidents but does not yet infer their root causes. It demonstrates the environment and sequential interaction loop rather than the complete decision-support system. The immediate schedule risk is integrating LLMs before trustworthy baselines exist. We will keep one prediction format and finish the simplest baselines first."),
-        P("Grouped evaluation is another challenge. With four base scenarios per label, a near-70/15/15 group split cannot place every label in each held-out split. We will report label support, use an explicit eight-label ordering, and preserve the no-leakage rule. If time permits, we will add scenarios rather than split variants across sets."),
-        P("Finally, retrieval may encourage label copying and LLM outputs may be prompt-sensitive. Retrieval will search training data only and exclude same-scenario variants. Responses will be schema validated, and parse failures, unsupported explanations, and failures to update after evidence will be reported. Model and prompt versions will be saved with every run."),
-        P("4. Evaluation Plan", "h1"),
-        P("4.1 Current prototype validation", "h2"),
-        P("The current quantitative evaluation establishes that the environment is reliable. The dataset contains 384 unique incidents and 32 unique base scenarios. All eight categories have 48 incidents. The 264/60/60 split has zero base-scenario overlap. Every action has one outcome, costs are valid, and visible logs do not contain the exact ground-truth label."),
+        ["Week", "Target", "Status", "Evidence"],
+        ["1", "Taxonomy, schema, costs, metrics", "Complete", "Frozen contracts and pilot scenarios"],
+        ["2", "Dataset, generator, simulator, folds", "Complete", "32 scenarios; 384 incidents; four group folds"],
+        ["3", "Classifiers and retrieval", "Complete", "Four baselines, predictions, retrieval metrics"],
+        ["4", "Active diagnosis, LLM, and RAG paths", "Complete in code", "Six offline policies and optional LLM/RAG adapters"],
+        ["5", "Final experiments and communication", "In progress", "Offline run validated; LLM run and presentation remain"],
     ]
     validation_data = [
         ["Validation measure", "Result"],
-        ["Generated incidents", "384"],
-        ["Base scenarios", "32"],
-        ["Incidents per root-cause label", "48"],
-        ["Train / validation / test", "264 / 60 / 60"],
-        ["Duplicate incident IDs", "0"],
-        ["Base-scenario split overlap", "0"],
-        ["Automated tests", "15 / 15 passing"],
-        ["Catalog actions in acceptance audit", "128 / 128 passing"],
+        ["Independent causal scenarios", str(quality["scenario_count"])],
+        ["Generated incident rows", str(quality["incident_count"])],
+        ["Automated tests", "32 / 32 passing"],
+        ["Dataset-quality checks", f"{sum(quality['checks'].values())} / {len(quality['checks'])} passing"],
+        ["Duplicate incident IDs / feature rows", "0 / 0"],
+        ["Independent experiment checks", f"{checks:,}"],
+        ["Experiment-validation failures", str(validation["failure_count"])],
     ]
     story += [
-        KeepTogether([table(validation_data, [4.75 * inch, 1.75 * inch])]),
+        table(milestone_data, [0.45 * inch, 2.0 * inch, 1.0 * inch, 3.0 * inch]),
+        Spacer(1, 10),
+        P("3.1 Reproducibility and readiness", "h2"),
+        table(validation_data, [4.7 * inch, 1.75 * inch]),
+        Spacer(1, 7),
+        P(
+            "The independent validator recomputed classifier, retrieval, robustness, "
+            "ablation, active-policy, budget, confusion-matrix, trace-cost, and SVG results. "
+            "The run is ready to share with caveats: validation establishes internal "
+            "consistency and artifact integrity, not production generalization."
+        ),
+        P("3.2 Remaining targets", "h2"),
+        bullet("Freeze one local instruction model and run instruction-only and RAG prompts."),
+        bullet("Optionally run one frozen sentence-transformer model across all four folds."),
+        bullet("Complete confusion-pair, calibration, and trace-based error analysis."),
+        bullet("Prepare the live demo and final presentation from validated artifacts."),
+        PageBreak(),
+        P("4. Offline Classification and Retrieval Results", "h1"),
+        P(
+            "Rules have the highest mean macro F1, but TF-IDF/logistic regression is "
+            "numerically close and varies much less across folds. TF-IDF also has the "
+            "strongest top-three recall, making it the more stable probabilistic baseline."
+        ),
+        horizontal_bar_chart(
+            "Offline classifier macro F1",
+            "Four-fold mean; each fold holds out one causal scenario per label",
+            classifier_rows,
+            0.7,
+        ),
+        P("Figure 2. Absolute bars use a zero baseline; exact mean values are labeled.", "caption"),
+    ]
+    classification_table = [["Model", "Macro F1", "F1 std", "Accuracy", "Top-3"]]
+    names = [
+        ("Manual rules", "rules"),
+        ("TF-IDF + logistic regression", "tfidf_logistic_regression"),
+        ("TF-IDF nearest neighbor", "tfidf_nearest_neighbor"),
+        ("Majority", "majority"),
+    ]
+    for name, key in names:
+        values = classification[key]
+        classification_table.append(
+            [
+                name,
+                f"{values['macro_f1']['mean']:.3f}",
+                f"{values['macro_f1']['std']:.3f}",
+                f"{values['accuracy']['mean']:.3f}",
+                f"{values['top_3_recall']['mean']:.3f}",
+            ]
+        )
+    retrieval_table = [
+        ["Retrieval metric", "Result"],
+        ["Precision@3", f"{retrieval['precision_at_k']:.3f}"],
+        ["Recall@3", f"{retrieval['recall_at_k']:.3f}"],
+        ["Mean reciprocal rank", f"{retrieval['mean_reciprocal_rank']:.3f}"],
+    ]
+    story += [
+        table(classification_table, [2.3 * inch, 0.85 * inch, 0.75 * inch, 0.85 * inch, 0.75 * inch]),
+        Spacer(1, 9),
+        P("4.1 Retrieval", "h2"),
+        table(retrieval_table, [4.7 * inch, 1.0 * inch]),
         Spacer(1, 6),
-        P("These measurements validate the data and simulator, not diagnostic accuracy. They demonstrate that the current proof-of-concept is reproducible and ready for model comparisons."),
-        P("4.2 Quantitative model evaluation", "h2"),
-        P("Root-cause classification will use macro F1 as the primary metric, followed by accuracy, macro precision/recall, top-3 recall, and an explicitly ordered confusion matrix. All methods will train on the same training scenarios; validation will guide configuration; test will be used only after configurations are fixed. Every result will report label support and sample size, and saved per-incident predictions will permit metric recomputation."),
-        P("Retrieval will use Precision@K, Recall@K, and Mean Reciprocal Rank over a training-only index. Active diagnosis will use final accuracy, average action count, accumulated cost, and solved-within-budget rates. Policies will receive identical initial states, action sets, budgets, and stopping rules."),
-        P("4.3 Robustness, ablations, and qualitative analysis", "h2"),
-        P("Robustness experiments will compare clean incidents with missing evidence, irrelevant warnings, numeric noise, and unfamiliar paraphrases. Ablations compare retrieval/no retrieval, structured/text-only, full/truncated evidence, and cost-aware/cost-agnostic action selection. The proposed 5-10 point macro-F1 gain for RAG and 15-25% cost reduction remain hypotheses until measured."),
-        P("Qualitative evaluation will present complete traces for expired-token, dependency-health, and memory-pressure cases. Each trace will show evidence, probabilities, retrieved cases, selected action, returned observation, entropy change, and accumulated cost. Failure analysis will cover related-label confusion, unsupported explanations, failure to update, and low-information actions."),
-        P("5. Resources Used", "h1"),
-        P("The implementation currently uses Python 3.10 or later. Standard-library resources include <font name='Courier'>dataclasses</font> and <font name='Courier'>enum</font> for data contracts, <font name='Courier'>json</font> and <font name='Courier'>pathlib</font> for artifacts, <font name='Courier'>random</font> for seeded generation, <font name='Courier'>copy</font> and <font name='Courier'>re</font> for controlled variation, <font name='Courier'>collections</font> for summaries, and <font name='Courier'>unittest</font> for tests. Git and GitHub provide version control and collaboration. OpenAI Codex was used only to assist with generating code for basic project components and foundational functionality. The team independently developed the core system architecture, algorithmic design, diagnostic logic, scenario and data design, and the project's primary implementation logic. The proposal, course instructions, and manually authored scenario catalog supply the domain requirements. As of this report, the team has not identified additional external tutorials, third-party source code, or other crucial resources used in the current implementation."),
-        P("The next phase plans to use scikit-learn for TF-IDF, Logistic Regression, metrics, and confusion matrices; a sentence-embedding model for retrieval; and an LLM API or local instruction model for diagnosis and action selection. Exact package versions, model identifiers, documentation, and external examples will be recorded after those components are implemented."),
+        P(
+            "Retrieval relevance is defined as same root-cause label. This is reproducible "
+            "but broader than expert incident-similarity judgments. The retrieval scores "
+            "justify a RAG test; they do not show that retrieval improves diagnosis."
+        ),
+        PageBreak(),
+        P("5. Active-Diagnosis Results", "h1"),
+        P(
+            "The active results aggregate 32 clean held-out episodes across four folds. "
+            f"Cheapest-first reaches {active['cheapest_first']['final_accuracy']:.3f} final "
+            f"accuracy at {active['cheapest_first']['average_cost']:.2f} average cost. "
+            f"Cost-adjusted EIG reduces the EIG pair's cost by {eig_savings:.1%} at the same "
+            "0.719 final accuracy, but it does not beat cheapest-first overall."
+        ),
+        horizontal_bar_chart(
+            "Average diagnostic cost by policy",
+            "Shared four-action and eight-cost budget; lower is better",
+            policy_cost_rows,
+            8.0,
+            color=BLUE,
+        ),
+        P("Figure 3. Average accumulated cost; final accuracy appears in Table 4.", "caption"),
+    ]
+    active_table = [["Policy", "Initial acc.", "Final acc.", "Actions", "Cost", "Corrected"]]
+    policy_names = [
+        ("Cheapest first", "cheapest_first"),
+        ("Fixed order", "fixed_order"),
+        ("Cost-adjusted EIG", "cost_adjusted_expected_information_gain"),
+        ("Random", "random"),
+        ("EIG", "expected_information_gain"),
+        ("Rule based", "rule_based"),
+    ]
+    for name, key in policy_names:
+        values = active[key]
+        active_table.append(
+            [
+                name,
+                f"{values['initial_accuracy']:.3f}",
+                f"{values['final_accuracy']:.3f}",
+                f"{values['average_actions']:.2f}",
+                f"{values['average_cost']:.2f}",
+                f"{values['corrected_after_evidence_rate']:.3f}",
+            ]
+        )
+    story += [
+        table(
+            active_table,
+            [1.55 * inch, 0.78 * inch, 0.78 * inch, 0.65 * inch, 0.6 * inch, 0.85 * inch],
+        ),
+        Spacer(1, 7),
+        P(
+            "<b>Calibration warning.</b> Average entropy reduction is negative for every "
+            "policy, so final predictive entropy is higher on average than initial entropy. "
+            "Some wrong cases are corrected, but the probability update mechanism needs "
+            "calibration work before entropy-based policy claims are mature."
+        ),
+        PageBreak(),
+        P("6. Robustness, Ablations, and Limitations", "h1"),
+        P("6.1 Robustness", "h2"),
+        P(
+            "For TF-IDF/logistic regression, numeric jitter does not reduce macro F1, while "
+            "missing or reworded evidence causes the clearest failures. The model is more "
+            "sensitive to evidence removal and wording than to small numeric changes."
+        ),
+    ]
+    robustness_data = [
+        ["Condition", "Macro F1", "Accuracy"],
+        ["Numeric jitter", f"{metric_mean(robustness['numeric_jitter']['macro_f1']):.3f}", f"{metric_mean(robustness['numeric_jitter']['accuracy']):.3f}"],
+        ["Clean", f"{metric_mean(robustness['clean']['macro_f1']):.3f}", f"{metric_mean(robustness['clean']['accuracy']):.3f}"],
+        ["Paraphrase + noise", f"{metric_mean(robustness['paraphrase_noise']['macro_f1']):.3f}", f"{metric_mean(robustness['paraphrase_noise']['accuracy']):.3f}"],
+        ["Paraphrase", f"{metric_mean(robustness['paraphrase']['macro_f1']):.3f}", f"{metric_mean(robustness['paraphrase']['accuracy']):.3f}"],
+        ["Combined stress", f"{metric_mean(robustness['combined_stress']['macro_f1']):.3f}", f"{metric_mean(robustness['combined_stress']['accuracy']):.3f}"],
+        ["Multiple missing", f"{metric_mean(robustness['multiple_missing']['macro_f1']):.3f}", f"{metric_mean(robustness['multiple_missing']['accuracy']):.3f}"],
+    ]
+    ablation_data = [
+        ["Feature configuration", "Macro F1", "F1 std", "Accuracy"],
+        ["Truncated to 500 chars", f"{ablations['tfidf_truncated_500_chars']['macro_f1']['mean']:.3f}", f"{ablations['tfidf_truncated_500_chars']['macro_f1']['std']:.3f}", f"{ablations['tfidf_truncated_500_chars']['accuracy']['mean']:.3f}"],
+        ["Full TF-IDF model", f"{classification['tfidf_logistic_regression']['macro_f1']['mean']:.3f}", f"{classification['tfidf_logistic_regression']['macro_f1']['std']:.3f}", f"{classification['tfidf_logistic_regression']['accuracy']['mean']:.3f}"],
+        ["Text only", f"{ablations['tfidf_text_only']['macro_f1']['mean']:.3f}", f"{ablations['tfidf_text_only']['macro_f1']['std']:.3f}", f"{ablations['tfidf_text_only']['accuracy']['mean']:.3f}"],
+        ["Structured only", f"{ablations['tfidf_structured_only']['macro_f1']['mean']:.3f}", f"{ablations['tfidf_structured_only']['macro_f1']['std']:.3f}", f"{ablations['tfidf_structured_only']['accuracy']['mean']:.3f}"],
+    ]
+    story += [
+        table(robustness_data, [3.7 * inch, 1.1 * inch, 1.1 * inch]),
+        Spacer(1, 9),
+        P("6.2 Feature ablations", "h2"),
+        table(ablation_data, [2.85 * inch, 1.0 * inch, 0.9 * inch, 0.9 * inch]),
+        Spacer(1, 7),
+        P(
+            "Truncation is effectively tied with the full model. Structured-only features "
+            "lose substantial performance; text carries the main signal, while structured "
+            "evidence still improves on text alone."
+        ),
+        P("6.3 Limitations and uncertainty", "h2"),
+        bullet("Only 32 causal scenarios are independent; four scenarios per label produce wide fold uncertainty."),
+        bullet("Synthetic language and deterministic outcomes are easier than production incidents."),
+        bullet("Label-based retrieval relevance may overstate practical incident similarity."),
+        bullet("The sentence-transformer and LLM/RAG comparisons remain unmeasured."),
+        bullet("Active results may change after calibration or with ambiguous observations."),
+        PageBreak(),
+        P("7. Recommended Next Steps and Further Questions", "h1"),
+        P("7.1 Recommended next steps", "h2"),
+        bullet("Freeze one local instruction model; run instruction-only and RAG at temperature zero."),
+        bullet("Record model version, prompt version, parse failures, latency, and cache status."),
+        bullet("Add more independent scenarios and human-authored paraphrases before strong ranking claims."),
+        bullet("Calibrate the active updater and repeat EIG comparisons with ambiguous outcomes."),
+        P("7.2 Further questions", "h2"),
+        bullet("Does RAG improve ambiguous cases after controlling for retrieved-label copying?"),
+        bullet("Does EIG-per-cost remain competitive when outcomes can be inconclusive?"),
+        bullet("Which confusion pairs persist after adding independent scenarios?"),
+        bullet("Can informative evidence reduce predictive entropy after calibration?"),
+        P("8. Resources Used", "h1"),
+        P(
+            "The implementation targets Python 3.10 or later. The offline experimental "
+            "runtime uses the Python standard library for data contracts, persistence, "
+            "deterministic generation, text processing, optimization, simulation, and "
+            "metrics. Pytest supports development tests; ReportLab builds this PDF. Git "
+            "and GitHub provide version control and reproducible history."
+        ),
+        P(
+            "Optional adapters support sentence-transformers and a local Ollama instruction "
+            "model. Those models are not part of the reported offline result. OpenAI Codex "
+            "assisted with basic components, tests, validation, and report generation. The "
+            "team independently developed the architecture, research questions, diagnostic "
+            "taxonomy, scenario catalog, causal data design, evaluation rules, and primary "
+            "project logic."
+        ),
+        P(
+            f"Evidence sources: validated run {run.name}; dataset-quality audit; row-level "
+            "predictions and traces; independent validation report; and the canonical "
+            "offline HTML report under output/reports/offline-validation/.",
+            "small",
+        ),
     ]
     return story
 
@@ -267,9 +767,12 @@ def build_story():
 def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     doc = SimpleDocTemplate(
-        str(OUTPUT), pagesize=letter,
-        rightMargin=0.85 * inch, leftMargin=0.85 * inch,
-        topMargin=0.78 * inch, bottomMargin=0.78 * inch,
+        str(OUTPUT),
+        pagesize=letter,
+        rightMargin=0.75 * inch,
+        leftMargin=0.75 * inch,
+        topMargin=0.72 * inch,
+        bottomMargin=0.72 * inch,
         title="CS 175 Project Progress Report - Group 8",
         author="Bingxi Jiang and Stella Jiang",
         subject="Cost-Aware Active Failure Diagnosis with Retrieval-Augmented Language Models",

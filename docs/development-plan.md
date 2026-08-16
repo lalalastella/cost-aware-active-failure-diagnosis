@@ -6,7 +6,7 @@
 | --- | --- |
 | Team | Bingxi Jiang and Stella Jiang |
 | Duration | Five project weeks |
-| Current phase | Weeks 1-4 implemented; final experiment validation in progress |
+| Current phase | Offline suite validated; local LLM/RAG run and final presentation remain |
 | Source of truth | [prd.md](prd.md), [spec.md](spec.md), and [dataset.md](dataset.md) |
 
 ## 1. Delivery principles
@@ -32,7 +32,7 @@ Current implemented baseline:
 - Four classification baselines and scenario-deduplicated retrieval
 - Six offline active policies plus provider-neutral LLM/RAG policies
 - Reproducible metrics, robustness results, traces, and SVG figures
-- 30 automated tests covering data, model, retrieval, policy, and LLM contracts
+- 32 automated tests covering data, model, retrieval, policy, and LLM contracts
 
 ## 3. Milestone overview
 
@@ -279,7 +279,7 @@ applicable.
 
 ## 11. Immediate next actions
 
-1. Freeze and run the final offline seed/configuration.
-2. Run the selected local LLM and RAG model with cached deterministic prompts.
-3. Complete error analysis and compare policy accuracy/cost frontiers.
-4. Convert validated artifacts into final report and presentation figures.
+1. Freeze and run one local LLM for instruction-only and RAG comparison.
+2. Complete confusion-pair, calibration, and trace-based error analysis.
+3. Add independent scenarios and human-authored paraphrases if time permits.
+4. Build the final presentation from the validated report and saved trace assets.

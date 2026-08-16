@@ -64,6 +64,18 @@ python3 scripts/build_experiment_report.py output/experiments/YOUR_RUN_ID
 The current validated HTML report is at
 `output/reports/offline-validation/report.html`.
 
+## Latest validated result
+
+Run `20260814T170401Z_fd72c8094b` is ready to share with caveats. Manual rules
+reach 0.590 mean macro F1, while TF-IDF/logistic regression reaches 0.583 with
+substantially lower fold variation. Cheapest-first reaches 0.750 final active
+accuracy at 4.38 average cost. Cost-adjusted EIG reduces cost by 16.4% relative
+to EIG at the same 0.719 accuracy, but it does not beat cheapest-first overall.
+
+The independent validator recomputed 1,040 saved-result and artifact checks with
+zero failures. These are synthetic results from 32 independent causal scenarios;
+the 384 generated variants are correlated.
+
 To run the actual sentence-embedding baseline, install `sentence-transformers`
 in your environment and execute:
 
@@ -120,6 +132,8 @@ trusted retrieval context after the retriever has been fit on training scenarios
 - [Dataset card](docs/dataset.md)
 - [Experiment guide](docs/experiments.md)
 - [Development plan](docs/development-plan.md)
+- [Updated project status report](docs/project-status-report.md)
+- [Presentation outline](docs/presentation-outline.md)
 
 ## Interpretation caveat
 
