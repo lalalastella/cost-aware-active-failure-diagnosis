@@ -85,15 +85,25 @@ python3 scripts/run_embedding_experiment.py --model all-MiniLM-L6-v2
 
 ## Local LLM and RAG experiments
 
-Start Ollama separately with a JSON-capable instruction model, then run:
+No LLM training or fine-tuning is required. Start Ollama, install one instruction
+model, and compare the same frozen weights with and without training-only RAG:
 
 ```bash
-python3 scripts/run_llm_experiments.py --model YOUR_INSTALLED_MODEL
+ollama pull qwen3.5:2b
+python3 scripts/run_llm_experiments.py --model qwen3.5:2b --limit 8 --strict
 ```
 
-Use `--limit 8` for an inexpensive smoke run. API execution is intentionally
-separate from the offline suite because model availability and runtime cost are
-environment-specific.
+`--limit 8` now selects one clean held-out case per label rather than the first
+eight shuffled rows. `--strict` exits non-zero if any prediction uses the explicit
+uniform fallback. Omit `--limit` only for a full 96-case fold after the smoke test
+passes. Calls save predictions, metrics, execution summaries, and per-call audits.
+
+For an 8 GB Mac, `qwen3.5:2b` with the 4096-context and 512-generation defaults is
+the tested low-memory choice. `qwen3.5:9b` gave better smoke-test accuracy on the
+development machine, but its 6.6 GB model file leaves too little headroom for
+macOS and the context cache. See
+[the LLM smoke-test report](docs/llm-smoke-test-results.md) for the measured
+comparison and its small-sample caveat.
 
 ## Leakage boundary
 

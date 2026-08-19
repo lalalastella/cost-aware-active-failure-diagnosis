@@ -88,19 +88,46 @@ metric, chart, and table.
 ## LLM suite
 
 The LLM integration is provider-neutral. The included executable adapter targets a
-local Ollama server:
+local Ollama server. It uses one frozen model in both conditions; only the RAG
+condition adds training-only retrieved cases. No fine-tuning is performed.
+
+Low-memory smoke test (recommended first on an 8 GB Mac):
 
 ```bash
+ollama pull qwen3.5:2b
 python3 scripts/run_llm_experiments.py \\
-  --model YOUR_INSTALLED_MODEL \\
+  --model qwen3.5:2b \\
   --fold 0 \\
-  --rag-k 3
+  --limit 8 \\
+  --rag-k 3 \\
+  --num-ctx 4096 \\
+  --num-predict 512 \\
+  --strict
 ```
 
-Responses must contain all eight probabilities and visible evidence IDs. Invalid
-JSON, missing labels, negative probabilities, invented evidence IDs, and provider
-errors are retained as explicit failures. Calls are cached by model, prompt,
-schema, and prompt version.
+For the higher-quality development-machine comparison, replace the model with
+`qwen3.5:9b`. The balanced smoke sampler selects one clean held-out scenario per
+label when `--limit 8` is used. Omit `--limit` to evaluate all 96 variants in one
+fold only after smoke testing succeeds.
+
+Thinking is disabled by default because diagnosis needs the JSON result rather
+than a hidden reasoning trace. The adapter constrains all eight probabilities and
+allows at most three evidence IDs chosen from the current incident. The 512-token
+generation ceiling prevents small models from repeating array values until the
+context fills. Invalid JSON, missing labels, negative probabilities, invented
+evidence IDs, and provider errors remain explicit failures. A run fails if either
+condition falls back on every case; `--strict` fails on any fallback.
+
+Each condition saves `metrics.json`, `predictions.json`, `execution.json`, and
+`audits.json`; the run root also saves `summary.json` and a reproducibility
+manifest. The verified August 18 smoke runs are:
+
+- `qwen3.5:9b`: `20260819T062255Z_3ee069681c`
+- `qwen3.5:2b`: `20260819T062223Z_df472c5aea`
+
+Both completed with zero prediction errors. These eight-case results verify the
+pipeline but are not a substitute for four-fold evaluation; see
+`docs/llm-smoke-test-results.md`.
 
 ## Fair-comparison rules
 

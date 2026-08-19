@@ -7,7 +7,7 @@
 **Group 8**  
 Bingxi Jiang (bingxij)  
 Stella Jiang (yuxuj10)  
-August 14, 2026
+August 18, 2026
 
 ## 1. Project Summary
 
@@ -22,9 +22,9 @@ The offline research pipeline is now implemented end to end. It includes a
 leakage-controlled synthetic dataset, four scenario-group cross-validation folds,
 four non-LLM classifiers, scenario-deduplicated retrieval, six active-diagnosis
 policies, robustness experiments, feature ablations, saved diagnostic traces, and
-independent artifact validation. Provider-neutral instruction-only and
-retrieval-augmented LLM adapters are implemented, but no LLM or sentence-transformer
-result is claimed because a final local model has not yet been selected and run.
+independent artifact validation. The provider-neutral LLM path is also implemented
+and locally verified with frozen `qwen3.5:9b` and `qwen3.5:2b` models, each tested
+with and without training-only retrieval. No LLM training or fine-tuning is used.
 
 The latest validated offline run is `20260814T170401Z_fd72c8094b`. Its main findings
 are:
@@ -40,7 +40,10 @@ are:
   from 6.84 to 5.72, a 16.4% reduction within that policy pair.
 - The cost-aware result partially supports the original cost hypothesis, but it
   does not establish cost-adjusted information gain as the best overall policy.
-  The original RAG improvement hypothesis remains untested.
+- In an eight-scenario smoke test, 9B + RAG reached 0.750 accuracy versus 0.625
+  without RAG; 2B remained at 0.375 in both conditions. All four final conditions
+  had zero execution errors. This verifies the implementation and motivates a
+  larger run, but the sample is too small to establish the RAG hypothesis.
 
 These are synthetic-data results from 32 independent causal scenarios. The 384
 generated incident rows are correlated variants and must not be interpreted as 384
@@ -137,17 +140,22 @@ held-out outcomes during fitting.
 ### 2.5 LLM and RAG implementation status
 
 The codebase includes an instruction-only classifier, a retrieval-augmented
-classifier, and LLM action-selection adapters. The included executable provider
-adapter targets a local Ollama server. Responses must include all eight
-probabilities and visible evidence identifiers; invalid JSON, missing labels,
-negative probabilities, invented evidence IDs, and provider failures are retained
-as explicit errors.
+classifier, and LLM action-selection adapters. The executable provider adapter
+targets local Ollama and uses one frozen model in both conditions. RAG changes only
+the prompt by adding TF-IDF cases retrieved from the training split.
 
-This layer is implemented but not yet measured. The final comparison still requires
-freezing one local instruction model, recording its version and parameters, and
-running instruction-only and RAG prompts on identical folds. Sentence-transformer
-retrieval also remains an optional unexecuted comparison; the reported
-nearest-neighbor baseline uses dependency-free TF-IDF.
+The repaired structured-output path disables hidden thinking, declares all eight
+probability fields, constrains evidence to at most three IDs visible in the current
+incident, and caps generation at 512 tokens. Failed calls and validation errors are
+retained in predictions and per-call audits. Balanced smoke sampling selects one
+clean held-out scenario per label, and strict mode returns a non-zero exit code for
+any fallback.
+
+Final strict smoke runs completed for `qwen3.5:9b` and `qwen3.5:2b`. The 2B model
+is the recommended 8 GB Mac demonstration model; the 9B model is the better
+accuracy candidate when memory permits. Sentence-transformer retrieval remains an
+optional unexecuted comparison, and a four-fold LLM run is still needed before
+making a general RAG claim.
 
 ## 3. Schedule/Milestones, Remaining Goals and Challenges
 
@@ -158,19 +166,19 @@ nearest-neighbor baseline uses dependency-free TF-IDF.
 | Week 1 | Freeze taxonomy, schema, costs, metrics, and pilot scenarios | Complete | Frozen eight-label schema and validated scenario contracts |
 | Week 2 | Expand scenarios; build generator, simulator, and safe split | Complete | 32 scenarios, 384 incidents, four stratified group folds |
 | Week 3 | Implement traditional baselines and retrieval | Complete | Four classifiers, retrieval metrics, predictions, confusion matrices |
-| Week 4 | Implement active diagnosis, LLM, and RAG paths | Complete in code | Six offline policies plus provider-neutral LLM/RAG adapters |
-| Week 5 | Validate results, finish model runs, report, demo, presentation | In progress | Offline run validated; LLM run and final presentation remain |
+| Week 4 | Implement active diagnosis, LLM, and RAG paths | Complete | Six offline policies plus verified local LLM/RAG adapters |
+| Week 5 | Validate results, finish model runs, report, demo, presentation | In progress | Offline run validated; two-model LLM smoke complete; full LLM folds and presentation remain |
 
-The current automated test suite contains 32 tests across classifiers, dataset,
+The current automated test suite contains 37 tests across classifiers, dataset,
 features, generation, LLM contracts, models, policies, quality, retrieval,
-scenarios, and simulation. All 32 pass. The independent experiment validator
+scenarios, and simulation. All 37 pass. The independent experiment validator
 recomputed 1,040 classification, retrieval, robustness, ablation, active-policy,
 budget, confusion-matrix, trace, and SVG checks with zero failures.
 
 ### 3.2 Remaining development targets
 
-1. Freeze one local instruction model and run instruction-only and RAG evaluation
-   with temperature zero and a versioned prompt.
+1. Extend the 9B instruction-only/RAG comparison from the smoke sample to all 32
+   clean scenarios across four group folds.
 2. Optionally run one frozen sentence-transformer model on all four folds.
 3. Complete confusion-pair and trace-based error analysis for the final report.
 4. Add human-authored paraphrases or additional independent scenarios if time
@@ -211,7 +219,7 @@ parse failures and unsupported explanations instead of silently discarding them.
 | Root-cause labels | 8 |
 | Incidents / scenarios per label | 48 / 4 |
 | Paired variant conditions | 12 |
-| Automated tests passing | 32 / 32 |
+| Automated tests passing | 37 / 37 |
 | Dataset audit checks passing | 8 / 8 |
 | Duplicate incident IDs | 0 |
 | Duplicate feature rows | 0 |
@@ -245,12 +253,31 @@ stable probabilistic baseline even though rules have a slightly higher mean F1.
 | Mean reciprocal rank | 0.689 |
 
 The first same-label training scenario is often ranked near the top, but the top
-three results are not consistently label-matched. Retrieval is useful enough to
-justify the planned RAG comparison, but the current numbers do not show that
-retrieval improves diagnosis because no LLM retrieval/no-retrieval comparison has
-yet been run.
+three results are not consistently label-matched. The 9B smoke test is directionally
+positive for RAG, while the 2B test is flat on accuracy. Because each condition has
+only eight clean cases, the retrieval metrics justify a larger RAG evaluation but
+do not yet establish general diagnosis improvement.
 
-### 4.4 Active-diagnosis results
+### 4.4 Local LLM and RAG smoke test
+
+The final like-for-like runs use fold 0, seed 175, temperature zero, thinking
+disabled, RAG k=3, a 4096-token context, a 512-token generation ceiling, and one
+clean scenario per label. Both models completed with zero prediction errors.
+
+| Frozen model | Condition | Accuracy | Macro F1 | Top-3 recall | Mean latency/call | Errors |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| qwen3.5:9b | Instruction only | 0.625 | 0.625 | 0.750 | 1.97 s | 0 / 8 |
+| qwen3.5:9b | + RAG | 0.750 | 0.708 | 0.875 | 2.01 s | 0 / 8 |
+| qwen3.5:2b | Instruction only | 0.375 | 0.286 | 0.625 | 1.04 s | 0 / 8 |
+| qwen3.5:2b | + RAG | 0.375 | 0.292 | 0.875 | 1.05 s | 0 / 8 |
+
+For 9B, RAG changes one of eight cases from incorrect to correct and improves
+top-three recall. For 2B, RAG improves top-three recall but not top-one accuracy.
+One case changes accuracy by 0.125, so the table is a connectivity and feasibility
+result rather than a statistically reliable model ranking. Latency was measured
+on the Windows/NVIDIA development machine and is not a Mac benchmark.
+
+### 4.5 Active-diagnosis results
 
 The active results aggregate 32 clean held-out episodes across the four folds.
 
@@ -270,7 +297,7 @@ cost normalization improves this EIG pair. Because cheapest-first is both cheape
 and more accurate, the broader claim that EIG-per-cost is the best policy is not
 supported.
 
-### 4.5 Robustness and feature ablations
+### 4.6 Robustness and feature ablations
 
 For TF-IDF logistic regression, clean incidents reach 0.604 macro F1. Numeric jitter
 does not degrade the result (0.620), but multiple missing fields reduce macro F1 to
@@ -289,9 +316,10 @@ Truncation is effectively tied with the full model, while structured-only featur
 lose substantial performance. The main signal is in the text, but structured
 evidence still adds value beyond text alone.
 
-### 4.6 Further questions
+### 4.7 Further questions
 
-- Does RAG improve ambiguous cases after controlling for retrieved-label copying?
+- Does the 9B RAG gain persist across all 32 independent clean scenarios and the
+  twelve robustness conditions?
 - Does EIG-per-cost remain competitive when observations can be inconclusive or
   contradictory?
 - Which confusion pairs persist after adding independent scenarios and
@@ -307,16 +335,18 @@ generation, text processing, optimization, simulation, and metrics. Pytest is us
 for development tests. ReportLab is used only to build the course PDF. Git and
 GitHub provide version control and reproducible project history.
 
-The repository includes optional adapters for `sentence-transformers` and a local
-Ollama instruction model. These optional models are not part of the reported
-offline result. Any final external model run will record package version, model
-identifier, prompt version, temperature, latency, cache status, and parse failures.
+The repository includes optional adapters for `sentence-transformers` and local
+Ollama instruction models. The separate LLM smoke artifacts record model
+identifier, prompt and schema version, temperature, context and generation limits,
+latency, cache status, and failures. They supplement rather than replace the
+validated four-fold offline result.
 
 OpenAI Codex was used to assist with basic project components, tests, validation,
 and report generation. The team independently developed the system architecture,
 research questions, diagnostic taxonomy, scenario catalog, causal data design,
 evaluation rules, and primary project logic.
 
-The presentation-ready evidence sources are the validated run summary,
+The presentation-ready evidence sources are the validated offline run summary,
 row-level predictions and traces, independent validation report, dataset-quality
-audit, and canonical offline HTML report under `output/`.
+audit, canonical offline HTML report, and the two final LLM smoke runs under
+`output/llm-experiments/`.

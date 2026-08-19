@@ -25,6 +25,16 @@ from reportlab.platypus import (
 ROOT = Path(__file__).parents[1]
 OUTPUT = ROOT / "output" / "pdf" / "Project_Progress_Report_Group8.pdf"
 RUNS = ROOT / "output" / "experiments"
+LLM_SMOKE_RUNS = {
+    "qwen3.5:2b": ROOT
+    / "output"
+    / "llm-experiments"
+    / "20260819T062223Z_df472c5aea",
+    "qwen3.5:9b": ROOT
+    / "output"
+    / "llm-experiments"
+    / "20260819T062255Z_3ee069681c",
+}
 
 BLACK = colors.HexColor("#111827")
 DARK_GRAY = colors.HexColor("#374151")
@@ -222,6 +232,25 @@ def load_results():
     return run, summary, validation, manifest, quality
 
 
+def load_llm_smoke_results():
+    results = {}
+    for model, run in LLM_SMOKE_RUNS.items():
+        manifest = json.loads((run / "manifest.json").read_text())
+        conditions = {}
+        for condition in ("instruction_llm", "rag_llm"):
+            metrics = json.loads((run / condition / "metrics.json").read_text())
+            execution = json.loads((run / condition / "execution.json").read_text())
+            if execution["prediction_error_count"]:
+                raise RuntimeError(f"Final {model} smoke run contains prediction errors")
+            conditions[condition] = {"metrics": metrics, "execution": execution}
+        results[model] = {
+            "run": run,
+            "manifest": manifest,
+            "conditions": conditions,
+        }
+    return results
+
+
 def pipeline_diagram() -> Drawing:
     drawing = Drawing(455, 102)
     labels = [
@@ -387,6 +416,7 @@ def metric_mean(metric) -> float:
 
 def build_story():
     run, summary, validation, manifest, quality = load_results()
+    llm_smoke = load_llm_smoke_results()
     classification = summary["classification"]
     active = summary["active_diagnosis"]
     retrieval = summary["retrieval"]
@@ -396,7 +426,9 @@ def build_story():
     eig_cost = active["expected_information_gain"]["average_cost"]
     adjusted_cost = active["cost_adjusted_expected_information_gain"]["average_cost"]
     eig_savings = (eig_cost - adjusted_cost) / eig_cost
-    report_date = datetime.fromisoformat(manifest["started_at"]).strftime("%B %d, %Y")
+    report_date = datetime.fromisoformat(
+        llm_smoke["qwen3.5:9b"]["manifest"]["started_at"]
+    ).strftime("%B %d, %Y")
 
     classifier_rows = [
         ("Manual rules", classification["rules"]["macro_f1"]["mean"]),
@@ -443,15 +475,16 @@ def build_story():
         P(report_date, "meta"),
         Spacer(1, 0.18 * inch),
         P(f"Validated offline run: {run.name}", "meta"),
+        P("Final LLM smoke runs: qwen3.5:2b and qwen3.5:9b", "meta"),
         PageBreak(),
         P("1. Technical Summary", "h1"),
         P(
             "The offline pipeline is implemented end to end: leakage-controlled data, "
             "four scenario-group folds, four classifiers, scenario-deduplicated retrieval, "
             "six active policies, robustness and ablation experiments, saved traces, and "
-            "independent validation. LLM and RAG adapters are implemented, but no LLM or "
-            "sentence-transformer result is claimed because a final local model has not "
-            "been selected and run."
+            "independent validation. The frozen local LLM path is also verified with "
+            "qwen3.5:2b and qwen3.5:9b, each run with and without training-only RAG. "
+            "No LLM training or fine-tuning is required."
         ),
     ]
 
@@ -465,7 +498,7 @@ def build_story():
         [
             "Retrieval MRR",
             f"{retrieval['mean_reciprocal_rank']:.3f}",
-            "Promising enough for RAG testing; not yet evidence of diagnosis gain.",
+            "Supports RAG testing; label-based relevance remains an optimistic proxy.",
         ],
         [
             "Best active baseline",
@@ -477,6 +510,11 @@ def build_story():
             "EIG pair cost reduction",
             f"{eig_savings:.1%}",
             "Cost adjustment helps within the EIG pair at equal final accuracy.",
+        ],
+        [
+            "9B RAG smoke accuracy",
+            "0.750 vs. 0.625",
+            "Directionally positive, but only eight clean cases from one fold.",
         ],
     ]
     story += [
@@ -540,9 +578,11 @@ def build_story():
         ),
         P("2.5 LLM and RAG implementation status", "h2"),
         P(
-            "Instruction-only, RAG, and LLM action adapters are implemented with structured "
-            "eight-label probabilities, evidence-ID validation, prompt versioning, caching, "
-            "and explicit error retention. A final model-specific run remains pending."
+            "Instruction-only, RAG, and LLM action adapters use structured eight-label "
+            "probabilities, per-incident evidence-ID constraints, prompt versioning, "
+            "caching, and explicit error retention. Thinking is disabled, evidence is "
+            "limited to three unique IDs, and generation is capped at 512 tokens. Final "
+            "strict smoke runs completed with zero errors for both 2B and 9B."
         ),
         PageBreak(),
         P("3. Milestones and Validation", "h1"),
@@ -553,14 +593,14 @@ def build_story():
         ["1", "Taxonomy, schema, costs, metrics", "Complete", "Frozen contracts and pilot scenarios"],
         ["2", "Dataset, generator, simulator, folds", "Complete", "32 scenarios; 384 incidents; four group folds"],
         ["3", "Classifiers and retrieval", "Complete", "Four baselines, predictions, retrieval metrics"],
-        ["4", "Active diagnosis, LLM, and RAG paths", "Complete in code", "Six offline policies and optional LLM/RAG adapters"],
-        ["5", "Final experiments and communication", "In progress", "Offline run validated; LLM run and presentation remain"],
+        ["4", "Active diagnosis, LLM, and RAG paths", "Complete", "Six policies and verified local LLM/RAG adapters"],
+        ["5", "Final experiments and communication", "In progress", "Offline validation and LLM smoke complete; full LLM folds remain"],
     ]
     validation_data = [
         ["Validation measure", "Result"],
         ["Independent causal scenarios", str(quality["scenario_count"])],
         ["Generated incident rows", str(quality["incident_count"])],
-        ["Automated tests", "32 / 32 passing"],
+        ["Automated tests", "37 / 37 passing"],
         ["Dataset-quality checks", f"{sum(quality['checks'].values())} / {len(quality['checks'])} passing"],
         ["Duplicate incident IDs / feature rows", "0 / 0"],
         ["Independent experiment checks", f"{checks:,}"],
@@ -579,7 +619,7 @@ def build_story():
             "consistency and artifact integrity, not production generalization."
         ),
         P("3.2 Remaining targets", "h2"),
-        bullet("Freeze one local instruction model and run instruction-only and RAG prompts."),
+        bullet("Run the 9B instruction-only/RAG comparison on all 32 clean scenarios."),
         bullet("Optionally run one frozen sentence-transformer model across all four folds."),
         bullet("Complete confusion-pair, calibration, and trace-based error analysis."),
         bullet("Prepare the live demo and final presentation from validated artifacts."),
@@ -631,7 +671,32 @@ def build_story():
         P(
             "Retrieval relevance is defined as same root-cause label. This is reproducible "
             "but broader than expert incident-similarity judgments. The retrieval scores "
-            "justify a RAG test; they do not show that retrieval improves diagnosis."
+            "justify a RAG test; the eight-case LLM smoke result is not a substitute for "
+            "four-fold evidence."
+        ),
+        P("4.2 Local LLM and RAG smoke test", "h2"),
+        P(
+            "The final runs use the same eight clean fold-0 scenarios, one per label, with "
+            "temperature zero, thinking disabled, RAG k=3, 4096 context tokens, and a "
+            "512-token generation ceiling. The 9B RAG condition changes one additional "
+            "case from incorrect to correct; 2B is flat on top-one accuracy."
+        ),
+        table(
+            [
+                ["Frozen model", "Condition", "Accuracy", "Macro F1", "Top-3", "Errors"],
+                ["qwen3.5:9b", "Instruction only", "0.625", "0.625", "0.750", "0 / 8"],
+                ["qwen3.5:9b", "+ RAG", "0.750", "0.708", "0.875", "0 / 8"],
+                ["qwen3.5:2b", "Instruction only", "0.375", "0.286", "0.625", "0 / 8"],
+                ["qwen3.5:2b", "+ RAG", "0.375", "0.292", "0.875", "0 / 8"],
+            ],
+            [1.15 * inch, 1.35 * inch, 0.75 * inch, 0.75 * inch, 0.65 * inch, 0.65 * inch],
+        ),
+        Spacer(1, 6),
+        P(
+            "One case changes accuracy by 0.125, so this is a pipeline and feasibility "
+            "result rather than a statistically reliable RAG claim. The 2B model is the "
+            "recommended 8 GB Mac demo choice; 9B is the higher-accuracy option when "
+            "memory permits."
         ),
         PageBreak(),
         P("5. Active-Diagnosis Results", "h1"),
@@ -724,17 +789,17 @@ def build_story():
         bullet("Only 32 causal scenarios are independent; four scenarios per label produce wide fold uncertainty."),
         bullet("Synthetic language and deterministic outcomes are easier than production incidents."),
         bullet("Label-based retrieval relevance may overstate practical incident similarity."),
-        bullet("The sentence-transformer and LLM/RAG comparisons remain unmeasured."),
+        bullet("The LLM comparison covers eight clean cases; sentence-transformer results remain unmeasured."),
         bullet("Active results may change after calibration or with ambiguous observations."),
         PageBreak(),
         P("7. Recommended Next Steps and Further Questions", "h1"),
         P("7.1 Recommended next steps", "h2"),
-        bullet("Freeze one local instruction model; run instruction-only and RAG at temperature zero."),
-        bullet("Record model version, prompt version, parse failures, latency, and cache status."),
+        bullet("Extend the 9B smoke comparison to all 32 clean scenarios across four folds."),
+        bullet("Keep recording model, prompt, failures, latency, and cache status."),
         bullet("Add more independent scenarios and human-authored paraphrases before strong ranking claims."),
         bullet("Calibrate the active updater and repeat EIG comparisons with ambiguous outcomes."),
         P("7.2 Further questions", "h2"),
-        bullet("Does RAG improve ambiguous cases after controlling for retrieved-label copying?"),
+        bullet("Does the 9B RAG gain persist across all four folds and robustness variants?"),
         bullet("Does EIG-per-cost remain competitive when outcomes can be inconclusive?"),
         bullet("Which confusion pairs persist after adding independent scenarios?"),
         bullet("Can informative evidence reduce predictive entropy after calibration?"),
@@ -747,8 +812,9 @@ def build_story():
             "and GitHub provide version control and reproducible history."
         ),
         P(
-            "Optional adapters support sentence-transformers and a local Ollama instruction "
-            "model. Those models are not part of the reported offline result. OpenAI Codex "
+            "Optional adapters support sentence-transformers and local Ollama instruction "
+            "models. The LLM smoke artifacts supplement, rather than replace, the validated "
+            "offline result. OpenAI Codex "
             "assisted with basic components, tests, validation, and report generation. The "
             "team independently developed the architecture, research questions, diagnostic "
             "taxonomy, scenario catalog, causal data design, evaluation rules, and primary "
@@ -756,8 +822,8 @@ def build_story():
         ),
         P(
             f"Evidence sources: validated run {run.name}; dataset-quality audit; row-level "
-            "predictions and traces; independent validation report; and the canonical "
-            "offline HTML report under output/reports/offline-validation/.",
+            "predictions and traces; independent validation report; the canonical offline "
+            "HTML report; and the final 2B/9B runs under output/llm-experiments/.",
             "small",
         ),
     ]

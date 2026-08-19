@@ -6,7 +6,7 @@
 | --- | --- |
 | Team | Bingxi Jiang and Stella Jiang |
 | Duration | Five project weeks |
-| Current phase | Offline suite validated; local LLM/RAG run and final presentation remain |
+| Current phase | Offline suite validated; two-model LLM/RAG smoke complete; four-fold LLM run and final presentation remain |
 | Source of truth | [prd.md](prd.md), [spec.md](spec.md), and [dataset.md](dataset.md) |
 
 ## 1. Delivery principles
@@ -32,7 +32,7 @@ Current implemented baseline:
 - Four classification baselines and scenario-deduplicated retrieval
 - Six offline active policies plus provider-neutral LLM/RAG policies
 - Reproducible metrics, robustness results, traces, and SVG figures
-- 32 automated tests covering data, model, retrieval, policy, and LLM contracts
+- 37 automated tests covering data, model, retrieval, policy, and LLM contracts
 
 ## 3. Milestone overview
 
@@ -41,8 +41,8 @@ Current implemented baseline:
 | 1 | Specification and pilot design | Complete | Frozen schema and eight pilot scenarios pass tests |
 | 2 | Dataset, generator, simulator, and split | Complete | 350-450 validated incidents generated without scenario leakage |
 | 3 | Traditional classification and retrieval baselines | Implemented | Four baselines and retrieval results run reproducibly |
-| 4 | LLM, RAG, and active diagnosis | Implemented | Offline policies and optional local LLM/RAG paths run end to end |
-| 5 | Final experiments and communication | In progress | Final model run, error analysis, report, and presentation |
+| 4 | LLM, RAG, and active diagnosis | Complete | Offline policies plus strict 2B/9B local LLM/RAG smoke runs execute end to end |
+| 5 | Final experiments and communication | In progress | Four-fold LLM run, error analysis, demo, and presentation |
 
 ## 4. Week 1 - Freeze the specification
 
@@ -279,7 +279,8 @@ applicable.
 
 ## 11. Immediate next actions
 
-1. Freeze and run one local LLM for instruction-only and RAG comparison.
+1. Extend the frozen 9B instruction-only/RAG comparison to all 32 clean scenarios
+   across four group folds.
 2. Complete confusion-pair, calibration, and trace-based error analysis.
 3. Add independent scenarios and human-authored paraphrases if time permits.
 4. Build the final presentation from the validated report and saved trace assets.
