@@ -1,0 +1,1477 @@
+{
+  "cases": [
+    {
+      "base_scenario_id": "scenario_001",
+      "fold": 0,
+      "incident_id": "incident_001_v00",
+      "instruction_prediction": "authentication_authorization",
+      "outcome": "both_correct",
+      "rag_prediction": "authentication_authorization",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_002",
+          "incident_id": "incident_002_v00",
+          "key_observation": "The token contains invoice.read but not invoice.write.",
+          "label": "authentication_authorization",
+          "rank": 1,
+          "similarity": 0.4310401181639278,
+          "useful_action": "validate_credentials"
+        },
+        {
+          "base_scenario_id": "scenario_029",
+          "incident_id": "incident_029_v00",
+          "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+          "label": "inconsistent_system_state",
+          "rank": 2,
+          "similarity": 0.3478135557656613,
+          "useful_action": "inspect_application_state"
+        },
+        {
+          "base_scenario_id": "scenario_017",
+          "incident_id": "incident_017_v00",
+          "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+          "label": "timeout_performance_degradation",
+          "rank": 3,
+          "similarity": 0.33096881513717014,
+          "useful_action": "profile_request"
+        }
+      ],
+      "truth": "authentication_authorization",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_005",
+      "fold": 0,
+      "incident_id": "incident_005_v00",
+      "instruction_prediction": "network_communication",
+      "outcome": "rag_helped",
+      "rag_prediction": "configuration_error",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_007",
+          "incident_id": "incident_007_v00",
+          "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+          "label": "configuration_error",
+          "rank": 1,
+          "similarity": 0.4040627331322303,
+          "useful_action": "validate_configuration"
+        },
+        {
+          "base_scenario_id": "scenario_021",
+          "incident_id": "incident_021_v00",
+          "key_observation": "Memory climbs to the 512 MB container limit immediately before termination.",
+          "label": "resource_exhaustion",
+          "rank": 2,
+          "similarity": 0.36106651660176137,
+          "useful_action": "inspect_resource_usage"
+        },
+        {
+          "base_scenario_id": "scenario_011",
+          "incident_id": "incident_011_v00",
+          "key_observation": "Broker reports the notifications partition without a leader.",
+          "label": "external_dependency_failure",
+          "rank": 3,
+          "similarity": 0.34163095961665135,
+          "useful_action": "check_service_health"
+        }
+      ],
+      "truth": "configuration_error",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_028",
+      "fold": 0,
+      "incident_id": "incident_028_v00",
+      "instruction_prediction": "resource_exhaustion",
+      "outcome": "both_wrong",
+      "rag_prediction": "configuration_error",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_027",
+          "incident_id": "incident_027_v00",
+          "key_observation": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+          "label": "data_schema_mismatch",
+          "rank": 1,
+          "similarity": 0.5042572471611798,
+          "useful_action": "validate_payload_schema"
+        },
+        {
+          "base_scenario_id": "scenario_025",
+          "incident_id": "incident_025_v00",
+          "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+          "label": "data_schema_mismatch",
+          "rank": 2,
+          "similarity": 0.4369411327966201,
+          "useful_action": "validate_payload_schema"
+        },
+        {
+          "base_scenario_id": "scenario_007",
+          "incident_id": "incident_007_v00",
+          "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+          "label": "configuration_error",
+          "rank": 3,
+          "similarity": 0.2627089712666367,
+          "useful_action": "validate_configuration"
+        }
+      ],
+      "truth": "data_schema_mismatch",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_010",
+      "fold": 0,
+      "incident_id": "incident_010_v00",
+      "instruction_prediction": "inconsistent_system_state",
+      "outcome": "both_wrong",
+      "rag_prediction": "configuration_error",
+      "rag_prediction_in_retrieved_labels": false,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_030",
+          "incident_id": "incident_030_v00",
+          "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+          "label": "inconsistent_system_state",
+          "rank": 1,
+          "similarity": 0.3958691774235958,
+          "useful_action": "inspect_application_state"
+        },
+        {
+          "base_scenario_id": "scenario_011",
+          "incident_id": "incident_011_v00",
+          "key_observation": "Broker reports the notifications partition without a leader.",
+          "label": "external_dependency_failure",
+          "rank": 2,
+          "similarity": 0.33143781881937784,
+          "useful_action": "check_service_health"
+        },
+        {
+          "base_scenario_id": "scenario_016",
+          "incident_id": "incident_016_v00",
+          "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+          "label": "network_communication",
+          "rank": 3,
+          "similarity": 0.32966846580806636,
+          "useful_action": "test_connectivity"
+        }
+      ],
+      "truth": "external_dependency_failure",
+      "truth_retrieved_at_1": false,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_031",
+      "fold": 0,
+      "incident_id": "incident_031_v00",
+      "instruction_prediction": "configuration_error",
+      "outcome": "rag_helped",
+      "rag_prediction": "inconsistent_system_state",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_029",
+          "incident_id": "incident_029_v00",
+          "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+          "label": "inconsistent_system_state",
+          "rank": 1,
+          "similarity": 0.3811510552451085,
+          "useful_action": "inspect_application_state"
+        },
+        {
+          "base_scenario_id": "scenario_030",
+          "incident_id": "incident_030_v00",
+          "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+          "label": "inconsistent_system_state",
+          "rank": 2,
+          "similarity": 0.36780524210895216,
+          "useful_action": "inspect_application_state"
+        },
+        {
+          "base_scenario_id": "scenario_011",
+          "incident_id": "incident_011_v00",
+          "key_observation": "Broker reports the notifications partition without a leader.",
+          "label": "external_dependency_failure",
+          "rank": 3,
+          "similarity": 0.3227993020992779,
+          "useful_action": "check_service_health"
+        }
+      ],
+      "truth": "inconsistent_system_state",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_014",
+      "fold": 0,
+      "incident_id": "incident_014_v00",
+      "instruction_prediction": "timeout_performance_degradation",
+      "outcome": "both_wrong",
+      "rag_prediction": "configuration_error",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_016",
+          "incident_id": "incident_016_v00",
+          "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+          "label": "network_communication",
+          "rank": 1,
+          "similarity": 0.41552270619244036,
+          "useful_action": "test_connectivity"
+        },
+        {
+          "base_scenario_id": "scenario_006",
+          "incident_id": "incident_006_v00",
+          "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+          "label": "configuration_error",
+          "rank": 2,
+          "similarity": 0.3860451162039942,
+          "useful_action": "validate_configuration"
+        },
+        {
+          "base_scenario_id": "scenario_020",
+          "incident_id": "incident_020_v00",
+          "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+          "label": "timeout_performance_degradation",
+          "rank": 3,
+          "similarity": 0.3857906403675442,
+          "useful_action": "profile_request"
+        }
+      ],
+      "truth": "network_communication",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_023",
+      "fold": 0,
+      "incident_id": "incident_023_v00",
+      "instruction_prediction": "configuration_error",
+      "outcome": "both_wrong",
+      "rag_prediction": "network_communication",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_016",
+          "incident_id": "incident_016_v00",
+          "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+          "label": "network_communication",
+          "rank": 1,
+          "similarity": 0.32636484486131434,
+          "useful_action": "test_connectivity"
+        },
+        {
+          "base_scenario_id": "scenario_011",
+          "incident_id": "incident_011_v00",
+          "key_observation": "Broker reports the notifications partition without a leader.",
+          "label": "external_dependency_failure",
+          "rank": 2,
+          "similarity": 0.3120292747763912,
+          "useful_action": "check_service_health"
+        },
+        {
+          "base_scenario_id": "scenario_017",
+          "incident_id": "incident_017_v00",
+          "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+          "label": "timeout_performance_degradation",
+          "rank": 3,
+          "similarity": 0.3028931588946182,
+          "useful_action": "profile_request"
+        }
+      ],
+      "truth": "resource_exhaustion",
+      "truth_retrieved_at_1": false,
+      "truth_retrieved_at_k": false
+    },
+    {
+      "base_scenario_id": "scenario_019",
+      "fold": 0,
+      "incident_id": "incident_019_v00",
+      "instruction_prediction": "timeout_performance_degradation",
+      "outcome": "rag_harmed",
+      "rag_prediction": "configuration_error",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_017",
+          "incident_id": "incident_017_v00",
+          "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+          "label": "timeout_performance_degradation",
+          "rank": 1,
+          "similarity": 0.44498035088687177,
+          "useful_action": "profile_request"
+        },
+        {
+          "base_scenario_id": "scenario_006",
+          "incident_id": "incident_006_v00",
+          "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+          "label": "configuration_error",
+          "rank": 2,
+          "similarity": 0.3990133790520714,
+          "useful_action": "validate_configuration"
+        },
+        {
+          "base_scenario_id": "scenario_020",
+          "incident_id": "incident_020_v00",
+          "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+          "label": "timeout_performance_degradation",
+          "rank": 3,
+          "similarity": 0.36914202896694925,
+          "useful_action": "profile_request"
+        }
+      ],
+      "truth": "timeout_performance_degradation",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_003",
+      "fold": 1,
+      "incident_id": "incident_003_v00",
+      "instruction_prediction": "authentication_authorization",
+      "outcome": "both_correct",
+      "rag_prediction": "authentication_authorization",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_011",
+          "incident_id": "incident_011_v00",
+          "key_observation": "Broker reports the notifications partition without a leader.",
+          "label": "external_dependency_failure",
+          "rank": 1,
+          "similarity": 0.40489126278326704,
+          "useful_action": "check_service_health"
+        },
+        {
+          "base_scenario_id": "scenario_019",
+          "incident_id": "incident_019_v00",
+          "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+          "label": "timeout_performance_degradation",
+          "rank": 2,
+          "similarity": 0.3866822421341073,
+          "useful_action": "profile_request"
+        },
+        {
+          "base_scenario_id": "scenario_001",
+          "incident_id": "incident_001_v00",
+          "key_observation": "The presented token expired four minutes before the first failed request.",
+          "label": "authentication_authorization",
+          "rank": 3,
+          "similarity": 0.3862281147643382,
+          "useful_action": "validate_credentials"
+        }
+      ],
+      "truth": "authentication_authorization",
+      "truth_retrieved_at_1": false,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_008",
+      "fold": 1,
+      "incident_id": "incident_008_v00",
+      "instruction_prediction": "configuration_error",
+      "outcome": "both_correct",
+      "rag_prediction": "configuration_error",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_023",
+          "incident_id": "incident_023_v00",
+          "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+          "label": "resource_exhaustion",
+          "rank": 1,
+          "similarity": 0.42860970889177663,
+          "useful_action": "inspect_resource_usage"
+        },
+        {
+          "base_scenario_id": "scenario_005",
+          "incident_id": "incident_005_v00",
+          "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+          "label": "configuration_error",
+          "rank": 2,
+          "similarity": 0.4144905189119669,
+          "useful_action": "validate_configuration"
+        },
+        {
+          "base_scenario_id": "scenario_010",
+          "incident_id": "incident_010_v00",
+          "key_observation": "Managed database reports a failover in progress and read-only primary.",
+          "label": "external_dependency_failure",
+          "rank": 3,
+          "similarity": 0.2850214550345789,
+          "useful_action": "check_service_health"
+        }
+      ],
+      "truth": "configuration_error",
+      "truth_retrieved_at_1": false,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_026",
+      "fold": 1,
+      "incident_id": "incident_026_v00",
+      "instruction_prediction": "configuration_error",
+      "outcome": "both_wrong",
+      "rag_prediction": "configuration_error",
+      "rag_prediction_in_retrieved_labels": false,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_028",
+          "incident_id": "incident_028_v00",
+          "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+          "label": "data_schema_mismatch",
+          "rank": 1,
+          "similarity": 0.5813172558373636,
+          "useful_action": "validate_payload_schema"
+        },
+        {
+          "base_scenario_id": "scenario_025",
+          "incident_id": "incident_025_v00",
+          "key_observation": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+          "label": "data_schema_mismatch",
+          "rank": 2,
+          "similarity": 0.41740383112897467,
+          "useful_action": "validate_payload_schema"
+        },
+        {
+          "base_scenario_id": "scenario_011",
+          "incident_id": "incident_011_v00",
+          "key_observation": "Broker reports the notifications partition without a leader.",
+          "label": "external_dependency_failure",
+          "rank": 3,
+          "similarity": 0.23279665549619297,
+          "useful_action": "check_service_health"
+        }
+      ],
+      "truth": "data_schema_mismatch",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_012",
+      "fold": 1,
+      "incident_id": "incident_012_v00",
+      "instruction_prediction": "network_communication",
+      "outcome": "both_wrong",
+      "rag_prediction": "network_communication",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_016",
+          "incident_id": "incident_016_v00",
+          "key_observation": "Cross-zone probes from west-a show 18 percent packet loss.",
+          "label": "network_communication",
+          "rank": 1,
+          "similarity": 0.41619092037202343,
+          "useful_action": "test_connectivity"
+        },
+        {
+          "base_scenario_id": "scenario_014",
+          "incident_id": "incident_014_v00",
+          "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+          "label": "network_communication",
+          "rank": 2,
+          "similarity": 0.38698353395063345,
+          "useful_action": "test_connectivity"
+        },
+        {
+          "base_scenario_id": "scenario_011",
+          "incident_id": "incident_011_v00",
+          "key_observation": "Broker reports the notifications partition without a leader.",
+          "label": "external_dependency_failure",
+          "rank": 3,
+          "similarity": 0.3742837952488446,
+          "useful_action": "check_service_health"
+        }
+      ],
+      "truth": "external_dependency_failure",
+      "truth_retrieved_at_1": false,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_032",
+      "fold": 1,
+      "incident_id": "incident_032_v00",
+      "instruction_prediction": "configuration_error",
+      "outcome": "rag_helped",
+      "rag_prediction": "inconsistent_system_state",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_030",
+          "incident_id": "incident_030_v00",
+          "key_observation": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+          "label": "inconsistent_system_state",
+          "rank": 1,
+          "similarity": 0.44795870541189753,
+          "useful_action": "inspect_application_state"
+        },
+        {
+          "base_scenario_id": "scenario_031",
+          "incident_id": "incident_031_v00",
+          "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+          "label": "inconsistent_system_state",
+          "rank": 2,
+          "similarity": 0.4156141368766454,
+          "useful_action": "inspect_application_state"
+        },
+        {
+          "base_scenario_id": "scenario_005",
+          "incident_id": "incident_005_v00",
+          "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+          "label": "configuration_error",
+          "rank": 3,
+          "similarity": 0.3402603398750718,
+          "useful_action": "validate_configuration"
+        }
+      ],
+      "truth": "inconsistent_system_state",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_015",
+      "fold": 1,
+      "incident_id": "incident_015_v00",
+      "instruction_prediction": "configuration_error",
+      "outcome": "both_wrong",
+      "rag_prediction": "configuration_error",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_023",
+          "incident_id": "incident_023_v00",
+          "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+          "label": "resource_exhaustion",
+          "rank": 1,
+          "similarity": 0.4035501206109663,
+          "useful_action": "inspect_resource_usage"
+        },
+        {
+          "base_scenario_id": "scenario_011",
+          "incident_id": "incident_011_v00",
+          "key_observation": "Broker reports the notifications partition without a leader.",
+          "label": "external_dependency_failure",
+          "rank": 2,
+          "similarity": 0.39509165630861975,
+          "useful_action": "check_service_health"
+        },
+        {
+          "base_scenario_id": "scenario_005",
+          "incident_id": "incident_005_v00",
+          "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+          "label": "configuration_error",
+          "rank": 3,
+          "similarity": 0.3627668549491934,
+          "useful_action": "validate_configuration"
+        }
+      ],
+      "truth": "network_communication",
+      "truth_retrieved_at_1": false,
+      "truth_retrieved_at_k": false
+    },
+    {
+      "base_scenario_id": "scenario_024",
+      "fold": 1,
+      "incident_id": "incident_024_v00",
+      "instruction_prediction": "network_communication",
+      "outcome": "both_wrong",
+      "rag_prediction": "network_communication",
+      "rag_prediction_in_retrieved_labels": false,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_019",
+          "incident_id": "incident_019_v00",
+          "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+          "label": "timeout_performance_degradation",
+          "rank": 1,
+          "similarity": 0.40233365466418247,
+          "useful_action": "profile_request"
+        },
+        {
+          "base_scenario_id": "scenario_011",
+          "incident_id": "incident_011_v00",
+          "key_observation": "Broker reports the notifications partition without a leader.",
+          "label": "external_dependency_failure",
+          "rank": 2,
+          "similarity": 0.37636566002401844,
+          "useful_action": "check_service_health"
+        },
+        {
+          "base_scenario_id": "scenario_010",
+          "incident_id": "incident_010_v00",
+          "key_observation": "Managed database reports a failover in progress and read-only primary.",
+          "label": "external_dependency_failure",
+          "rank": 3,
+          "similarity": 0.337243545262807,
+          "useful_action": "check_service_health"
+        }
+      ],
+      "truth": "resource_exhaustion",
+      "truth_retrieved_at_1": false,
+      "truth_retrieved_at_k": false
+    },
+    {
+      "base_scenario_id": "scenario_018",
+      "fold": 1,
+      "incident_id": "incident_018_v00",
+      "instruction_prediction": "timeout_performance_degradation",
+      "outcome": "rag_harmed",
+      "rag_prediction": "network_communication",
+      "rag_prediction_in_retrieved_labels": false,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_017",
+          "incident_id": "incident_017_v00",
+          "key_observation": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+          "label": "timeout_performance_degradation",
+          "rank": 1,
+          "similarity": 0.634906210721714,
+          "useful_action": "profile_request"
+        },
+        {
+          "base_scenario_id": "scenario_019",
+          "incident_id": "incident_019_v00",
+          "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+          "label": "timeout_performance_degradation",
+          "rank": 2,
+          "similarity": 0.43038623148935545,
+          "useful_action": "profile_request"
+        },
+        {
+          "base_scenario_id": "scenario_006",
+          "incident_id": "incident_006_v00",
+          "key_observation": "The deployment overrides the standard 1000 ms timeout with 250 ms.",
+          "label": "configuration_error",
+          "rank": 3,
+          "similarity": 0.30847463806056086,
+          "useful_action": "validate_configuration"
+        }
+      ],
+      "truth": "timeout_performance_degradation",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_004",
+      "fold": 2,
+      "incident_id": "incident_004_v00",
+      "instruction_prediction": "authentication_authorization",
+      "outcome": "both_correct",
+      "rag_prediction": "authentication_authorization",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_031",
+          "incident_id": "incident_031_v00",
+          "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+          "label": "inconsistent_system_state",
+          "rank": 1,
+          "similarity": 0.41507953401344605,
+          "useful_action": "inspect_application_state"
+        },
+        {
+          "base_scenario_id": "scenario_008",
+          "incident_id": "incident_008_v00",
+          "key_observation": "An empty environment variable was parsed as pool size zero.",
+          "label": "configuration_error",
+          "rank": 2,
+          "similarity": 0.4001442460456652,
+          "useful_action": "validate_configuration"
+        },
+        {
+          "base_scenario_id": "scenario_001",
+          "incident_id": "incident_001_v00",
+          "key_observation": "The presented token expired four minutes before the first failed request.",
+          "label": "authentication_authorization",
+          "rank": 3,
+          "similarity": 0.38084518967905645,
+          "useful_action": "validate_credentials"
+        }
+      ],
+      "truth": "authentication_authorization",
+      "truth_retrieved_at_1": false,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_007",
+      "fold": 2,
+      "incident_id": "incident_007_v00",
+      "instruction_prediction": "configuration_error",
+      "outcome": "both_correct",
+      "rag_prediction": "configuration_error",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_008",
+          "incident_id": "incident_008_v00",
+          "key_observation": "An empty environment variable was parsed as pool size zero.",
+          "label": "configuration_error",
+          "rank": 1,
+          "similarity": 0.39393001904117847,
+          "useful_action": "validate_configuration"
+        },
+        {
+          "base_scenario_id": "scenario_005",
+          "incident_id": "incident_005_v00",
+          "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+          "label": "configuration_error",
+          "rank": 2,
+          "similarity": 0.33752293191975075,
+          "useful_action": "validate_configuration"
+        },
+        {
+          "base_scenario_id": "scenario_012",
+          "incident_id": "incident_012_v00",
+          "key_observation": "Search cluster health is red with unavailable primary shards.",
+          "label": "external_dependency_failure",
+          "rank": 3,
+          "similarity": 0.33271031776577986,
+          "useful_action": "check_service_health"
+        }
+      ],
+      "truth": "configuration_error",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_027",
+      "fold": 2,
+      "incident_id": "incident_027_v00",
+      "instruction_prediction": "configuration_error",
+      "outcome": "both_wrong",
+      "rag_prediction": "network_communication",
+      "rag_prediction_in_retrieved_labels": false,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_026",
+          "incident_id": "incident_026_v00",
+          "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+          "label": "data_schema_mismatch",
+          "rank": 1,
+          "similarity": 0.6085745491904349,
+          "useful_action": "validate_payload_schema"
+        },
+        {
+          "base_scenario_id": "scenario_028",
+          "incident_id": "incident_028_v00",
+          "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+          "label": "data_schema_mismatch",
+          "rank": 2,
+          "similarity": 0.5099912890085435,
+          "useful_action": "validate_payload_schema"
+        },
+        {
+          "base_scenario_id": "scenario_008",
+          "incident_id": "incident_008_v00",
+          "key_observation": "An empty environment variable was parsed as pool size zero.",
+          "label": "configuration_error",
+          "rank": 3,
+          "similarity": 0.288712174907041,
+          "useful_action": "validate_configuration"
+        }
+      ],
+      "truth": "data_schema_mismatch",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_009",
+      "fold": 2,
+      "incident_id": "incident_009_v00",
+      "instruction_prediction": "configuration_error",
+      "outcome": "both_wrong",
+      "rag_prediction": "network_communication",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_012",
+          "incident_id": "incident_012_v00",
+          "key_observation": "Search cluster health is red with unavailable primary shards.",
+          "label": "external_dependency_failure",
+          "rank": 1,
+          "similarity": 0.5024951102560378,
+          "useful_action": "check_service_health"
+        },
+        {
+          "base_scenario_id": "scenario_015",
+          "incident_id": "incident_015_v00",
+          "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+          "label": "network_communication",
+          "rank": 2,
+          "similarity": 0.33408860473267477,
+          "useful_action": "test_connectivity"
+        },
+        {
+          "base_scenario_id": "scenario_003",
+          "incident_id": "incident_003_v00",
+          "key_observation": "The configured key ID was revoked after rotation.",
+          "label": "authentication_authorization",
+          "rank": 3,
+          "similarity": 0.3198881539958802,
+          "useful_action": "validate_credentials"
+        }
+      ],
+      "truth": "external_dependency_failure",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_029",
+      "fold": 2,
+      "incident_id": "incident_029_v00",
+      "instruction_prediction": "configuration_error",
+      "outcome": "both_wrong",
+      "rag_prediction": "configuration_error",
+      "rag_prediction_in_retrieved_labels": false,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_031",
+          "incident_id": "incident_031_v00",
+          "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+          "label": "inconsistent_system_state",
+          "rank": 1,
+          "similarity": 0.39078285999039714,
+          "useful_action": "inspect_application_state"
+        },
+        {
+          "base_scenario_id": "scenario_001",
+          "incident_id": "incident_001_v00",
+          "key_observation": "The presented token expired four minutes before the first failed request.",
+          "label": "authentication_authorization",
+          "rank": 2,
+          "similarity": 0.36343598372469815,
+          "useful_action": "validate_credentials"
+        },
+        {
+          "base_scenario_id": "scenario_032",
+          "incident_id": "incident_032_v00",
+          "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+          "label": "inconsistent_system_state",
+          "rank": 3,
+          "similarity": 0.3355363859790818,
+          "useful_action": "inspect_application_state"
+        }
+      ],
+      "truth": "inconsistent_system_state",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_013",
+      "fold": 2,
+      "incident_id": "incident_013_v00",
+      "instruction_prediction": "configuration_error",
+      "outcome": "rag_helped",
+      "rag_prediction": "network_communication",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_012",
+          "incident_id": "incident_012_v00",
+          "key_observation": "Search cluster health is red with unavailable primary shards.",
+          "label": "external_dependency_failure",
+          "rank": 1,
+          "similarity": 0.5462908796780661,
+          "useful_action": "check_service_health"
+        },
+        {
+          "base_scenario_id": "scenario_014",
+          "incident_id": "incident_014_v00",
+          "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+          "label": "network_communication",
+          "rank": 2,
+          "similarity": 0.32492676202171583,
+          "useful_action": "test_connectivity"
+        },
+        {
+          "base_scenario_id": "scenario_019",
+          "incident_id": "incident_019_v00",
+          "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+          "label": "timeout_performance_degradation",
+          "rank": 3,
+          "similarity": 0.31081178773040696,
+          "useful_action": "profile_request"
+        }
+      ],
+      "truth": "network_communication",
+      "truth_retrieved_at_1": false,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_022",
+      "fold": 2,
+      "incident_id": "incident_022_v00",
+      "instruction_prediction": "resource_exhaustion",
+      "outcome": "rag_harmed",
+      "rag_prediction": "network_communication",
+      "rag_prediction_in_retrieved_labels": false,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_010",
+          "incident_id": "incident_010_v00",
+          "key_observation": "Managed database reports a failover in progress and read-only primary.",
+          "label": "external_dependency_failure",
+          "rank": 1,
+          "similarity": 0.39487486331668475,
+          "useful_action": "check_service_health"
+        },
+        {
+          "base_scenario_id": "scenario_008",
+          "incident_id": "incident_008_v00",
+          "key_observation": "An empty environment variable was parsed as pool size zero.",
+          "label": "configuration_error",
+          "rank": 2,
+          "similarity": 0.3650678115234395,
+          "useful_action": "validate_configuration"
+        },
+        {
+          "base_scenario_id": "scenario_023",
+          "incident_id": "incident_023_v00",
+          "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+          "label": "resource_exhaustion",
+          "rank": 3,
+          "similarity": 0.36349343603073986,
+          "useful_action": "inspect_resource_usage"
+        }
+      ],
+      "truth": "resource_exhaustion",
+      "truth_retrieved_at_1": false,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_020",
+      "fold": 2,
+      "incident_id": "incident_020_v00",
+      "instruction_prediction": "network_communication",
+      "outcome": "both_wrong",
+      "rag_prediction": "network_communication",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_019",
+          "incident_id": "incident_019_v00",
+          "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+          "label": "timeout_performance_degradation",
+          "rank": 1,
+          "similarity": 0.4467049151720207,
+          "useful_action": "profile_request"
+        },
+        {
+          "base_scenario_id": "scenario_018",
+          "incident_id": "incident_018_v00",
+          "key_observation": "Nearly all request time is database lock wait, not execution.",
+          "label": "timeout_performance_degradation",
+          "rank": 2,
+          "similarity": 0.4103539858113028,
+          "useful_action": "profile_request"
+        },
+        {
+          "base_scenario_id": "scenario_014",
+          "incident_id": "incident_014_v00",
+          "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+          "label": "network_communication",
+          "rank": 3,
+          "similarity": 0.37277204514750883,
+          "useful_action": "test_connectivity"
+        }
+      ],
+      "truth": "timeout_performance_degradation",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_002",
+      "fold": 3,
+      "incident_id": "incident_002_v00",
+      "instruction_prediction": "authentication_authorization",
+      "outcome": "both_correct",
+      "rag_prediction": "authentication_authorization",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_004",
+          "incident_id": "incident_004_v00",
+          "key_observation": "Exporter identity is valid but has no writer role on the bucket.",
+          "label": "authentication_authorization",
+          "rank": 1,
+          "similarity": 0.47901019503797826,
+          "useful_action": "validate_credentials"
+        },
+        {
+          "base_scenario_id": "scenario_026",
+          "incident_id": "incident_026_v00",
+          "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+          "label": "data_schema_mismatch",
+          "rank": 2,
+          "similarity": 0.34134220230920925,
+          "useful_action": "validate_payload_schema"
+        },
+        {
+          "base_scenario_id": "scenario_008",
+          "incident_id": "incident_008_v00",
+          "key_observation": "An empty environment variable was parsed as pool size zero.",
+          "label": "configuration_error",
+          "rank": 3,
+          "similarity": 0.3174078007428208,
+          "useful_action": "validate_configuration"
+        }
+      ],
+      "truth": "authentication_authorization",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_006",
+      "fold": 3,
+      "incident_id": "incident_006_v00",
+      "instruction_prediction": "configuration_error",
+      "outcome": "rag_harmed",
+      "rag_prediction": "network_communication",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_020",
+          "incident_id": "incident_020_v00",
+          "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+          "label": "timeout_performance_degradation",
+          "rank": 1,
+          "similarity": 0.5157819101895059,
+          "useful_action": "profile_request"
+        },
+        {
+          "base_scenario_id": "scenario_018",
+          "incident_id": "incident_018_v00",
+          "key_observation": "Nearly all request time is database lock wait, not execution.",
+          "label": "timeout_performance_degradation",
+          "rank": 2,
+          "similarity": 0.41349410020298294,
+          "useful_action": "profile_request"
+        },
+        {
+          "base_scenario_id": "scenario_013",
+          "incident_id": "incident_013_v00",
+          "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+          "label": "network_communication",
+          "rank": 3,
+          "similarity": 0.3015836523255691,
+          "useful_action": "test_connectivity"
+        }
+      ],
+      "truth": "configuration_error",
+      "truth_retrieved_at_1": false,
+      "truth_retrieved_at_k": false
+    },
+    {
+      "base_scenario_id": "scenario_025",
+      "fold": 3,
+      "incident_id": "incident_025_v00",
+      "instruction_prediction": "data_schema_mismatch",
+      "outcome": "rag_harmed",
+      "rag_prediction": "configuration_error",
+      "rag_prediction_in_retrieved_labels": false,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_027",
+          "incident_id": "incident_027_v00",
+          "key_observation": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+          "label": "data_schema_mismatch",
+          "rank": 1,
+          "similarity": 0.5652643077123974,
+          "useful_action": "validate_payload_schema"
+        },
+        {
+          "base_scenario_id": "scenario_026",
+          "incident_id": "incident_026_v00",
+          "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+          "label": "data_schema_mismatch",
+          "rank": 2,
+          "similarity": 0.5326362706462696,
+          "useful_action": "validate_payload_schema"
+        },
+        {
+          "base_scenario_id": "scenario_015",
+          "incident_id": "incident_015_v00",
+          "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+          "label": "network_communication",
+          "rank": 3,
+          "similarity": 0.2616528870128948,
+          "useful_action": "test_connectivity"
+        }
+      ],
+      "truth": "data_schema_mismatch",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_011",
+      "fold": 3,
+      "incident_id": "incident_011_v00",
+      "instruction_prediction": "configuration_error",
+      "outcome": "both_wrong",
+      "rag_prediction": "network_communication",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_024",
+          "incident_id": "incident_024_v00",
+          "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+          "label": "resource_exhaustion",
+          "rank": 1,
+          "similarity": 0.4148065749005843,
+          "useful_action": "inspect_resource_usage"
+        },
+        {
+          "base_scenario_id": "scenario_012",
+          "incident_id": "incident_012_v00",
+          "key_observation": "Search cluster health is red with unavailable primary shards.",
+          "label": "external_dependency_failure",
+          "rank": 2,
+          "similarity": 0.391904496388936,
+          "useful_action": "check_service_health"
+        },
+        {
+          "base_scenario_id": "scenario_015",
+          "incident_id": "incident_015_v00",
+          "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+          "label": "network_communication",
+          "rank": 3,
+          "similarity": 0.36201839402982866,
+          "useful_action": "test_connectivity"
+        }
+      ],
+      "truth": "external_dependency_failure",
+      "truth_retrieved_at_1": false,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_030",
+      "fold": 3,
+      "incident_id": "incident_030_v00",
+      "instruction_prediction": "network_communication",
+      "outcome": "both_wrong",
+      "rag_prediction": "network_communication",
+      "rag_prediction_in_retrieved_labels": false,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_008",
+          "incident_id": "incident_008_v00",
+          "key_observation": "An empty environment variable was parsed as pool size zero.",
+          "label": "configuration_error",
+          "rank": 1,
+          "similarity": 0.429535401351663,
+          "useful_action": "validate_configuration"
+        },
+        {
+          "base_scenario_id": "scenario_032",
+          "incident_id": "incident_032_v00",
+          "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+          "label": "inconsistent_system_state",
+          "rank": 2,
+          "similarity": 0.41961252827671347,
+          "useful_action": "inspect_application_state"
+        },
+        {
+          "base_scenario_id": "scenario_029",
+          "incident_id": "incident_029_v00",
+          "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+          "label": "inconsistent_system_state",
+          "rank": 3,
+          "similarity": 0.3667533797588121,
+          "useful_action": "inspect_application_state"
+        }
+      ],
+      "truth": "inconsistent_system_state",
+      "truth_retrieved_at_1": false,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_016",
+      "fold": 3,
+      "incident_id": "incident_016_v00",
+      "instruction_prediction": "network_communication",
+      "outcome": "both_correct",
+      "rag_prediction": "network_communication",
+      "rag_prediction_in_retrieved_labels": true,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_013",
+          "incident_id": "incident_013_v00",
+          "key_observation": "Six of twenty DNS lookups time out; direct connections to an instance IP succeed.",
+          "label": "network_communication",
+          "rank": 1,
+          "similarity": 0.4548285330037773,
+          "useful_action": "test_connectivity"
+        },
+        {
+          "base_scenario_id": "scenario_012",
+          "incident_id": "incident_012_v00",
+          "key_observation": "Search cluster health is red with unavailable primary shards.",
+          "label": "external_dependency_failure",
+          "rank": 2,
+          "similarity": 0.4460729385935826,
+          "useful_action": "check_service_health"
+        },
+        {
+          "base_scenario_id": "scenario_024",
+          "incident_id": "incident_024_v00",
+          "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+          "label": "resource_exhaustion",
+          "rank": 3,
+          "similarity": 0.3923313028397763,
+          "useful_action": "inspect_resource_usage"
+        }
+      ],
+      "truth": "network_communication",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_021",
+      "fold": 3,
+      "incident_id": "incident_021_v00",
+      "instruction_prediction": "resource_exhaustion",
+      "outcome": "rag_harmed",
+      "rag_prediction": "inconsistent_system_state",
+      "rag_prediction_in_retrieved_labels": false,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_008",
+          "incident_id": "incident_008_v00",
+          "key_observation": "An empty environment variable was parsed as pool size zero.",
+          "label": "configuration_error",
+          "rank": 1,
+          "similarity": 0.4185580681525952,
+          "useful_action": "validate_configuration"
+        },
+        {
+          "base_scenario_id": "scenario_007",
+          "incident_id": "incident_007_v00",
+          "key_observation": "Release 2026.08 requires payment_v2=true, but the effective value is false.",
+          "label": "configuration_error",
+          "rank": 2,
+          "similarity": 0.4131011933195683,
+          "useful_action": "validate_configuration"
+        },
+        {
+          "base_scenario_id": "scenario_024",
+          "incident_id": "incident_024_v00",
+          "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+          "label": "resource_exhaustion",
+          "rank": 3,
+          "similarity": 0.3676348592841513,
+          "useful_action": "inspect_resource_usage"
+        }
+      ],
+      "truth": "resource_exhaustion",
+      "truth_retrieved_at_1": false,
+      "truth_retrieved_at_k": true
+    },
+    {
+      "base_scenario_id": "scenario_017",
+      "fold": 3,
+      "incident_id": "incident_017_v00",
+      "instruction_prediction": "timeout_performance_degradation",
+      "outcome": "rag_harmed",
+      "rag_prediction": "network_communication",
+      "rag_prediction_in_retrieved_labels": false,
+      "retrieved_cases": [
+        {
+          "base_scenario_id": "scenario_018",
+          "incident_id": "incident_018_v00",
+          "key_observation": "Nearly all request time is database lock wait, not execution.",
+          "label": "timeout_performance_degradation",
+          "rank": 1,
+          "similarity": 0.6347351590565428,
+          "useful_action": "profile_request"
+        },
+        {
+          "base_scenario_id": "scenario_020",
+          "incident_id": "incident_020_v00",
+          "key_observation": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+          "label": "timeout_performance_degradation",
+          "rank": 2,
+          "similarity": 0.29675157583235706,
+          "useful_action": "profile_request"
+        },
+        {
+          "base_scenario_id": "scenario_029",
+          "incident_id": "incident_029_v00",
+          "key_observation": "Cache contains status=pending at version 17; database contains status=paid at version 18.",
+          "label": "inconsistent_system_state",
+          "rank": 3,
+          "similarity": 0.284645886622727,
+          "useful_action": "inspect_application_state"
+        }
+      ],
+      "truth": "timeout_performance_degradation",
+      "truth_retrieved_at_1": true,
+      "truth_retrieved_at_k": true
+    }
+  ],
+  "changed_prediction_patterns": [
+    {
+      "count": 2,
+      "instruction_prediction": "configuration_error",
+      "rag_prediction": "inconsistent_system_state",
+      "truth": "inconsistent_system_state"
+    },
+    {
+      "count": 2,
+      "instruction_prediction": "timeout_performance_degradation",
+      "rag_prediction": "network_communication",
+      "truth": "timeout_performance_degradation"
+    },
+    {
+      "count": 1,
+      "instruction_prediction": "network_communication",
+      "rag_prediction": "configuration_error",
+      "truth": "configuration_error"
+    },
+    {
+      "count": 1,
+      "instruction_prediction": "timeout_performance_degradation",
+      "rag_prediction": "configuration_error",
+      "truth": "timeout_performance_degradation"
+    },
+    {
+      "count": 1,
+      "instruction_prediction": "configuration_error",
+      "rag_prediction": "network_communication",
+      "truth": "network_communication"
+    },
+    {
+      "count": 1,
+      "instruction_prediction": "resource_exhaustion",
+      "rag_prediction": "network_communication",
+      "truth": "resource_exhaustion"
+    },
+    {
+      "count": 1,
+      "instruction_prediction": "configuration_error",
+      "rag_prediction": "network_communication",
+      "truth": "configuration_error"
+    },
+    {
+      "count": 1,
+      "instruction_prediction": "data_schema_mismatch",
+      "rag_prediction": "configuration_error",
+      "truth": "data_schema_mismatch"
+    },
+    {
+      "count": 1,
+      "instruction_prediction": "resource_exhaustion",
+      "rag_prediction": "inconsistent_system_state",
+      "truth": "resource_exhaustion"
+    }
+  ],
+  "conditions": {
+    "instruction": {
+      "fold_metrics": {
+        "accuracy": {
+          "mean": 0.4375,
+          "sample_std": 0.21650635094610965
+        },
+        "brier_score": {
+          "mean": 0.6716340293391753,
+          "sample_std": 0.08853739990329526
+        },
+        "log_loss": {
+          "mean": 1.5599699138660694,
+          "sample_std": 0.291774228025635
+        },
+        "macro_f1": {
+          "mean": 0.36666666666666664,
+          "sample_std": 0.20423751605168664
+        },
+        "top_3_recall": {
+          "mean": 0.75,
+          "sample_std": 0.1767766952966369
+        }
+      },
+      "mean_latency_seconds": 19.60275663153152,
+      "prediction_count": 32,
+      "prediction_error_count": 0,
+      "provider_call_count": 32,
+      "provider_error_count": 0
+    },
+    "rag": {
+      "fold_metrics": {
+        "accuracy": {
+          "mean": 0.34375,
+          "sample_std": 0.0625
+        },
+        "brier_score": {
+          "mean": 0.724860813777201,
+          "sample_std": 0.04652908861358651
+        },
+        "log_loss": {
+          "mean": 1.5777817299336085,
+          "sample_std": 0.14980233943650256
+        },
+        "macro_f1": {
+          "mean": 0.25520833333333337,
+          "sample_std": 0.06449366535071774
+        },
+        "top_3_recall": {
+          "mean": 0.8125,
+          "sample_std": 0.1613743060919757
+        }
+      },
+      "mean_latency_seconds": 20.89184321745779,
+      "prediction_count": 32,
+      "prediction_error_count": 0,
+      "provider_call_count": 32,
+      "provider_error_count": 0
+    }
+  },
+  "folds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "paired_outcomes": {
+    "both_correct": 7,
+    "both_wrong": 14,
+    "rag_harmed": 7,
+    "rag_helped": 4
+  },
+  "retrieval_by_outcome": {
+    "both_correct": {
+      "count": 7,
+      "rag_prediction_in_retrieved_labels_rate": 1.0,
+      "truth_retrieved_at_1_rate": 0.5714285714285714,
+      "truth_retrieved_at_k_rate": 1.0
+    },
+    "both_wrong": {
+      "count": 14,
+      "rag_prediction_in_retrieved_labels_rate": 0.5714285714285714,
+      "truth_retrieved_at_1_rate": 0.5,
+      "truth_retrieved_at_k_rate": 0.7857142857142857
+    },
+    "rag_harmed": {
+      "count": 7,
+      "rag_prediction_in_retrieved_labels_rate": 0.2857142857142857,
+      "truth_retrieved_at_1_rate": 0.5714285714285714,
+      "truth_retrieved_at_k_rate": 0.8571428571428571
+    },
+    "rag_helped": {
+      "count": 4,
+      "rag_prediction_in_retrieved_labels_rate": 1.0,
+      "truth_retrieved_at_1_rate": 0.75,
+      "truth_retrieved_at_k_rate": 1.0
+    }
+  },
+  "run_ids": [
+    "20260822T170051Z_6c7db57d6d",
+    "20260822T184517Z_944c2f67b0",
+    "20260822T185041Z_3f944dd556",
+    "20260822T185705Z_8b767acfe7"
+  ],
+  "sample_count": 32
+}
