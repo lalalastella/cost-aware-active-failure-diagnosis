@@ -6,7 +6,7 @@
 | --- | --- |
 | Team | Bingxi Jiang and Stella Jiang |
 | Duration | Five project weeks |
-| Current phase | Offline suite validated; two-model LLM/RAG smoke complete; four-fold LLM run and final presentation remain |
+| Current phase | Offline suite and 2B four-fold LLM/RAG comparison validated; demo and final communication remain |
 | Source of truth | [prd.md](prd.md), [spec.md](spec.md), and [dataset.md](dataset.md) |
 
 ## 1. Delivery principles
@@ -42,7 +42,7 @@ Current implemented baseline:
 | 2 | Dataset, generator, simulator, and split | Complete | 350-450 validated incidents generated without scenario leakage |
 | 3 | Traditional classification and retrieval baselines | Implemented | Four baselines and retrieval results run reproducibly |
 | 4 | LLM, RAG, and active diagnosis | Complete | Offline policies plus strict 2B/9B local LLM/RAG smoke runs execute end to end |
-| 5 | Final experiments and communication | In progress | Four-fold LLM run, error analysis, demo, and presentation |
+| 5 | Final experiments and communication | In progress | Four-fold 2B LLM/RAG run and paired retrieval analysis complete; demo and presentation remain |
 
 ## 4. Week 1 - Freeze the specification
 
@@ -279,8 +279,13 @@ applicable.
 
 ## 11. Immediate next actions
 
-1. Extend the frozen 9B instruction-only/RAG comparison to all 32 clean scenarios
-   across four group folds.
-2. Complete confusion-pair, calibration, and trace-based error analysis.
-3. Add independent scenarios and human-authored paraphrases if time permits.
-4. Build the final presentation from the validated report and saved trace assets.
+1. Build and rehearse a documented end-to-end diagnostic demo using one saved or
+   reproducible incident trace.
+2. Integrate the canonical 2B four-fold results and paired retrieval analysis into
+   the final report and presentation.
+3. Complete calibration and active-trace error analysis, including the negative
+   average entropy-reduction limitation.
+4. Run the 9B four-fold comparison on suitable hardware if time permits; keep its
+   existing eight-scenario result labeled as a smoke test otherwise.
+5. Add independent scenarios and human-authored paraphrases only after the core
+   final deliverables are complete.

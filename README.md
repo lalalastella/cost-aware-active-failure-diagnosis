@@ -186,6 +186,7 @@ trusted retrieval context after the retriever has been fit on training scenarios
 - [Technical specification](docs/spec.md)
 - [Dataset card](docs/dataset.md)
 - [Experiment guide](docs/experiments.md)
+- [Qwen 3.5 2B four-fold LLM/RAG analysis](docs/llm-four-fold-analysis.md)
 - [Development plan](docs/development-plan.md)
 - [Updated project status report](docs/project-status-report.md)
 - [Presentation outline](docs/presentation-outline.md)
