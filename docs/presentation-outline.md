@@ -95,7 +95,7 @@ cheapest-first is cheaper and more accurate.
 
 ## Slide 6 - Frozen local model with and without RAG
 
-**Title:** 9B benefits in the smoke test; 2B is the low-memory demo model
+**Title:** Full 2B evidence is mixed: RAG helps three folds, hurts one
 
 ```text
 same frozen Ollama model
@@ -105,16 +105,15 @@ same frozen Ollama model
 
 | Model | Condition | Accuracy | Macro F1 | Top-3 | Errors |
 | --- | --- | ---: | ---: | ---: | ---: |
-| qwen3.5:9b | Instruction | 0.625 | 0.625 | 0.750 | 0 / 8 |
-| qwen3.5:9b | + RAG | 0.750 | 0.708 | 0.875 | 0 / 8 |
-| qwen3.5:2b | Instruction | 0.375 | 0.286 | 0.625 | 0 / 8 |
-| qwen3.5:2b | + RAG | 0.375 | 0.292 | 0.875 | 0 / 8 |
+| qwen3.5:2b | Instruction | 0.401 +/- 0.056 | 0.341 +/- 0.059 | 0.771 | 0 / 384 |
+| qwen3.5:2b | + RAG | 0.411 +/- 0.106 | 0.375 +/- 0.088 | 0.857 | 0 / 384 |
 
 **Say:** We did not train or fine-tune an LLM. RAG adds retrieved training cases to
-the prompt of the same frozen model. The 9B result changes from five to six correct
-cases; that is promising but only one case, so this is a smoke test, not proof.
-The 2B model is the practical 8 GB Mac demo choice; 9B is the accuracy choice on
-larger hardware.
+the prompt of the same frozen model. Across 384 held-out cases per condition, RAG
+raises mean accuracy by only 0.010 and macro F1 by 0.035. It helps folds 0-2 but
+hurts fold 3, so our conclusion is mixed—not that RAG always wins. The 2B model is
+the practical 8 GB Mac demo choice. Keep the 9B eight-case result as an optional
+feasibility note rather than the headline.
 
 ## Slide 7 - Robustness and ablations
 
@@ -138,7 +137,7 @@ The main reliability risk is evidence removal and unfamiliar wording.
 
 **Title:** Ready to share with caveats
 
-- 37/37 automated tests pass.
+- 38/38 automated tests pass.
 - 8/8 dataset-quality checks pass.
 - 1,040 independent experiment checks were recomputed with 0 failures.
 - Results remain synthetic and use deterministic observations.
@@ -146,8 +145,8 @@ The main reliability risk is evidence removal and unfamiliar wording.
 - Retrieval relevance uses same label, not expert similarity judgments.
 - Average entropy reduction is negative for every policy, so the probability updater
   needs calibration work.
-- The LLM table has only eight clean scenarios from one fold; one case changes
-  accuracy by 0.125.
+- The full 2B run covers all 32 scenarios and twelve variants, but those variants
+  remain correlated within scenario and RAG performance varies by fold.
 - Sentence-transformer results remain unmeasured.
 
 **Say:** Validation proves that the saved metrics are internally reproducible. It
@@ -155,18 +154,18 @@ does not prove production generalization.
 
 ## Slide 9 - Conclusion and next experiment
 
-**Title:** The local RAG path works; four-fold evidence is the next decision
+**Title:** The local RAG path works; stronger generalization is the next decision
 
-1. Use `qwen3.5:2b` for an 8 GB Mac demo and `qwen3.5:9b` for the accuracy run.
-2. Extend the 9B comparison to all 32 clean scenarios across four folds.
-3. Then test all twelve variants if runtime permits.
+1. Use `qwen3.5:2b` for an 8 GB Mac demo; the full four-fold run is complete.
+2. Analyze why RAG regresses on fold 3 instead of hiding the negative fold.
+3. Add independent or human-authored incidents; optionally extend 9B on larger hardware.
 4. Continue reporting parse failures, retrieved-label copying, latency, and model
    version rather than hiding fallbacks.
 
 **Final takeaway:** The project now has a validated end-to-end offline benchmark.
 Cost normalization helps the EIG pair, but a simple cheapest-first policy is the
-current active baseline to beat. The 9B RAG smoke result is directionally positive,
-but the four-fold run is needed for the final claim.
+current active baseline to beat. Full 2B evidence shows a small average RAG gain
+with meaningful fold instability, so the defensible conclusion is mixed.
 
 ## Optional demo slide
 
@@ -193,3 +192,7 @@ the synthetic incident wording.
   `output/llm-experiments/20260819T062223Z_df472c5aea/`
 - Final 9B smoke run:
   `output/llm-experiments/20260819T062255Z_3ee069681c/`
+- Complete organized 2B four-fold run:
+  `output/llm-experiments/full_run_01_qwen3.5-2b_20260819T235312Z/`
+- Presentation-ready 2B instruction-vs-RAG summary:
+  `output/llm-experiments/full_run_01_qwen3.5-2b_20260819T235312Z/aggregate-summary.md`

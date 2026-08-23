@@ -91,7 +91,49 @@ The LLM integration is provider-neutral. The included executable adapter targets
 local Ollama server. It uses one frozen model in both conditions; only the RAG
 condition adds training-only retrieved cases. No fine-tuning is performed.
 
-Low-memory smoke test (recommended first on an 8 GB Mac):
+Use the low-memory launchers for the complete workflow. They locate Python and
+Ollama, pull `qwen3.5:2b` if needed, and run folds sequentially to avoid concurrent
+model-memory pressure.
+
+Windows:
+
+```powershell
+run_qwen2b.bat smoke
+run_qwen2b.bat full
+```
+
+macOS/Linux:
+
+```bash
+chmod +x run_qwen2b.sh
+./run_qwen2b.sh smoke
+./run_qwen2b.sh full
+```
+
+The no-argument default is `full`. Use `--dry-run` to print the underlying commands
+without contacting Ollama. Smoke mode evaluates eight clean cases on fold 0 and is
+always strict. Full mode evaluates all 32 scenarios and twelve variants across four
+folds (768 calls across instruction and RAG); it records individual failures and
+continues unless `--strict-full` is supplied.
+
+Full mode stores all four folds under one self-describing session directory:
+
+```text
+output/llm-experiments/full_run_qwen3.5-2b_<timestamp>/
+  session-manifest.json       # running, failed, or complete
+  aggregate-summary.md       # presentation-ready comparison
+  aggregate-summary.json     # machine-readable combined metrics
+  fold_0/
+  fold_1/
+  fold_2/
+  fold_3/
+```
+
+Smoke output uses `smoke_fold_0_<model>_<timestamp>`. A direct full-fold command
+outside the launcher uses `independent_fold_<N>_<model>_<timestamp>`, which makes
+it explicit that the directory is not a complete cross-validation run.
+
+Equivalent manual smoke test:
 
 ```bash
 ollama pull qwen3.5:2b

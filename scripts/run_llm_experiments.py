@@ -25,6 +25,7 @@ from src.llm import (
     RAG_PROMPT_VERSION,
     RagLLMClassifier,
 )
+from src.llm_sessions import safe_name, unique_run_name
 from src.metrics import classification_metrics
 from src.models import DiagnosisResult, IncidentRecord
 from src.scenarios import load_base_scenarios
@@ -131,6 +132,14 @@ def main() -> None:
         help="Return a non-zero exit code if any prediction falls back after an error",
     )
     parser.add_argument("--output", type=Path, default=ROOT / "output" / "llm-experiments")
+    parser.add_argument(
+        "--run-id",
+        help="Exact output folder name (used by the grouped multi-fold launcher)",
+    )
+    parser.add_argument(
+        "--session-id",
+        help="Optional logical parent-session ID recorded in the run manifest",
+    )
     args = parser.parse_args()
 
     scenarios = load_base_scenarios(ROOT / "data" / "base_scenarios.json")
@@ -151,6 +160,12 @@ def main() -> None:
         "num_predict": args.num_predict,
         "think": args.think,
         "strict": args.strict,
+        "run_scope": (
+            "smoke"
+            if args.limit
+            else ("full_fold" if args.session_id else "independent_fold")
+        ),
+        "session_id": args.session_id,
         "prompt_versions": {
             "instruction_llm": PROMPT_VERSION,
             "rag_llm": RAG_PROMPT_VERSION,
@@ -163,7 +178,14 @@ def main() -> None:
             sorted(Counter(record.variant_metadata.variant_type for record in test).items())
         ),
     }
-    run = ExperimentRun(args.output, config)
+    run_id = args.run_id or unique_run_name(
+        args.output,
+        f"{'smoke' if args.limit else 'independent'}_fold_{args.fold}_{safe_name(args.model)}",
+    )
+    destination = args.output / run_id
+    if destination.exists():
+        raise FileExistsError(f"Output run already exists: {destination}")
+    run = ExperimentRun(args.output, config, run_id=run_id)
 
     base_client = OllamaJsonClient(
         args.model,

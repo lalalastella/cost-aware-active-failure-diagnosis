@@ -152,10 +152,10 @@ clean held-out scenario per label, and strict mode returns a non-zero exit code 
 any fallback.
 
 Final strict smoke runs completed for `qwen3.5:9b` and `qwen3.5:2b`. The 2B model
-is the recommended 8 GB Mac demonstration model; the 9B model is the better
-accuracy candidate when memory permits. Sentence-transformer retrieval remains an
-optional unexecuted comparison, and a four-fold LLM run is still needed before
-making a general RAG claim.
+also completed all four folds and all twelve variants: 384 unique held-out cases
+per condition and 768 calls total, with zero prediction or provider errors. The 2B
+model is the recommended 8 GB Mac demonstration model; the 9B model remains a
+higher-memory smoke comparison. Sentence-transformer retrieval remains optional.
 
 ## 3. Schedule/Milestones, Remaining Goals and Challenges
 
@@ -167,20 +167,19 @@ making a general RAG claim.
 | Week 2 | Expand scenarios; build generator, simulator, and safe split | Complete | 32 scenarios, 384 incidents, four stratified group folds |
 | Week 3 | Implement traditional baselines and retrieval | Complete | Four classifiers, retrieval metrics, predictions, confusion matrices |
 | Week 4 | Implement active diagnosis, LLM, and RAG paths | Complete | Six offline policies plus verified local LLM/RAG adapters |
-| Week 5 | Validate results, finish model runs, report, demo, presentation | In progress | Offline run validated; two-model LLM smoke complete; full LLM folds and presentation remain |
+| Week 5 | Validate results, finish model runs, report, demo, presentation | In progress | Offline run validated; two-model smoke and full 2B LLM folds complete; presentation remains |
 
-The current automated test suite contains 37 tests across classifiers, dataset,
+The current automated test suite contains 38 tests across classifiers, dataset,
 features, generation, LLM contracts, models, policies, quality, retrieval,
-scenarios, and simulation. All 37 pass. The independent experiment validator
-recomputed 1,040 classification, retrieval, robustness, ablation, active-policy,
+scenarios, simulation, and LLM session aggregation. All 38 pass. The independent
+experiment validator recomputed 1,040 classification, retrieval, robustness, ablation, active-policy,
 budget, confusion-matrix, trace, and SVG checks with zero failures.
 
 ### 3.2 Remaining development targets
 
-1. Extend the 9B instruction-only/RAG comparison from the smoke sample to all 32
-   clean scenarios across four group folds.
-2. Optionally run one frozen sentence-transformer model on all four folds.
-3. Complete confusion-pair and trace-based error analysis for the final report.
+1. Complete confusion-pair and per-fold error analysis for the full 2B LLM run.
+2. Optionally extend the 9B comparison beyond smoke testing on larger hardware.
+3. Optionally run one frozen sentence-transformer model on all four folds.
 4. Add human-authored paraphrases or additional independent scenarios if time
    permits.
 5. Prepare the live demo and final presentation using the validated report assets.
@@ -219,7 +218,7 @@ parse failures and unsupported explanations instead of silently discarding them.
 | Root-cause labels | 8 |
 | Incidents / scenarios per label | 48 / 4 |
 | Paired variant conditions | 12 |
-| Automated tests passing | 37 / 37 |
+| Automated tests passing | 38 / 38 |
 | Dataset audit checks passing | 8 / 8 |
 | Duplicate incident IDs | 0 |
 | Duplicate feature rows | 0 |
@@ -253,12 +252,12 @@ stable probabilistic baseline even though rules have a slightly higher mean F1.
 | Mean reciprocal rank | 0.689 |
 
 The first same-label training scenario is often ranked near the top, but the top
-three results are not consistently label-matched. The 9B smoke test is directionally
-positive for RAG, while the 2B test is flat on accuracy. Because each condition has
-only eight clean cases, the retrieval metrics justify a larger RAG evaluation but
-do not yet establish general diagnosis improvement.
+three results are not consistently label-matched. In the full 2B experiment, RAG
+raises mean top-three recall from 0.771 to 0.857, but its top-one accuracy gain is
+only 0.010 and reverses on fold 3. Retrieval therefore improves candidate coverage
+more clearly than final top-one diagnosis.
 
-### 4.4 Local LLM and RAG smoke test
+### 4.4 Local LLM and RAG results
 
 The final like-for-like runs use fold 0, seed 175, temperature zero, thinking
 disabled, RAG k=3, a 4096-token context, a 512-token generation ceiling, and one
@@ -271,11 +270,19 @@ clean scenario per label. Both models completed with zero prediction errors.
 | qwen3.5:2b | Instruction only | 0.375 | 0.286 | 0.625 | 1.04 s | 0 / 8 |
 | qwen3.5:2b | + RAG | 0.375 | 0.292 | 0.875 | 1.05 s | 0 / 8 |
 
-For 9B, RAG changes one of eight cases from incorrect to correct and improves
-top-three recall. For 2B, RAG improves top-three recall but not top-one accuracy.
-One case changes accuracy by 0.125, so the table is a connectivity and feasibility
-result rather than a statistically reliable model ranking. Latency was measured
-on the Windows/NVIDIA development machine and is not a Mac benchmark.
+The completed 2B four-fold run evaluates every scenario and all twelve variants.
+
+| Frozen model | Condition | Accuracy | Macro F1 | Top-3 recall | Mean latency/call | Errors |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| qwen3.5:2b | Instruction only | 0.401 +/- 0.056 | 0.341 +/- 0.059 | 0.771 | 1.03 s | 0 / 384 |
+| qwen3.5:2b | + RAG | 0.411 +/- 0.106 | 0.375 +/- 0.088 | 0.857 | 1.04 s | 0 / 384 |
+
+RAG improves 2B accuracy on folds 0, 1, and 2 by 0.052, 0.063, and 0.052, but
+reduces it on fold 3 by 0.125. The mean improvement is therefore small and mixed,
+not evidence of a consistent RAG win. For 9B, the smoke test changes one of eight
+cases from incorrect to correct; that result remains a feasibility signal rather
+than a reliable model ranking. Latency was measured on the Windows/NVIDIA
+development machine and is not a Mac benchmark.
 
 ### 4.5 Active-diagnosis results
 
@@ -318,8 +325,8 @@ evidence still adds value beyond text alone.
 
 ### 4.7 Further questions
 
-- Does the 9B RAG gain persist across all 32 independent clean scenarios and the
-  twelve robustness conditions?
+- Which scenario and perturbation groups explain the negative 2B RAG result on
+  fold 3?
 - Does EIG-per-cost remain competitive when observations can be inconclusive or
   contradictory?
 - Which confusion pairs persist after adding independent scenarios and
@@ -348,5 +355,12 @@ evaluation rules, and primary project logic.
 
 The presentation-ready evidence sources are the validated offline run summary,
 row-level predictions and traces, independent validation report, dataset-quality
-audit, canonical offline HTML report, and the two final LLM smoke runs under
-`output/llm-experiments/`.
+audit, canonical offline HTML report, the two final LLM smoke runs, and the
+organized four-fold 2B LLM/RAG session under
+`output/llm-experiments/full_run_01_qwen3.5-2b_20260819T235312Z/`. Across that
+session, instruction-only accuracy is 0.401 +/- 0.056 and RAG accuracy is
+0.411 +/- 0.106; macro F1 is 0.341 +/- 0.059 and 0.375 +/- 0.088,
+respectively. These are four-fold means over 384 unique held-out incidents per
+condition with zero prediction or provider errors. The small mean RAG gain is
+not consistent across folds, so it should be presented as mixed evidence rather
+than a definitive improvement.

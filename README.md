@@ -85,8 +85,53 @@ python3 scripts/run_embedding_experiment.py --model all-MiniLM-L6-v2
 
 ## Local LLM and RAG experiments
 
-No LLM training or fine-tuning is required. Start Ollama, install one instruction
-model, and compare the same frozen weights with and without training-only RAG:
+No LLM training or fine-tuning is required. The launchers use the same frozen
+`qwen3.5:2b` weights with and without training-only RAG, and automatically pull the
+model if it is not installed.
+
+Windows:
+
+```powershell
+run_qwen2b.bat smoke
+run_qwen2b.bat full
+```
+
+macOS/Linux:
+
+```bash
+chmod +x run_qwen2b.sh
+./run_qwen2b.sh smoke
+./run_qwen2b.sh full
+```
+
+`smoke` runs eight clean cases on fold 0 with zero-tolerance error handling.
+`full` runs all 32 scenarios and all twelve variants across four folds: 384
+held-out cases per condition and 768 LLM calls. Full mode records occasional
+per-case failures and continues; add `--strict-full` for zero-tolerance behavior.
+Both launchers default to `full` when no mode is supplied.
+
+Results now use descriptive folders. A complete launch is grouped as one logical
+session, while smoke tests and manually launched single folds remain standalone:
+
+```text
+output/llm-experiments/
+├── full_run_qwen3.5-2b_<timestamp>/
+│   ├── session-manifest.json
+│   ├── aggregate-summary.md
+│   ├── aggregate-summary.json
+│   ├── fold_0/
+│   ├── fold_1/
+│   ├── fold_2/
+│   └── fold_3/
+├── smoke_fold_0_qwen3.5-2b_<timestamp>/
+└── independent_fold_3_qwen3.5-2b_<timestamp>/
+```
+
+The session manifest says `running`, `failed`, or `complete`, so a partial
+four-fold launch cannot be mistaken for a complete result. `aggregate-summary.md`
+contains the presentation-ready overall and per-fold instruction-vs-RAG table.
+
+The equivalent manual smoke command is:
 
 ```bash
 ollama pull qwen3.5:2b
@@ -95,8 +140,8 @@ python3 scripts/run_llm_experiments.py --model qwen3.5:2b --limit 8 --strict
 
 `--limit 8` now selects one clean held-out case per label rather than the first
 eight shuffled rows. `--strict` exits non-zero if any prediction uses the explicit
-uniform fallback. Omit `--limit` only for a full 96-case fold after the smoke test
-passes. Calls save predictions, metrics, execution summaries, and per-call audits.
+uniform fallback. Calls save predictions, metrics, execution summaries, and
+per-call audits.
 
 For an 8 GB Mac, `qwen3.5:2b` with the 4096-context and 512-generation defaults is
 the tested low-memory choice. `qwen3.5:9b` gave better smoke-test accuracy on the
