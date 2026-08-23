@@ -7,7 +7,7 @@
 **Group 8**  
 Bingxi Jiang (bingxij)  
 Stella Jiang (yuxuj10)  
-August 18, 2026
+August 22, 2026
 
 ## 1. Project Summary
 
@@ -40,10 +40,10 @@ are:
   from 6.84 to 5.72, a 16.4% reduction within that policy pair.
 - The cost-aware result partially supports the original cost hypothesis, but it
   does not establish cost-adjusted information gain as the best overall policy.
-- In an eight-scenario smoke test, 9B + RAG reached 0.750 accuracy versus 0.625
-  without RAG; 2B remained at 0.375 in both conditions. All four final conditions
-  had zero execution errors. This verifies the implementation and motivates a
-  larger run, but the sample is too small to establish the RAG hypothesis.
+- In the complete four-fold comparison, frozen 9B + RAG reaches 0.792 +/- 0.134
+  accuracy and 0.780 +/- 0.145 macro F1, exceeding TF-IDF at 0.630 and 0.583.
+  RAG improves 9B accuracy on every fold. Both full LLM sessions contain 768
+  predictions with zero prediction or provider errors.
 
 These are synthetic-data results from 32 independent causal scenarios. The 384
 generated incident rows are correlated variants and must not be interpreted as 384
@@ -151,11 +151,11 @@ retained in predictions and per-call audits. Balanced smoke sampling selects one
 clean held-out scenario per label, and strict mode returns a non-zero exit code for
 any fallback.
 
-Final strict smoke runs completed for `qwen3.5:9b` and `qwen3.5:2b`. The 2B model
-also completed all four folds and all twelve variants: 384 unique held-out cases
-per condition and 768 calls total, with zero prediction or provider errors. The 2B
-model is the recommended 8 GB Mac demonstration model; the 9B model remains a
-higher-memory smoke comparison. Sentence-transformer retrieval remains optional.
+Both `qwen3.5:9b` and `qwen3.5:2b` completed all four folds and all twelve
+variants: 384 unique held-out cases per condition and 768 calls per session, with
+zero prediction or provider errors. The 9B + RAG result is the strongest measured
+classifier. TF-IDF remains the efficient live-demo baseline for an 8 GB Mac; the
+6.6 GB 9B model was evaluated on the Windows/NVIDIA development machine.
 
 ## 3. Schedule/Milestones, Remaining Goals and Challenges
 
@@ -167,7 +167,7 @@ higher-memory smoke comparison. Sentence-transformer retrieval remains optional.
 | Week 2 | Expand scenarios; build generator, simulator, and safe split | Complete | 32 scenarios, 384 incidents, four stratified group folds |
 | Week 3 | Implement traditional baselines and retrieval | Complete | Four classifiers, retrieval metrics, predictions, confusion matrices |
 | Week 4 | Implement active diagnosis, LLM, and RAG paths | Complete | Six offline policies plus verified local LLM/RAG adapters |
-| Week 5 | Validate results, finish model runs, report, demo, presentation | In progress | Offline run validated; two-model smoke and full 2B LLM folds complete; presentation remains |
+| Week 5 | Validate results, finish model runs, report, demo, presentation | In progress | Offline run validated; full 2B/9B LLM folds complete; presentation remains |
 
 The current automated test suite contains 38 tests across classifiers, dataset,
 features, generation, LLM contracts, models, policies, quality, retrieval,
@@ -177,8 +177,8 @@ budget, confusion-matrix, trace, and SVG checks with zero failures.
 
 ### 3.2 Remaining development targets
 
-1. Complete confusion-pair and per-fold error analysis for the full 2B LLM run.
-2. Optionally extend the 9B comparison beyond smoke testing on larger hardware.
+1. Analyze the seven scenarios where TF-IDF still beats Qwen 9B + RAG.
+2. Calibrate the 9B probabilities to reduce the remaining overconfident errors.
 3. Optionally run one frozen sentence-transformer model on all four folds.
 4. Add human-authored paraphrases or additional independent scenarios if time
    permits.
@@ -252,37 +252,35 @@ stable probabilistic baseline even though rules have a slightly higher mean F1.
 | Mean reciprocal rank | 0.689 |
 
 The first same-label training scenario is often ranked near the top, but the top
-three results are not consistently label-matched. In the full 2B experiment, RAG
-raises mean top-three recall from 0.771 to 0.857, but its top-one accuracy gain is
-only 0.010 and reverses on fold 3. Retrieval therefore improves candidate coverage
-more clearly than final top-one diagnosis.
+three results are not consistently label-matched. In the full 9B experiment, RAG
+raises accuracy from 0.677 to 0.792, macro F1 from 0.638 to 0.780, and top-three
+recall from 0.872 to 0.945. The improvement is positive on every fold.
 
-### 4.4 Local LLM and RAG results
+### 4.4 Full local LLM and RAG results
 
-The final like-for-like runs use fold 0, seed 175, temperature zero, thinking
-disabled, RAG k=3, a 4096-token context, a 512-token generation ceiling, and one
-clean scenario per label. Both models completed with zero prediction errors.
+Every method uses the same four scenario-group folds, 32 scenarios, twelve
+variants, and 384 held-out incidents. The LLM weights remain frozen; RAG adds only
+training-fold examples to the prompt.
 
-| Frozen model | Condition | Accuracy | Macro F1 | Top-3 recall | Mean latency/call | Errors |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| qwen3.5:9b | Instruction only | 0.625 | 0.625 | 0.750 | 1.97 s | 0 / 8 |
-| qwen3.5:9b | + RAG | 0.750 | 0.708 | 0.875 | 2.01 s | 0 / 8 |
-| qwen3.5:2b | Instruction only | 0.375 | 0.286 | 0.625 | 1.04 s | 0 / 8 |
-| qwen3.5:2b | + RAG | 0.375 | 0.292 | 0.875 | 1.05 s | 0 / 8 |
+| Method | Accuracy | Macro F1 | Top-3 recall | Brier | Log loss | Errors |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| TF-IDF + logistic regression | 0.630 +/- 0.071 | 0.583 +/- 0.052 | 0.893 | 0.594 | 1.327 | 0 / 384 |
+| qwen3.5:2b instruction only | 0.401 +/- 0.056 | 0.341 +/- 0.059 | 0.771 | 0.743 | 5.567 | 0 / 384 |
+| qwen3.5:2b + RAG | 0.411 +/- 0.106 | 0.375 +/- 0.088 | 0.857 | 0.738 | 4.426 | 0 / 384 |
+| qwen3.5:9b instruction only | 0.677 +/- 0.110 | 0.638 +/- 0.124 | 0.872 | 0.528 | 4.700 | 0 / 384 |
+| qwen3.5:9b + RAG | **0.792 +/- 0.134** | **0.780 +/- 0.145** | **0.945** | **0.347** | 1.394 | 0 / 384 |
 
-The completed 2B four-fold run evaluates every scenario and all twelve variants.
+Qwen 9B + RAG exceeds TF-IDF accuracy on every fold: 0.698 vs. 0.688,
+0.635 vs. 0.542, 0.979 vs. 0.688, and 0.854 vs. 0.604. In the paired
+incident comparison, both methods are correct on 205 cases, 9B + RAG alone is
+correct on 99, TF-IDF alone on 37, and neither on 43. Across the 32 independent
+scenarios, 9B + RAG wins 16, ties 9, and loses 7.
 
-| Frozen model | Condition | Accuracy | Macro F1 | Top-3 recall | Mean latency/call | Errors |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| qwen3.5:2b | Instruction only | 0.401 +/- 0.056 | 0.341 +/- 0.059 | 0.771 | 1.03 s | 0 / 384 |
-| qwen3.5:2b | + RAG | 0.411 +/- 0.106 | 0.375 +/- 0.088 | 0.857 | 1.04 s | 0 / 384 |
-
-RAG improves 2B accuracy on folds 0, 1, and 2 by 0.052, 0.063, and 0.052, but
-reduces it on fold 3 by 0.125. The mean improvement is therefore small and mixed,
-not evidence of a consistent RAG win. For 9B, the smoke test changes one of eight
-cases from incorrect to correct; that result remains a feasibility signal rather
-than a reliable model ranking. Latency was measured on the Windows/NVIDIA
-development machine and is not a Mac benchmark.
+The result supports 9B + RAG as the final measured classifier, but it is not a
+universal win. Variants within a scenario are correlated, fold standard deviation
+remains material, and 9B + RAG log loss is slightly worse than TF-IDF despite its
+higher accuracy, indicating some overconfident remaining errors. Latency was
+measured on the Windows/NVIDIA development machine and is not a Mac benchmark.
 
 ### 4.5 Active-diagnosis results
 
@@ -325,8 +323,8 @@ evidence still adds value beyond text alone.
 
 ### 4.7 Further questions
 
-- Which scenario and perturbation groups explain the negative 2B RAG result on
-  fold 3?
+- Which scenario and perturbation groups explain the seven cases where TF-IDF wins
+  at scenario level?
 - Does EIG-per-cost remain competitive when observations can be inconclusive or
   contradictory?
 - Which confusion pairs persist after adding independent scenarios and
@@ -343,7 +341,7 @@ for development tests. ReportLab is used only to build the course PDF. Git and
 GitHub provide version control and reproducible project history.
 
 The repository includes optional adapters for `sentence-transformers` and local
-Ollama instruction models. The separate LLM smoke artifacts record model
+Ollama instruction models. The full LLM artifacts record model
 identifier, prompt and schema version, temperature, context and generation limits,
 latency, cache status, and failures. They supplement rather than replace the
 validated four-fold offline result.
@@ -355,12 +353,7 @@ evaluation rules, and primary project logic.
 
 The presentation-ready evidence sources are the validated offline run summary,
 row-level predictions and traces, independent validation report, dataset-quality
-audit, canonical offline HTML report, the two final LLM smoke runs, and the
-organized four-fold 2B LLM/RAG session under
-`output/llm-experiments/full_run_01_qwen3.5-2b_20260819T235312Z/`. Across that
-session, instruction-only accuracy is 0.401 +/- 0.056 and RAG accuracy is
-0.411 +/- 0.106; macro F1 is 0.341 +/- 0.059 and 0.375 +/- 0.088,
-respectively. These are four-fold means over 384 unique held-out incidents per
-condition with zero prediction or provider errors. The small mean RAG gain is
-not consistent across folds, so it should be presented as mixed evidence rather
-than a definitive improvement.
+audit, canonical offline HTML report, the organized full 2B and 9B sessions, and
+`output/reports/llm-model-comparison/report.md`. The full 9B session is stored at
+`output/llm-experiments/full_run_qwen3.5-9b_20260823T022136Z/` and is complete
+with four folds, 768 predictions, and zero prediction or provider errors.

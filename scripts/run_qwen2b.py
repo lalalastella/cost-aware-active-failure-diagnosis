@@ -1,4 +1,4 @@
-"""Convenient cross-platform launcher for the frozen Qwen 2B LLM/RAG runs."""
+"""Convenient cross-platform launcher for frozen local Ollama LLM/RAG runs."""
 
 from __future__ import annotations
 
@@ -69,7 +69,7 @@ def display_command(command: list[str]) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Run the same frozen Qwen 2B model with and without training-only RAG. "
+            "Run the same frozen local Ollama model with and without training-only RAG. "
             "No model training or fine-tuning is performed."
         )
     )
@@ -143,7 +143,7 @@ def main() -> int:
 
     expected_calls = 16 if args.mode == "smoke" else 768
     print(
-        f"Qwen 2B launcher: mode={args.mode}, model={args.model}, "
+        f"Local LLM launcher: mode={args.mode}, model={args.model}, "
         f"folds={len(commands)}, expected_llm_calls={expected_calls}",
         flush=True,
     )

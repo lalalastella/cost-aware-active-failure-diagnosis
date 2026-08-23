@@ -37,12 +37,16 @@ LLM_SMOKE_RUNS = {
     / "llm-experiments"
     / "20260819T062255Z_3ee069681c",
 }
-LLM_FULL_RUN = (
-    ROOT
+LLM_FULL_RUNS = {
+    "qwen3.5:2b": ROOT
     / "output"
     / "llm-experiments"
-    / "full_run_01_qwen3.5-2b_20260819T235312Z"
-)
+    / "full_run_01_qwen3.5-2b_20260819T235312Z",
+    "qwen3.5:9b": ROOT
+    / "output"
+    / "llm-experiments"
+    / "full_run_qwen3.5-9b_20260823T022136Z",
+}
 
 BLACK = colors.HexColor("#111827")
 DARK_GRAY = colors.HexColor("#374151")
@@ -260,15 +264,21 @@ def load_llm_smoke_results():
 
 
 def load_llm_full_results():
-    manifest = json.loads((LLM_FULL_RUN / "session-manifest.json").read_text())
-    summary = json.loads((LLM_FULL_RUN / "aggregate-summary.json").read_text())
-    if manifest["status"] != "complete" or summary["status"] != "complete":
-        raise RuntimeError("The organized full 2B LLM session is not complete")
-    if summary["coverage"]["prediction_count_across_conditions"] != 768:
-        raise RuntimeError("The organized full 2B LLM session has incomplete coverage")
-    if summary["coverage"]["prediction_error_count"]:
-        raise RuntimeError("The organized full 2B LLM session contains prediction errors")
-    return {"run": LLM_FULL_RUN, "manifest": manifest, "summary": summary}
+    results = {}
+    for model, run in LLM_FULL_RUNS.items():
+        manifest = json.loads((run / "session-manifest.json").read_text())
+        summary = json.loads((run / "aggregate-summary.json").read_text())
+        if manifest["status"] != "complete" or summary["status"] != "complete":
+            raise RuntimeError(f"The organized full {model} LLM session is not complete")
+        if summary["coverage"]["prediction_count_across_conditions"] != 768:
+            raise RuntimeError(f"The organized full {model} session has incomplete coverage")
+        if (
+            summary["coverage"]["prediction_error_count"]
+            or summary["coverage"]["provider_error_count"]
+        ):
+            raise RuntimeError(f"The organized full {model} session contains errors")
+        results[model] = {"run": run, "manifest": manifest, "summary": summary}
+    return results
 
 
 def pipeline_diagram() -> Drawing:
@@ -439,6 +449,8 @@ def build_story():
     run, summary, validation, manifest, quality = load_results()
     load_llm_smoke_results()
     llm_full = load_llm_full_results()
+    two_b_full = llm_full["qwen3.5:2b"]
+    nine_b_full = llm_full["qwen3.5:9b"]
     classification = summary["classification"]
     active = summary["active_diagnosis"]
     retrieval = summary["retrieval"]
@@ -449,12 +461,11 @@ def build_story():
     adjusted_cost = active["cost_adjusted_expected_information_gain"]["average_cost"]
     eig_savings = (eig_cost - adjusted_cost) / eig_cost
     report_date = (
-        datetime.fromisoformat(llm_full["manifest"]["updated_at"])
+        datetime.fromisoformat(nine_b_full["manifest"]["updated_at"])
         .astimezone(ZoneInfo("America/Los_Angeles"))
         .strftime("%B %d, %Y")
     )
-    llm_conditions = llm_full["summary"]["conditions"]
-    instruction_llm = llm_conditions["instruction_llm"]
+    llm_conditions = nine_b_full["summary"]["conditions"]
     rag_llm = llm_conditions["rag_llm"]
 
     classifier_rows = [
@@ -502,23 +513,24 @@ def build_story():
         P(report_date, "meta"),
         Spacer(1, 0.18 * inch),
         P(f"Validated offline run: {run.name}", "meta"),
-        P("Full four-fold LLM run: qwen3.5:2b; 9B smoke comparison", "meta"),
+        P("Full four-fold LLM runs: qwen3.5:2b and qwen3.5:9b", "meta"),
         PageBreak(),
         P("1. Technical Summary", "h1"),
         P(
             "The offline pipeline is implemented end to end: leakage-controlled data, "
             "four scenario-group folds, four classifiers, scenario-deduplicated retrieval, "
             "six active policies, robustness and ablation experiments, saved traces, and "
-            "independent validation. The frozen qwen3.5:2b model completed four folds "
-            "with and without training-only RAG; qwen3.5:9b completed a balanced smoke "
-            "comparison. No LLM training or fine-tuning is required."
+            "independent validation. Frozen qwen3.5:2b and qwen3.5:9b models both "
+            "completed four folds with and without training-only RAG. Qwen 9B + RAG "
+            "is the strongest tested diagnostic method. No LLM training or fine-tuning "
+            "is required."
         ),
     ]
 
     headline_data = [
         ["Headline", "Validated result", "Interpretation"],
         [
-            "Best mean macro F1",
+            "Best offline baseline macro F1",
             f"{classification['rules']['macro_f1']['mean']:.3f}",
             "Rules lead by 0.007, but TF-IDF is much more stable across folds.",
         ],
@@ -539,9 +551,10 @@ def build_story():
             "Cost adjustment helps within the EIG pair at equal final accuracy.",
         ],
         [
-            "Full 2B RAG accuracy delta",
-            f"{rag_llm['fold_metrics']['accuracy']['mean'] - instruction_llm['fold_metrics']['accuracy']['mean']:+.3f}",
-            "Small mean gain, but RAG regresses on fold 3; evidence is mixed.",
+            "9B + RAG vs. TF-IDF accuracy",
+            f"{rag_llm['fold_metrics']['accuracy']['mean']:.3f} vs. "
+            f"{classification['tfidf_logistic_regression']['accuracy']['mean']:.3f}",
+            "9B + RAG leads on every fold; correlated variants still limit inference.",
         ],
     ]
     story += [
@@ -608,9 +621,9 @@ def build_story():
             "Instruction-only, RAG, and LLM action adapters use structured eight-label "
             "probabilities, per-incident evidence-ID constraints, prompt versioning, "
             "caching, and explicit error retention. Thinking is disabled, evidence is "
-            "limited to three unique IDs, and generation is capped at 512 tokens. The "
-            "full 2B run completed 768 calls with zero prediction or provider errors; "
-            "strict smoke runs also completed for both 2B and 9B."
+            "limited to three unique IDs, and generation is capped at 512 tokens. Both "
+            "full LLM sessions completed 768 calls with zero prediction or provider "
+            "errors. Qwen 9B + RAG exceeds TF-IDF on accuracy and macro F1."
         ),
         PageBreak(),
         P("3. Milestones and Validation", "h1"),
@@ -622,7 +635,7 @@ def build_story():
         ["2", "Dataset, generator, simulator, folds", "Complete", "32 scenarios; 384 incidents; four group folds"],
         ["3", "Classifiers and retrieval", "Complete", "Four baselines, predictions, retrieval metrics"],
         ["4", "Active diagnosis, LLM, and RAG paths", "Complete", "Six policies and verified local LLM/RAG adapters"],
-        ["5", "Final experiments and communication", "In progress", "Offline validation, smoke runs, and full 2B LLM folds complete"],
+        ["5", "Final experiments and communication", "In progress", "Offline validation and full 2B/9B LLM folds complete"],
     ]
     validation_data = [
         ["Validation measure", "Result"],
@@ -647,10 +660,10 @@ def build_story():
             "consistency and artifact integrity, not production generalization."
         ),
         P("3.2 Remaining targets", "h2"),
-        bullet("Analyze the 2B fold-3 RAG regression and the main confusion pairs."),
+        bullet("Analyze the seven scenarios where TF-IDF still beats Qwen 9B + RAG."),
         bullet(
-            "Optionally extend 9B on larger-memory hardware or run one frozen "
-            "sentence-transformer model."
+            "Optionally run one frozen sentence-transformer model; no second generative "
+            "model is required by the measured decision rule."
         ),
         bullet("Complete confusion-pair, calibration, and trace-based error analysis."),
         bullet("Prepare the live demo and final presentation from validated artifacts."),
@@ -701,21 +714,24 @@ def build_story():
         Spacer(1, 6),
         P(
             "Retrieval relevance is defined as same root-cause label. This is reproducible "
-            "but broader than expert incident-similarity judgments. In the full 2B run, "
-            "RAG improves top-three recall more clearly than top-one accuracy."
+            "but broader than expert incident-similarity judgments. Qwen 9B + RAG "
+            "improves both top-one accuracy and top-three recall over instruction only."
         ),
-        P("4.2 Full local 2B LLM and RAG comparison", "h2"),
+        P("4.2 Qwen 9B + RAG leads the full model comparison", "h2"),
         P(
-            "The frozen qwen3.5:2b model evaluates all 32 scenarios and twelve variants "
-            "across four held-out folds: 384 cases per condition and 768 calls total. "
-            "Temperature is zero, thinking is disabled, RAG k=3, and no model training "
-            "or fine-tuning is performed."
+            "Every method is evaluated on the same 384 held-out incidents from 32 "
+            "scenarios and twelve variants. Each LLM condition uses frozen weights, "
+            "temperature zero, thinking disabled, and RAG k=3; no LLM training or "
+            "fine-tuning is performed."
         ),
         table(
             [
-                ["Condition", "Accuracy mean +/- std", "Macro F1 mean +/- std", "Top-3", "Errors"],
-                ["Instruction only", "0.401 +/- 0.056", "0.341 +/- 0.059", "0.771", "0 / 384"],
-                ["+ RAG", "0.411 +/- 0.106", "0.375 +/- 0.088", "0.857", "0 / 384"],
+                ["Method", "Accuracy +/- std", "Macro F1 +/- std", "Top-3", "Errors"],
+                ["TF-IDF logistic", "0.630 +/- 0.071", "0.583 +/- 0.052", "0.893", "0 / 384"],
+                ["Qwen 2B instruction", "0.401 +/- 0.056", "0.341 +/- 0.059", "0.771", "0 / 384"],
+                ["Qwen 2B + RAG", "0.411 +/- 0.106", "0.375 +/- 0.088", "0.857", "0 / 384"],
+                ["Qwen 9B instruction", "0.677 +/- 0.110", "0.638 +/- 0.124", "0.872", "0 / 384"],
+                ["Qwen 9B + RAG", "0.792 +/- 0.134", "0.780 +/- 0.145", "0.945", "0 / 384"],
             ],
             [1.25 * inch, 1.55 * inch, 1.65 * inch, 0.7 * inch, 0.8 * inch],
             compact=True,
@@ -725,11 +741,11 @@ def build_story():
             [
                 table(
                     [
-                        ["Fold", "Instruction acc.", "RAG acc.", "RAG delta"],
-                        ["0", "0.333", "0.385", "+0.052"],
-                        ["1", "0.490", "0.552", "+0.063"],
-                        ["2", "0.396", "0.448", "+0.052"],
-                        ["3", "0.385", "0.260", "-0.125"],
+                        ["Fold", "TF-IDF acc.", "9B instruction", "9B + RAG"],
+                        ["0", "0.688", "0.583", "0.698"],
+                        ["1", "0.542", "0.552", "0.635"],
+                        ["2", "0.688", "0.781", "0.979"],
+                        ["3", "0.604", "0.792", "0.854"],
                     ],
                     [0.8 * inch, 1.45 * inch, 1.45 * inch, 1.2 * inch],
                     compact=True,
@@ -738,10 +754,12 @@ def build_story():
         ),
         Spacer(1, 3),
         P(
-            "RAG helps folds 0-2 but hurts fold 3, so the small mean gain is mixed rather "
-            "than a consistent win. The 2B model remains the 8 GB Mac demo choice. The 9B "
-            "RAG smoke result (0.750 vs. 0.625 accuracy on eight clean cases) is an optional "
-            "higher-memory feasibility note, not the headline result."
+            "Qwen 9B + RAG exceeds TF-IDF accuracy on every fold and adds 0.161 mean "
+            "accuracy and 0.197 macro F1 overall. At incident level, 9B + RAG alone is "
+            "correct on 99 cases versus 37 for TF-IDF alone. The gain is not universal: "
+            "TF-IDF still wins seven of 32 causal scenarios, and 9B + RAG log loss "
+            "(1.394) is slightly worse than TF-IDF (1.327), indicating residual "
+            "overconfident errors."
         ),
         Spacer(1, 8),
         P("5. Active-Diagnosis Results", "h1"),
@@ -835,20 +853,20 @@ def build_story():
         bullet("Synthetic language and deterministic outcomes are easier than production incidents."),
         bullet("Label-based retrieval relevance may overstate practical incident similarity."),
         bullet(
-            "The full 2B LLM run covers 32 scenarios, but variants are correlated and "
-            "RAG performance varies by fold; sentence-transformer results remain unmeasured."
+            "The full 9B run covers 32 scenarios, but variants are correlated and seven "
+            "scenarios still favor TF-IDF; sentence-transformer results remain unmeasured."
         ),
         bullet("Active results may change after calibration or with ambiguous observations."),
         PageBreak(),
         P("7. Recommended Next Steps and Further Questions", "h1"),
         P("7.1 Recommended next steps", "h2"),
-        bullet("Analyze why RAG regresses on 2B fold 3 before making a general improvement claim."),
-        bullet("Optionally extend the 9B comparison on larger-memory hardware."),
+        bullet("Analyze the seven scenarios where TF-IDF still beats Qwen 9B + RAG."),
+        bullet("Calibrate 9B probabilities to address its remaining overconfident errors."),
         bullet("Keep recording model, prompt, failures, latency, and cache status."),
         bullet("Add more independent scenarios and human-authored paraphrases before strong ranking claims."),
         bullet("Calibrate the active updater and repeat EIG comparisons with ambiguous outcomes."),
         P("7.2 Further questions", "h2"),
-        bullet("Which scenario and perturbation groups explain the 2B fold-3 RAG regression?"),
+        bullet("Which scenario and perturbation groups explain the remaining 9B errors?"),
         bullet("Does EIG-per-cost remain competitive when outcomes can be inconclusive?"),
         bullet("Which confusion pairs persist after adding independent scenarios?"),
         bullet("Can informative evidence reduce predictive entropy after calibration?"),
@@ -862,8 +880,8 @@ def build_story():
         ),
         P(
             "Optional adapters support sentence-transformers and local Ollama instruction "
-            "models. The organized four-fold 2B artifacts supplement, rather than replace, "
-            "the validated offline result. OpenAI Codex "
+            "models. The organized four-fold 2B and 9B artifacts supplement, rather than "
+            "replace, the validated offline result. OpenAI Codex "
             "assisted with basic components, tests, validation, and report generation. The "
             "team independently developed the architecture, research questions, diagnostic "
             "taxonomy, scenario catalog, causal data design, evaluation rules, and primary "
@@ -872,8 +890,8 @@ def build_story():
         P(
             f"Evidence sources: validated run {run.name}; dataset-quality audit; row-level "
             "predictions and traces; independent validation report; the canonical offline "
-            f"HTML report; full 2B session {llm_full['run'].name}; and the final 2B/9B "
-            "smoke runs under output/llm-experiments/.",
+            f"HTML report; full LLM sessions {two_b_full['run'].name} and "
+            f"{nine_b_full['run'].name}; and the cross-model comparison report.",
             "small",
         ),
     ]

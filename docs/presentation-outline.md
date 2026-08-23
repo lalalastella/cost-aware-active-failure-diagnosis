@@ -95,7 +95,7 @@ cheapest-first is cheaper and more accurate.
 
 ## Slide 6 - Frozen local model with and without RAG
 
-**Title:** Full 2B evidence is mixed: RAG helps three folds, hurts one
+**Title:** Full 9B + RAG beats TF-IDF on every fold
 
 ```text
 same frozen Ollama model
@@ -103,17 +103,19 @@ same frozen Ollama model
   `-- instruction + training-only TF-IDF retrieval
 ```
 
-| Model | Condition | Accuracy | Macro F1 | Top-3 | Errors |
-| --- | --- | ---: | ---: | ---: | ---: |
-| qwen3.5:2b | Instruction | 0.401 +/- 0.056 | 0.341 +/- 0.059 | 0.771 | 0 / 384 |
-| qwen3.5:2b | + RAG | 0.411 +/- 0.106 | 0.375 +/- 0.088 | 0.857 | 0 / 384 |
+| Method | Accuracy | Macro F1 | Top-3 | Errors |
+| --- | ---: | ---: | ---: | ---: |
+| TF-IDF logistic | 0.630 +/- 0.071 | 0.583 +/- 0.052 | 0.893 | 0 / 384 |
+| qwen3.5:2b + RAG | 0.411 +/- 0.106 | 0.375 +/- 0.088 | 0.857 | 0 / 384 |
+| qwen3.5:9b instruction | 0.677 +/- 0.110 | 0.638 +/- 0.124 | 0.872 | 0 / 384 |
+| qwen3.5:9b + RAG | **0.792 +/- 0.134** | **0.780 +/- 0.145** | **0.945** | 0 / 384 |
 
 **Say:** We did not train or fine-tune an LLM. RAG adds retrieved training cases to
-the prompt of the same frozen model. Across 384 held-out cases per condition, RAG
-raises mean accuracy by only 0.010 and macro F1 by 0.035. It helps folds 0-2 but
-hurts fold 3, so our conclusion is mixed—not that RAG always wins. The 2B model is
-the practical 8 GB Mac demo choice. Keep the 9B eight-case result as an optional
-feasibility note rather than the headline.
+the prompt of the same frozen model. The 9B + RAG condition beats TF-IDF accuracy
+on all four folds and improves 9B accuracy by 0.115 overall. At incident level,
+9B + RAG alone solves 99 cases versus 37 for TF-IDF alone. The caveat is that the
+384 variants come from only 32 independent scenarios, and TF-IDF still wins seven
+scenarios. Use 9B as the measured headline; use TF-IDF or 2B for an 8 GB Mac demo.
 
 ## Slide 7 - Robustness and ablations
 
@@ -145,8 +147,8 @@ The main reliability risk is evidence removal and unfamiliar wording.
 - Retrieval relevance uses same label, not expert similarity judgments.
 - Average entropy reduction is negative for every policy, so the probability updater
   needs calibration work.
-- The full 2B run covers all 32 scenarios and twelve variants, but those variants
-  remain correlated within scenario and RAG performance varies by fold.
+- Both full LLM runs cover all 32 scenarios and twelve variants, but those variants
+  remain correlated within scenario and 9B fold variation remains material.
 - Sentence-transformer results remain unmeasured.
 
 **Say:** Validation proves that the saved metrics are internally reproducible. It
@@ -156,16 +158,16 @@ does not prove production generalization.
 
 **Title:** The local RAG path works; stronger generalization is the next decision
 
-1. Use `qwen3.5:2b` for an 8 GB Mac demo; the full four-fold run is complete.
-2. Analyze why RAG regresses on fold 3 instead of hiding the negative fold.
-3. Add independent or human-authored incidents; optionally extend 9B on larger hardware.
+1. Use `qwen3.5:9b + RAG` as the strongest measured classifier.
+2. Use TF-IDF or 2B for the live 8 GB Mac demo to avoid memory risk.
+3. Analyze the seven scenarios where TF-IDF still beats 9B + RAG.
 4. Continue reporting parse failures, retrieved-label copying, latency, and model
    version rather than hiding fallbacks.
 
 **Final takeaway:** The project now has a validated end-to-end offline benchmark.
 Cost normalization helps the EIG pair, but a simple cheapest-first policy is the
-current active baseline to beat. Full 2B evidence shows a small average RAG gain
-with meaningful fold instability, so the defensible conclusion is mixed.
+current active baseline to beat. Full 9B + RAG evidence exceeds TF-IDF on every
+fold, while the paired scenario analysis keeps the remaining failures visible.
 
 ## Optional demo slide
 
@@ -196,3 +198,7 @@ the synthetic incident wording.
   `output/llm-experiments/full_run_01_qwen3.5-2b_20260819T235312Z/`
 - Presentation-ready 2B instruction-vs-RAG summary:
   `output/llm-experiments/full_run_01_qwen3.5-2b_20260819T235312Z/aggregate-summary.md`
+- Complete organized 9B four-fold run:
+  `output/llm-experiments/full_run_qwen3.5-9b_20260823T022136Z/`
+- Presentation-ready cross-model comparison:
+  `output/reports/llm-model-comparison/report.md`

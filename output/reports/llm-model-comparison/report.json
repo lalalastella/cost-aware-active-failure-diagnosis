@@ -1,0 +1,148 @@
+{
+  "coverage": {
+    "folds": 4,
+    "llm_predictions_per_session": 768,
+    "unique_incidents_per_method": 384,
+    "unique_scenarios": 32,
+    "variants_per_scenario": 12
+  },
+  "decision": {
+    "accuracy_gain_over_tfidf": 0.16145833333333337,
+    "fallback_model_run_required": false,
+    "macro_f1_gain_over_tfidf": 0.19688915032629917,
+    "reason": "Qwen 9B + RAG exceeds TF-IDF on both four-fold mean accuracy and macro F1.",
+    "recommended_method": "qwen3.5:9b + RAG"
+  },
+  "generated_at": "2026-08-23T02:58:58.722113+00:00",
+  "limitations": [
+    "The 384 variants derive from 32 independent causal scenarios.",
+    "Qwen 9B + RAG still loses to TF-IDF on seven scenarios.",
+    "Qwen 9B + RAG log loss is slightly worse than TF-IDF despite higher accuracy.",
+    "The 6.6 GB Qwen 9B model was run on the Windows/NVIDIA development machine, not an 8 GB Mac."
+  ],
+  "methods": {
+    "qwen3.5_2b_instruction": {
+      "accuracy": 0.40104166666666663,
+      "accuracy_std": 0.05633673867912483,
+      "brier_score": 0.7432203142142335,
+      "log_loss": 5.567340446828058,
+      "macro_f1": 0.34056311331009026,
+      "macro_f1_std": 0.05883448924343444,
+      "prediction_error_count": 0,
+      "provider_error_count": 0,
+      "top_3_recall": 0.7708333333333334,
+      "unique_incident_count": 384
+    },
+    "qwen3.5_2b_rag": {
+      "accuracy": 0.41145833333333337,
+      "accuracy_std": 0.10558924444121508,
+      "brier_score": 0.7379756615252689,
+      "log_loss": 4.42560803298135,
+      "macro_f1": 0.375145944921455,
+      "macro_f1_std": 0.08782342249839502,
+      "prediction_error_count": 0,
+      "provider_error_count": 0,
+      "top_3_recall": 0.8567708333333334,
+      "unique_incident_count": 384
+    },
+    "qwen3.5_9b_instruction": {
+      "accuracy": 0.6770833333333334,
+      "accuracy_std": 0.10999329209345245,
+      "brier_score": 0.5275865989206198,
+      "log_loss": 4.699591313418936,
+      "macro_f1": 0.6377943591737971,
+      "macro_f1_std": 0.12376801982939017,
+      "prediction_error_count": 0,
+      "provider_error_count": 0,
+      "top_3_recall": 0.8723958333333334,
+      "unique_incident_count": 384
+    },
+    "qwen3.5_9b_rag": {
+      "accuracy": 0.7916666666666666,
+      "accuracy_std": 0.13441133229754104,
+      "brier_score": 0.34702249158618237,
+      "log_loss": 1.3938574342193644,
+      "macro_f1": 0.7797619366840642,
+      "macro_f1_std": 0.14506437134961495,
+      "prediction_error_count": 0,
+      "provider_error_count": 0,
+      "top_3_recall": 0.9453125,
+      "unique_incident_count": 384
+    },
+    "tfidf_logistic_regression": {
+      "accuracy": 0.6302083333333333,
+      "accuracy_std": 0.07090478422452133,
+      "brier_score": 0.5941383677506455,
+      "log_loss": 1.3273301484574909,
+      "macro_f1": 0.5828727863577651,
+      "macro_f1_std": 0.05163253012540065,
+      "prediction_error_count": 0,
+      "provider_error_count": 0,
+      "top_3_recall": 0.8932291666666666,
+      "unique_incident_count": 384
+    }
+  },
+  "paired_incident_comparison": {
+    "both_correct": 205,
+    "neither_correct": 43,
+    "qwen9b_rag_only_correct": 99,
+    "tfidf_only_correct": 37
+  },
+  "paired_scenario_comparison": {
+    "qwen9b_rag_wins": 16,
+    "tfidf_wins": 7,
+    "ties": 9
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "incident_ids_match": true,
+      "qwen2b_rag_accuracy": 0.3854166666666667,
+      "qwen2b_rag_macro_f1": 0.32859899014398164,
+      "qwen9b_rag_accuracy": 0.6979166666666666,
+      "qwen9b_rag_macro_f1": 0.6664630779848171,
+      "test_cases": 96,
+      "tfidf_accuracy": 0.6875,
+      "tfidf_macro_f1": 0.5994308347756624
+    },
+    {
+      "fold": 1,
+      "incident_ids_match": true,
+      "qwen2b_rag_accuracy": 0.5520833333333334,
+      "qwen2b_rag_macro_f1": 0.5004260554260554,
+      "qwen9b_rag_accuracy": 0.6354166666666666,
+      "qwen9b_rag_macro_f1": 0.6186460717009916,
+      "test_cases": 96,
+      "tfidf_accuracy": 0.5416666666666666,
+      "tfidf_macro_f1": 0.5161892201365885
+    },
+    {
+      "fold": 2,
+      "incident_ids_match": true,
+      "qwen2b_rag_accuracy": 0.4479166666666667,
+      "qwen2b_rag_macro_f1": 0.4061023155343642,
+      "qwen9b_rag_accuracy": 0.9791666666666666,
+      "qwen9b_rag_macro_f1": 0.9791304347826087,
+      "test_cases": 96,
+      "tfidf_accuracy": 0.6875,
+      "tfidf_macro_f1": 0.6397207915424235
+    },
+    {
+      "fold": 3,
+      "incident_ids_match": true,
+      "qwen2b_rag_accuracy": 0.2604166666666667,
+      "qwen2b_rag_macro_f1": 0.26545641858141855,
+      "qwen9b_rag_accuracy": 0.8541666666666666,
+      "qwen9b_rag_macro_f1": 0.8548081622678397,
+      "test_cases": 96,
+      "tfidf_accuracy": 0.6041666666666666,
+      "tfidf_macro_f1": 0.5761502989763859
+    }
+  ],
+  "sources": {
+    "offline_run": "output/experiments/20260814T170401Z_fd72c8094b",
+    "qwen2b_session": "output/llm-experiments/full_run_01_qwen3.5-2b_20260819T235312Z",
+    "qwen9b_session": "output/llm-experiments/full_run_qwen3.5-9b_20260823T022136Z"
+  },
+  "status": "validated"
+}

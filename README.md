@@ -94,6 +94,7 @@ Windows:
 ```powershell
 run_qwen2b.bat smoke
 run_qwen2b.bat full
+run_qwen9b.bat full
 ```
 
 macOS/Linux:
@@ -102,6 +103,7 @@ macOS/Linux:
 chmod +x run_qwen2b.sh
 ./run_qwen2b.sh smoke
 ./run_qwen2b.sh full
+./run_qwen9b.sh full
 ```
 
 `smoke` runs eight clean cases on fold 0 with zero-tolerance error handling.
@@ -144,11 +146,11 @@ uniform fallback. Calls save predictions, metrics, execution summaries, and
 per-call audits.
 
 For an 8 GB Mac, `qwen3.5:2b` with the 4096-context and 512-generation defaults is
-the tested low-memory choice. `qwen3.5:9b` gave better smoke-test accuracy on the
-development machine, but its 6.6 GB model file leaves too little headroom for
-macOS and the context cache. See
-[the LLM smoke-test report](docs/llm-smoke-test-results.md) for the measured
-comparison and its small-sample caveat.
+the tested low-memory choice. On the Windows/NVIDIA development machine, the full
+`qwen3.5:9b + RAG` run reaches 0.792 accuracy and 0.780 macro F1, exceeding the
+TF-IDF baseline at 0.630 and 0.583. Its 6.6 GB model file leaves too little
+headroom for a reliable 8 GB Mac demo. See the generated
+[full model comparison](output/reports/llm-model-comparison/report.md).
 
 ## Leakage boundary
 

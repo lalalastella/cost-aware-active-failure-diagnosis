@@ -100,6 +100,7 @@ Windows:
 ```powershell
 run_qwen2b.bat smoke
 run_qwen2b.bat full
+run_qwen9b.bat full
 ```
 
 macOS/Linux:
@@ -108,6 +109,7 @@ macOS/Linux:
 chmod +x run_qwen2b.sh
 ./run_qwen2b.sh smoke
 ./run_qwen2b.sh full
+./run_qwen9b.sh full
 ```
 
 The no-argument default is `full`. Use `--dry-run` to print the underlying commands
@@ -147,10 +149,11 @@ python3 scripts/run_llm_experiments.py \\
   --strict
 ```
 
-For the higher-quality development-machine comparison, replace the model with
-`qwen3.5:9b`. The balanced smoke sampler selects one clean held-out scenario per
-label when `--limit 8` is used. Omit `--limit` to evaluate all 96 variants in one
-fold only after smoke testing succeeds.
+`run_qwen9b.bat full` and `run_qwen9b.sh full` select `qwen3.5:9b` automatically.
+The completed full 9B session is
+`output/llm-experiments/full_run_qwen3.5-9b_20260823T022136Z/`: four folds,
+768 calls, and zero prediction/provider errors. The generated cross-model report
+is `output/reports/llm-model-comparison/report.md`.
 
 Thinking is disabled by default because diagnosis needs the JSON result rather
 than a hidden reasoning trace. The adapter constrains all eight probabilities and
@@ -167,9 +170,9 @@ manifest. The verified August 18 smoke runs are:
 - `qwen3.5:9b`: `20260819T062255Z_3ee069681c`
 - `qwen3.5:2b`: `20260819T062223Z_df472c5aea`
 
-Both completed with zero prediction errors. These eight-case results verify the
-pipeline but are not a substitute for four-fold evaluation; see
-`docs/llm-smoke-test-results.md`.
+Both completed with zero prediction errors. The smoke runs are retained as pipeline
+checks; the final measured comparison uses the complete 2B and 9B four-fold
+sessions and is summarized in `output/reports/llm-model-comparison/report.md`.
 
 ## Fair-comparison rules
 
