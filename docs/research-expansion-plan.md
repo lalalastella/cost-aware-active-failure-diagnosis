@@ -92,7 +92,7 @@ Known research gaps:
 | A0 | Freeze expansion protocol | Complete | 0.5-1 day | RQs, hypotheses, splits, metrics, and exclusions are versioned |
 | A1 | Build unified research dataset | Complete | 1-2 days | Existing 2B/9B artifacts form one validated paired case table |
 | A2 | Automate RAG help/harm analysis | Complete | 1-2 days | Model, fold, label, scenario, and perturbation reports regenerate automatically |
-| A3 | Add controlled retrieval conditions | Pending | 2-4 days | Gold, random, hard, and mixed contexts pass leakage and balance checks |
+| A3 | Add controlled retrieval conditions | Complete | 2-4 days | Gold, random, hard, and mixed contexts pass leakage and balance checks |
 | A4 | Run controlled RAG experiments | Pending | 1-2 dev days plus runtime | Pilot is complete, validated, and supports a documented go/no-go decision |
 | A5 | Implement selective RAG | Pending | 2-4 days | Always, never, selective, and oracle gates are compared without leakage |
 | A6 | Add statistical analysis and report generation | Pending | 1-2 days | Scenario-level intervals, paired tests, tables, and figures regenerate automatically |
@@ -346,3 +346,5 @@ Detailed A0-A2 execution is maintained in
 | 2026-08-29 | Imported cache-free canonical 2B/9B sessions, completed strict input audit, built 768 paired rows, and generated initial help/harm and scenario-bootstrap results | Begin Phase 1 with complete saved predictions and no new model calls |
 | 2026-08-29 | Completed automated A2 analysis, TF-IDF scenario comparison, representative-case selection, and regression tests | Make the full Phase 1 measurement reproducible and ready for limited human review |
 | 2026-08-29 | Completed P1.4 qualitative review of 12 representative cases and approved six controlled retrieval conditions for A3 | Convert measured failure patterns into a bounded Phase 2 experiment |
+| 2026-08-29 | Completed A3 deterministic context generation and strict audit for 32 clean queries and seven conditions | Establish leakage-free, context-length-aware inputs before any new model calls |
+| 2026-08-29 | Changed matched controlled conditions from k=3 to k=2 and added Natural Top-2 | The nested split has only two training scenarios per label; k=3 Gold would leak validation data or duplicate a scenario |

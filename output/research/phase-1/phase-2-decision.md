@@ -22,14 +22,21 @@
 
 1. **No Retrieval** - frozen instruction-only control.
 2. **Natural Top-3** - the existing TF-IDF retrieval condition.
-3. **Gold-only** - relevant training cases only, used to isolate evidence-utilization
+3. **Natural Top-2** - matched-context-length natural retrieval control.
+4. **Gold-only (k=2)** - relevant training cases only, used to isolate evidence-utilization
    limits from natural retrieval errors.
-4. **Hard-distractor-only** - high-similarity cases with an incorrect label, used to
+5. **Hard-distractor-only (k=2)** - high-similarity cases with an incorrect label, used to
    measure controlled distraction.
-5. **Gold + Hard Distractors** - one relevant case mixed with two hard distractors,
+6. **Gold + Hard Distractor (k=2)** - one relevant case mixed with one hard distractor,
    used to test competition and context composition.
-6. **Random Distractors** - secondary control for whether lexical hard negatives are
+7. **Random Distractors (k=2)** - secondary control for whether lexical hard negatives are
    more damaging than arbitrary irrelevant context.
+
+The original draft proposed three Gold-only examples. The frozen nested split contains
+only two training scenarios per label because one scenario is validation and one is
+test. A3 therefore uses matched `k=2` controlled conditions rather than leaking the
+validation fold or duplicating a scenario. Canonical Natural Top-3 remains as a
+reference, and Natural Top-2 is added as the fair context-length control.
 
 ## Pilot scope
 
@@ -61,4 +68,3 @@
 3. Can 9B use Gold evidence when it is not ranked first?
 4. Does 2B remain unstable even when all retrieved examples are label-consistent?
 5. Which measurable pre-inference signals could support a selective-RAG gate in A5?
-
