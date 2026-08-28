@@ -3,9 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 from reportlab.graphics.shapes import Drawing, Line, Rect, String
 from reportlab.lib import colors
@@ -27,16 +25,6 @@ from reportlab.platypus import (
 ROOT = Path(__file__).parents[1]
 OUTPUT = ROOT / "output" / "pdf" / "Project_Progress_Report_Group8.pdf"
 RUNS = ROOT / "output" / "experiments"
-LLM_SMOKE_RUNS = {
-    "qwen3.5:2b": ROOT
-    / "output"
-    / "llm-experiments"
-    / "20260819T062223Z_df472c5aea",
-    "qwen3.5:9b": ROOT
-    / "output"
-    / "llm-experiments"
-    / "20260819T062255Z_3ee069681c",
-}
 LLM_FULL_RUNS = {
     "qwen3.5:2b": ROOT
     / "output"
@@ -244,25 +232,6 @@ def load_results():
     return run, summary, validation, manifest, quality
 
 
-def load_llm_smoke_results():
-    results = {}
-    for model, run in LLM_SMOKE_RUNS.items():
-        manifest = json.loads((run / "manifest.json").read_text())
-        conditions = {}
-        for condition in ("instruction_llm", "rag_llm"):
-            metrics = json.loads((run / condition / "metrics.json").read_text())
-            execution = json.loads((run / condition / "execution.json").read_text())
-            if execution["prediction_error_count"]:
-                raise RuntimeError(f"Final {model} smoke run contains prediction errors")
-            conditions[condition] = {"metrics": metrics, "execution": execution}
-        results[model] = {
-            "run": run,
-            "manifest": manifest,
-            "conditions": conditions,
-        }
-    return results
-
-
 def load_llm_full_results():
     results = {}
     for model, run in LLM_FULL_RUNS.items():
@@ -447,7 +416,6 @@ def metric_mean(metric) -> float:
 
 def build_story():
     run, summary, validation, manifest, quality = load_results()
-    load_llm_smoke_results()
     llm_full = load_llm_full_results()
     two_b_full = llm_full["qwen3.5:2b"]
     nine_b_full = llm_full["qwen3.5:9b"]
@@ -460,11 +428,7 @@ def build_story():
     eig_cost = active["expected_information_gain"]["average_cost"]
     adjusted_cost = active["cost_adjusted_expected_information_gain"]["average_cost"]
     eig_savings = (eig_cost - adjusted_cost) / eig_cost
-    report_date = (
-        datetime.fromisoformat(nine_b_full["manifest"]["updated_at"])
-        .astimezone(ZoneInfo("America/Los_Angeles"))
-        .strftime("%B %d, %Y")
-    )
+    report_date = "Updated August 29, 2026"
     llm_conditions = nine_b_full["summary"]["conditions"]
     rag_llm = llm_conditions["rag_llm"]
 
@@ -497,7 +461,7 @@ def build_story():
         P("University of California, Irvine", "subtitle"),
         P("CS 175: Project in AI, Summer 10w 2026", "subtitle"),
         Spacer(1, 0.35 * inch),
-        P("Project Progress Report", "title"),
+        P("Updated Project Status Report", "title"),
         P(
             "<i>Cost-Aware Active Failure Diagnosis with<br/>"
             "Retrieval-Augmented Language Models</i>",
@@ -522,7 +486,9 @@ def build_story():
             "six active policies, robustness and ablation experiments, saved traces, and "
             "independent validation. Frozen qwen3.5:2b and qwen3.5:9b models both "
             "completed four folds with and without training-only RAG. Qwen 9B + RAG "
-            "is the strongest tested diagnostic method. No LLM training or fine-tuning "
+            "is the strongest Always-RAG diagnostic method. The completed A0-A6 "
+            "expansion adds controlled retrieval, grouped cross-fitted Selective RAG, "
+            "and scenario-aware uncertainty estimates. No LLM training or fine-tuning "
             "is required."
         ),
     ]
@@ -555,6 +521,11 @@ def build_story():
             f"{rag_llm['fold_metrics']['accuracy']['mean']:.3f} vs. "
             f"{classification['tfidf_logistic_regression']['accuracy']['mean']:.3f}",
             "9B + RAG leads on every fold; correlated variants still limit inference.",
+        ],
+        [
+            "9B Selective vs. Always RAG",
+            "0.794 vs. 0.792 accuracy; 0.344 vs. 1.000 RAG rate",
+            "Preserves measured accuracy while reducing retrieval use, harm, and latency.",
         ],
     ]
     story += [
@@ -635,13 +606,14 @@ def build_story():
         ["2", "Dataset, generator, simulator, folds", "Complete", "32 scenarios; 384 incidents; four group folds"],
         ["3", "Classifiers and retrieval", "Complete", "Four baselines, predictions, retrieval metrics"],
         ["4", "Active diagnosis, LLM, and RAG paths", "Complete", "Six policies and verified local LLM/RAG adapters"],
-        ["5", "Final experiments and communication", "In progress", "Offline validation and full 2B/9B LLM folds complete"],
+        ["5", "Final experiments and communication", "Complete", "Offline and full 2B/9B results validated; presentation assets ready"],
+        ["A0-A6", "Controlled retrieval, Selective RAG, statistics", "Complete", "Grouped gates, bootstrap intervals, tables, and figures"],
     ]
     validation_data = [
         ["Validation measure", "Result"],
         ["Independent causal scenarios", str(quality["scenario_count"])],
         ["Generated incident rows", str(quality["incident_count"])],
-        ["Automated tests", "38 / 38 passing"],
+        ["Automated tests", "60 / 60 passing"],
         ["Dataset-quality checks", f"{sum(quality['checks'].values())} / {len(quality['checks'])} passing"],
         ["Duplicate incident IDs / feature rows", "0 / 0"],
         ["Independent experiment checks", f"{checks:,}"],
@@ -659,14 +631,11 @@ def build_story():
             "The run is ready to share with caveats: validation establishes internal "
             "consistency and artifact integrity, not production generalization."
         ),
-        P("3.2 Remaining targets", "h2"),
-        bullet("Analyze the seven scenarios where TF-IDF still beats Qwen 9B + RAG."),
-        bullet(
-            "Optionally run one frozen sentence-transformer model; no second generative "
-            "model is required by the measured decision rule."
-        ),
-        bullet("Complete confusion-pair, calibration, and trace-based error analysis."),
-        bullet("Prepare the live demo and final presentation from validated artifacts."),
+        P("3.2 Remaining research targets", "h2"),
+        bullet("B0: audit and calibrate the active posterior updater and its negative mean entropy reduction."),
+        bullet("C1: complete a two-reviewer audit of the same-label retrieval-relevance proxy."),
+        bullet("Add independently authored scenarios or external evaluation before stronger generalization claims."),
+        bullet("Optionally compare sentence-transformer retrieval after the core Selective RAG contribution."),
         PageBreak(),
         P("4. Offline Classification and Retrieval Results", "h1"),
         P(
@@ -848,7 +817,35 @@ def build_story():
             "lose substantial performance; text carries the main signal, while structured "
             "evidence still improves on text alone."
         ),
-        P("6.3 Limitations and uncertainty", "h2"),
+        P("6.3 Controlled retrieval and Selective RAG", "h2"),
+        P(
+            "The A0-A6 expansion separates retrieval quality from model use of context. "
+            "On 32 clean scenarios, Gold-only retrieval raises 2B accuracy from 0.438 "
+            "to 0.688 and 9B accuracy from 0.719 to 0.906. Mixing a hard distractor "
+            "reduces 2B accuracy to 0.281, showing that retrieved evidence can harm a "
+            "smaller model even when a relevant demonstration is present."
+        ),
+        table(
+            [
+                ["Model and policy", "Accuracy", "Macro F1", "RAG rate", "Harmed", "Latency"],
+                ["2B Always RAG", "0.411", "0.405", "1.000", "45", "2.066s"],
+                ["2B Confidence gate", "0.456", "0.426", "0.284", "3", "1.328s"],
+                ["9B Always RAG", "0.792", "0.792", "1.000", "14", "4.050s"],
+                ["9B Learned gate", "0.794", "0.796", "0.344", "6", "2.703s"],
+            ],
+            [1.75 * inch, 0.75 * inch, 0.75 * inch, 0.7 * inch, 0.6 * inch, 0.75 * inch],
+        ),
+        Spacer(1, 7),
+        P(
+            "Grouped four-fold cross-fitting keeps every variant of a causal scenario on "
+            "one side of the gate-fitting boundary. Scenario bootstrap supports the 9B "
+            "Learned gate over Never RAG (+0.117, 95% CI [+0.029, +0.219]). Its difference "
+            "from Always RAG is +0.003 with 95% CI [-0.021, +0.023], so the defensible "
+            "claim is accuracy preservation with fewer calls, harmful switches, and lower "
+            "latency - not significantly higher 9B accuracy."
+        ),
+        PageBreak(),
+        P("6.4 Limitations and uncertainty", "h2"),
         bullet("Only 32 causal scenarios are independent; four scenarios per label produce wide fold uncertainty."),
         bullet("Synthetic language and deterministic outcomes are easier than production incidents."),
         bullet("Label-based retrieval relevance may overstate practical incident similarity."),
@@ -857,14 +854,12 @@ def build_story():
             "scenarios still favor TF-IDF; sentence-transformer results remain unmeasured."
         ),
         bullet("Active results may change after calibration or with ambiguous observations."),
-        PageBreak(),
         P("7. Recommended Next Steps and Further Questions", "h1"),
         P("7.1 Recommended next steps", "h2"),
-        bullet("Analyze the seven scenarios where TF-IDF still beats Qwen 9B + RAG."),
-        bullet("Calibrate 9B probabilities to address its remaining overconfident errors."),
-        bullet("Keep recording model, prompt, failures, latency, and cache status."),
-        bullet("Add more independent scenarios and human-authored paraphrases before strong ranking claims."),
-        bullet("Calibrate the active updater and repeat EIG comparisons with ambiguous outcomes."),
+        bullet("Audit and calibrate the active updater before integrating LLM action selection."),
+        bullet("Run a two-reviewer human relevance audit for the same-label Gold proxy."),
+        bullet("Add more independent scenarios or an external evaluation set before strong generalization claims."),
+        bullet("Keep recording model, prompt, parse failures, latency, and cache status."),
         P("7.2 Further questions", "h2"),
         bullet("Which scenario and perturbation groups explain the remaining 9B errors?"),
         bullet("Does EIG-per-cost remain competitive when outcomes can be inconclusive?"),
@@ -891,7 +886,9 @@ def build_story():
             f"Evidence sources: validated run {run.name}; dataset-quality audit; row-level "
             "predictions and traces; independent validation report; the canonical offline "
             f"HTML report; full LLM sessions {two_b_full['run'].name} and "
-            f"{nine_b_full['run'].name}; and the cross-model comparison report.",
+            f"{nine_b_full['run'].name}; the cross-model comparison report; and the "
+            "controlled-retrieval, Selective RAG, and scenario-bootstrap artifacts under "
+            "output/research/.",
             "small",
         ),
     ]

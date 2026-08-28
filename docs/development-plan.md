@@ -6,7 +6,7 @@
 | --- | --- |
 | Team | Bingxi Jiang and Stella Jiang |
 | Duration | Five project weeks |
-| Current phase | Offline suite and 2B four-fold LLM/RAG comparison validated; demo and final communication remain |
+| Current phase | Core five-week plan and A0-A6 Selective RAG expansion complete; B0 and C1 remain future research |
 | Source of truth | [prd.md](prd.md), [spec.md](spec.md), and [dataset.md](dataset.md) |
 
 Post-project research expansion is tracked separately in
@@ -37,7 +37,8 @@ Current implemented baseline:
 - Four classification baselines and scenario-deduplicated retrieval
 - Six offline active policies plus provider-neutral LLM/RAG policies
 - Reproducible metrics, robustness results, traces, and SVG figures
-- 37 automated tests covering data, model, retrieval, policy, and LLM contracts
+- 60 automated tests covering data, models, retrieval, policies, LLM contracts,
+  controlled contexts, Selective RAG, and scenario-aware statistics
 
 ## 3. Milestone overview
 
@@ -45,9 +46,10 @@ Current implemented baseline:
 | --- | --- | --- | --- |
 | 1 | Specification and pilot design | Complete | Frozen schema and eight pilot scenarios pass tests |
 | 2 | Dataset, generator, simulator, and split | Complete | 350-450 validated incidents generated without scenario leakage |
-| 3 | Traditional classification and retrieval baselines | Implemented | Four baselines and retrieval results run reproducibly |
+| 3 | Traditional classification and retrieval baselines | Complete | Four baselines and retrieval results run reproducibly |
 | 4 | LLM, RAG, and active diagnosis | Complete | Offline policies plus strict 2B/9B local LLM/RAG smoke runs execute end to end |
-| 5 | Final experiments and communication | In progress | Four-fold 2B LLM/RAG run and paired retrieval analysis complete; demo and presentation remain |
+| 5 | Final experiments and communication | Complete | Full 2B/9B results, validated report assets, and presentation outline complete |
+| Expansion A0-A6 | Controlled retrieval, Selective RAG, and statistics | Complete | Frozen protocol, controlled contexts, grouped gates, bootstrap intervals, tables, and figures |
 
 ## 4. Week 1 - Freeze the specification
 
@@ -284,13 +286,16 @@ applicable.
 
 ## 11. Immediate next actions
 
-1. Build and rehearse a documented end-to-end diagnostic demo using one saved or
-   reproducible incident trace.
-2. Integrate the canonical 2B four-fold results and paired retrieval analysis into
-   the final report and presentation.
-3. Complete calibration and active-trace error analysis, including the negative
-   average entropy-reduction limitation.
-4. Run the 9B four-fold comparison on suitable hardware if time permits; keep its
-   existing eight-scenario result labeled as a smoke test otherwise.
-5. Add independent scenarios and human-authored paraphrases only after the core
-   final deliverables are complete.
+The original five-week development plan is complete. Further work is research
+expansion rather than an unfinished core deliverable:
+
+1. B0: audit and calibrate the active posterior updater, including the negative
+   average entropy-reduction behavior.
+2. C1: complete a two-reviewer audit of the same-label retrieval-relevance proxy.
+3. Add independently authored scenarios or an external evaluation set before making
+   stronger generalization claims.
+4. Optionally compare sentence-transformer retrieval after the core Selective RAG
+   contribution.
+
+Current expansion status and exit criteria are maintained in
+[research-expansion-plan.md](research-expansion-plan.md).
