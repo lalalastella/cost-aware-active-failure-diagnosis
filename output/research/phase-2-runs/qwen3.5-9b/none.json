@@ -1,0 +1,930 @@
+[
+  {
+    "base_scenario_id": "scenario_001",
+    "error": null,
+    "incident_id": "incident_001_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.9595959595959596,
+      "configuration_error": 0.030303030303030304,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.010101010101010102,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 0,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "http_status",
+      "configuration.token_source",
+      "configuration.audience"
+    ],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_005",
+    "error": null,
+    "incident_id": "incident_005_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "external_dependency_failure",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.15,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.75,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.1,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 0,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "logs.1",
+      "error_message",
+      "stack_trace"
+    ],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_010",
+    "error": null,
+    "incident_id": "incident_010_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.4285714285714286,
+      "data_schema_mismatch": 0.14285714285714288,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.28571428571428575,
+      "network_communication": 0.14285714285714288,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 0,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "configuration.connection_mode",
+      "service_health.database",
+      "logs.0"
+    ],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_014",
+    "error": null,
+    "incident_id": "incident_014_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.05,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.25,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.65,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.05
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 0,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "error_message",
+      "service_health.cache"
+    ],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_019",
+    "error": null,
+    "incident_id": "incident_019_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.15,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.1,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.75
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 0,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "request_trace.0",
+      "configuration.request_timeout_ms",
+      "logs.1"
+    ],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_023",
+    "error": null,
+    "incident_id": "incident_023_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.15,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.05,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.05,
+      "resource_exhaustion": 0.75,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 0,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "resource_usage.db_connections",
+      "configuration.database_pool_size",
+      "logs.1"
+    ],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_028",
+    "error": null,
+    "incident_id": "incident_028_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.95,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.05,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 0,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "configuration.consumer_contract",
+      "configuration.producer_contract",
+      "logs.0"
+    ],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_031",
+    "error": null,
+    "incident_id": "incident_031_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.15,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.85,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 0,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "http_status"
+    ],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_003",
+    "error": null,
+    "incident_id": "incident_003_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.85,
+      "configuration_error": 0.1,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.02,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.03,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 1,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "error_message",
+      "configuration.credential_alias"
+    ],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_008",
+    "error": null,
+    "incident_id": "incident_008_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 1.0,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 1,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "configuration.database_pool_size",
+      "logs.0",
+      "logs.1"
+    ],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_012",
+    "error": null,
+    "incident_id": "incident_012_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.25,
+      "data_schema_mismatch": 0.25,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.5,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 1,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "service_health.search",
+      "http_status",
+      "error_message"
+    ],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_015",
+    "error": null,
+    "incident_id": "incident_015_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.15,
+      "configuration_error": 0.65,
+      "data_schema_mismatch": 0.05,
+      "external_dependency_failure": 0.05,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.1,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 1,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "configuration.tls_verify",
+      "configuration.proxy",
+      "error_message"
+    ],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_018",
+    "error": null,
+    "incident_id": "incident_018_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.05,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.1,
+      "resource_exhaustion": 0.1,
+      "timeout_performance_degradation": 0.75
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 1,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "request_trace.0",
+      "configuration.request_timeout_ms",
+      "logs.1"
+    ],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_024",
+    "error": null,
+    "incident_id": "incident_024_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.05,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.1,
+      "resource_exhaustion": 0.85,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 1,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "resource_usage.cpu_percent",
+      "resource_usage.throttle_percent",
+      "configuration.cpu_limit_cores"
+    ],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_026",
+    "error": null,
+    "incident_id": "incident_026_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 1.0,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 1,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "configuration.consumer_contract",
+      "configuration.producer_contract",
+      "logs.0"
+    ],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_032",
+    "error": null,
+    "incident_id": "incident_032_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.95,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.05,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 1,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "configuration.cookie_signing_version",
+      "error_message"
+    ],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_004",
+    "error": null,
+    "incident_id": "incident_004_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.85,
+      "configuration_error": 0.1,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.02,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.03,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 2,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "http_status",
+      "configuration.service_account",
+      "logs.0"
+    ],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_007",
+    "error": null,
+    "incident_id": "incident_007_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.85,
+      "data_schema_mismatch": 0.05,
+      "external_dependency_failure": 0.1,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 2,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "configuration.payment_v2",
+      "logs.1",
+      "http_status"
+    ],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_009",
+    "error": null,
+    "incident_id": "incident_009_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "external_dependency_failure",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.05,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.8,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.15,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 2,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "service_health.payment-provider",
+      "http_status",
+      "configuration.provider"
+    ],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_013",
+    "error": null,
+    "incident_id": "incident_013_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.05,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.1,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.85,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 2,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "stack_trace",
+      "http_status"
+    ],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_020",
+    "error": null,
+    "incident_id": "incident_020_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.15789473684210525,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.10526315789473685,
+      "resource_exhaustion": 0.2631578947368421,
+      "timeout_performance_degradation": 0.4736842105263158
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 2,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "configuration.gateway_timeout_ms",
+      "resource_usage.memory_percent",
+      "http_status"
+    ],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_022",
+    "error": null,
+    "incident_id": "incident_022_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.047619047619047616,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.9523809523809523,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 2,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "resource_usage.disk_percent",
+      "logs.0",
+      "http_status"
+    ],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_027",
+    "error": null,
+    "incident_id": "incident_027_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.85,
+      "data_schema_mismatch": 0.05,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.1
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 2,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "configuration.consumer_contract",
+      "configuration.producer_contract",
+      "logs.0"
+    ],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_029",
+    "error": null,
+    "incident_id": "incident_029_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.15,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.85,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 2,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_002",
+    "error": null,
+    "incident_id": "incident_002_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.9595959595959596,
+      "configuration_error": 0.030303030303030304,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.010101010101010102,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 3,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "http_status",
+      "configuration.required_scope",
+      "request_trace.0"
+    ],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_006",
+    "error": null,
+    "incident_id": "incident_006_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.85,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.1,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.05
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 3,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "configuration.pricing_timeout_ms",
+      "configuration.recommended_timeout_ms",
+      "error_message"
+    ],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_011",
+    "error": null,
+    "incident_id": "incident_011_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "external_dependency_failure",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.15,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.65,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.1,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.1
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 3,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "service_health.broker",
+      "configuration.topic",
+      "error_message"
+    ],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_016",
+    "error": null,
+    "incident_id": "incident_016_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.15,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.2,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.65,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 3,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "http_status",
+      "service_health.broker"
+    ],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_017",
+    "error": null,
+    "incident_id": "incident_017_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.05,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.1,
+      "resource_exhaustion": 0.2,
+      "timeout_performance_degradation": 0.65
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 3,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "request_trace.0",
+      "configuration.request_timeout_ms",
+      "logs.1"
+    ],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_021",
+    "error": null,
+    "incident_id": "incident_021_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "resource_exhaustion",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.05,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.05,
+      "resource_exhaustion": 0.9,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 3,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "resource_usage.memory_percent",
+      "configuration.worker_memory_limit_mb",
+      "service_health.report-worker"
+    ],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_025",
+    "error": null,
+    "incident_id": "incident_025_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.95,
+      "data_schema_mismatch": 0.05,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 3,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "configuration.consumer_contract_version",
+      "configuration.producer_contract_version",
+      "logs.0"
+    ],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_030",
+    "error": null,
+    "incident_id": "incident_030_v00",
+    "model_name": "llm:qwen3.5:9b",
+    "predicted": "inconsistent_system_state",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.14285714285714285,
+      "data_schema_mismatch": 0.09523809523809523,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.7142857142857143,
+      "network_communication": 0.047619047619047616,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "canonical_reuse",
+      "source_adapter": "instruction_llm",
+      "source_fold": 3,
+      "source_session": "full_run_qwen3.5-9b_20260823T022136Z"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "configuration.read_preference",
+      "configuration.consistency_window_ms"
+    ],
+    "truth": "inconsistent_system_state"
+  }
+]
