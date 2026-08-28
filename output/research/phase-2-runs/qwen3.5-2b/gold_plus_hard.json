@@ -1,0 +1,924 @@
+[
+  {
+    "base_scenario_id": "scenario_001",
+    "condition": "gold_plus_hard",
+    "context_hash": "d27ec965191dae0ea88ba5abf701fd86e6fcfc3a28ab875d917c2f2124620dee",
+    "error": null,
+    "incident_id": "incident_001_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.8415841584158416,
+      "configuration_error": 0.09900990099009901,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.019801980198019802,
+      "inconsistent_system_state": 0.009900990099009901,
+      "network_communication": 0.0297029702970297,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "configuration.audience",
+      "configuration.token_source"
+    ],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_005",
+    "condition": "gold_plus_hard",
+    "context_hash": "05f78fa886273bd95a0ab63245143dc43ad2434f4dc89a0d63b180b0ee9505df",
+    "error": null,
+    "incident_id": "incident_005_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.6842105263157895,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.15789473684210525,
+      "resource_exhaustion": 0.15789473684210525,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_010",
+    "condition": "gold_plus_hard",
+    "context_hash": "0f397b47e7cc54c1e59ac99f03f6d7d89ebb95d9aa80903590edd337e614dff6",
+    "error": null,
+    "incident_id": "incident_010_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.3181818181818182,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.13636363636363638,
+      "inconsistent_system_state": 0.13636363636363638,
+      "network_communication": 0.13636363636363638,
+      "resource_exhaustion": 0.13636363636363638,
+      "timeout_performance_degradation": 0.13636363636363638
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_014",
+    "condition": "gold_plus_hard",
+    "context_hash": "0230de214230310338a1c20152da49705c9de8636230823084f4e09a30045b27",
+    "error": null,
+    "incident_id": "incident_014_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.8947368421052632,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.10526315789473685,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_019",
+    "condition": "gold_plus_hard",
+    "context_hash": "d23984185b508d3ec80cfd92eca992a0b02d6f078084b5bdf1257311b917acc1",
+    "error": null,
+    "incident_id": "incident_019_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.8947368421052632,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.10526315789473685,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_023",
+    "condition": "gold_plus_hard",
+    "context_hash": "710a8e91ce1fb5b6ccd358990a43b7aacd374e1656d6453ac7e963924a5c4c05",
+    "error": null,
+    "incident_id": "incident_023_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.15,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.35,
+      "resource_exhaustion": 0.25,
+      "timeout_performance_degradation": 0.25
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_028",
+    "condition": "gold_plus_hard",
+    "context_hash": "ac5fc6d7b571f14a0d14bd69063b5fc200d14ad209af844bb0adb9c02287a82f",
+    "error": null,
+    "incident_id": "incident_028_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.7,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.3,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_031",
+    "condition": "gold_plus_hard",
+    "context_hash": "866c0c11ed1e6f838cd7824379d08e7ffaf0a65c1db88038d4e3583d6b1e26ae",
+    "error": null,
+    "incident_id": "incident_031_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.4117647058823529,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.17647058823529413,
+      "inconsistent_system_state": 0.4117647058823529,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "error_message"
+    ],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_003",
+    "condition": "gold_plus_hard",
+    "context_hash": "123b8458a37298ab499c503506aafb19fc1616f4f65f24d4f26ddff3bb111179",
+    "error": null,
+    "incident_id": "incident_003_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.85,
+      "configuration_error": 0.1,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.02,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.03,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1"
+    ],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_008",
+    "condition": "gold_plus_hard",
+    "context_hash": "0e027349f2063a9bb58397c3fb421f495a891e859a02961b21f2adf28d99323d",
+    "error": null,
+    "incident_id": "incident_008_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.8947368421052632,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.10526315789473685,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_012",
+    "condition": "gold_plus_hard",
+    "context_hash": "682d6e47feb8c74d5cc1046c22191e1aadc43ce97ded59b0e0e17c60509631d1",
+    "error": null,
+    "incident_id": "incident_012_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.35,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.25,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.15,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.25
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_015",
+    "condition": "gold_plus_hard",
+    "context_hash": "6eadd0e0865533175e4168e4aa617d509ceb0b5c18fa1b04635ba89c114a40df",
+    "error": null,
+    "incident_id": "incident_015_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.8947368421052632,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.10526315789473685,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "configuration.proxy"
+    ],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_018",
+    "condition": "gold_plus_hard",
+    "context_hash": "db4b727b4e51ae6236bf55f47da994b5f9cb0423ebda0bbdc43ab12f02a60203",
+    "error": null,
+    "incident_id": "incident_018_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.3684210526315789,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.15789473684210525,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.4736842105263158
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_024",
+    "condition": "gold_plus_hard",
+    "context_hash": "c38a71984077ab5108194d480dfe4b996c0335fc85587c1978c79ea80e472ab9",
+    "error": null,
+    "incident_id": "incident_024_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.3888888888888889,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.16666666666666669,
+      "resource_exhaustion": 0.2777777777777778,
+      "timeout_performance_degradation": 0.16666666666666669
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_026",
+    "condition": "gold_plus_hard",
+    "context_hash": "6acd04f8a4c64e98369f62b74c9eb7e62711ea39ff48141b53789acfa5b3d7c1",
+    "error": null,
+    "incident_id": "incident_026_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.7,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.3,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "configuration.consumer_contract",
+      "configuration.producer_contract"
+    ],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_032",
+    "condition": "gold_plus_hard",
+    "context_hash": "c5270b8918b50aa51abebe1b5d5c75c44949cb08918f5b8b52a70783fe31a8d4",
+    "error": null,
+    "incident_id": "incident_032_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.10526315789473685,
+      "configuration_error": 0.631578947368421,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.2105263157894737,
+      "network_communication": 0.052631578947368425,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "configuration.cookie_signing_version",
+      "configuration.session_ttl_seconds"
+    ],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_004",
+    "condition": "gold_plus_hard",
+    "context_hash": "2430cd329646411a4d65f874d879a0a57a9b7ead7a3c51c850dc509032736b90",
+    "error": null,
+    "incident_id": "incident_004_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.45454545454545453,
+      "configuration_error": 0.2727272727272727,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.045454545454545456,
+      "inconsistent_system_state": 0.045454545454545456,
+      "network_communication": 0.09090909090909091,
+      "resource_exhaustion": 0.045454545454545456,
+      "timeout_performance_degradation": 0.045454545454545456
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "configuration.bucket",
+      "configuration.service_account"
+    ],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_007",
+    "condition": "gold_plus_hard",
+    "context_hash": "1f86c84b596a8682f2333950f11d8fd7efbc3e1489bacd8a4e4e9d9bcbef0468",
+    "error": null,
+    "incident_id": "incident_007_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.8947368421052632,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.10526315789473685,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_009",
+    "condition": "gold_plus_hard",
+    "context_hash": "95bc651b2f1cc275a70a097a0deade6f3b0a0f0a1ec418b7fd79f14a43c4c30f",
+    "error": null,
+    "incident_id": "incident_009_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.4666666666666666,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.3333333333333333,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.19999999999999998,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_013",
+    "condition": "gold_plus_hard",
+    "context_hash": "d0c82d6772d99eb437290542b638be74901e5817be6eff40f117508a1a0ed292",
+    "error": null,
+    "incident_id": "incident_013_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "timeout_performance_degradation",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.3684210526315789,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.15789473684210525,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.4736842105263158
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "error_message",
+      "http_status"
+    ],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_020",
+    "condition": "gold_plus_hard",
+    "context_hash": "97b690508c8d2208e1678a7899c16f3a75547504237025126f80bb8f8a1955ad",
+    "error": null,
+    "incident_id": "incident_020_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.14285714285714285,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.3333333333333333,
+      "resource_exhaustion": 0.23809523809523808,
+      "timeout_performance_degradation": 0.2857142857142857
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.1",
+      "error_message",
+      "request_trace.0"
+    ],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_022",
+    "condition": "gold_plus_hard",
+    "context_hash": "345f0832a77bc40048573893f2057340bb8a358c09a8231eca64becd74c0e109",
+    "error": null,
+    "incident_id": "incident_022_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.08695652173913043,
+      "configuration_error": 0.26086956521739124,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.17391304347826086,
+      "inconsistent_system_state": 0.043478260869565216,
+      "network_communication": 0.17391304347826086,
+      "resource_exhaustion": 0.17391304347826086,
+      "timeout_performance_degradation": 0.08695652173913043
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "resource_usage.disk_percent"
+    ],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_027",
+    "condition": "gold_plus_hard",
+    "context_hash": "d4406bfc24557e2b2ee8ceb9f655f25bfeb10e534d2a10b51ee9c585ea474a45",
+    "error": null,
+    "incident_id": "incident_027_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.4666666666666666,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.19999999999999998,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.3333333333333333
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1"
+    ],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_029",
+    "condition": "gold_plus_hard",
+    "context_hash": "c7aefd12b1f4c22f3ad20209705838b69f353effedbe588827a9b0469b232e4c",
+    "error": null,
+    "incident_id": "incident_029_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.10989010989010989,
+      "configuration_error": 0.32967032967032966,
+      "data_schema_mismatch": 0.054945054945054944,
+      "external_dependency_failure": 0.021978021978021976,
+      "inconsistent_system_state": 0.32967032967032966,
+      "network_communication": 0.054945054945054944,
+      "resource_exhaustion": 0.0879120879120879,
+      "timeout_performance_degradation": 0.010989010989010988
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "base_scenario_id": "scenario_002",
+    "condition": "gold_plus_hard",
+    "context_hash": "7af99b94a79f1afb01a229e300a94760688ef8cc1fd02bd3b752f8760b9783ee",
+    "error": null,
+    "incident_id": "incident_002_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.4347826086956522,
+      "configuration_error": 0.2608695652173913,
+      "data_schema_mismatch": 0.04347826086956522,
+      "external_dependency_failure": 0.04347826086956522,
+      "inconsistent_system_state": 0.04347826086956522,
+      "network_communication": 0.08695652173913045,
+      "resource_exhaustion": 0.04347826086956522,
+      "timeout_performance_degradation": 0.04347826086956522
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "configuration.audience",
+      "configuration.required_scope"
+    ],
+    "truth": "authentication_authorization"
+  },
+  {
+    "base_scenario_id": "scenario_006",
+    "condition": "gold_plus_hard",
+    "context_hash": "cd2441f48cca4e4f0a497e76ef79caa57baa75097043e831168096648dfd0ceb",
+    "error": null,
+    "incident_id": "incident_006_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.8947368421052632,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.10526315789473685,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.1",
+      "error_message",
+      "request_trace.0"
+    ],
+    "truth": "configuration_error"
+  },
+  {
+    "base_scenario_id": "scenario_011",
+    "condition": "gold_plus_hard",
+    "context_hash": "cf1ca733aacc08a6c11ff0fbd280b2c170f6c0aca60b4996266269d23ddd4e4e",
+    "error": null,
+    "incident_id": "incident_011_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.7,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.3,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "error_message",
+      "http_status"
+    ],
+    "truth": "external_dependency_failure"
+  },
+  {
+    "base_scenario_id": "scenario_016",
+    "condition": "gold_plus_hard",
+    "context_hash": "6f18f5c9f162d44405933cd5d56aee32b44562e279765a48d752f638f59d6888",
+    "error": null,
+    "incident_id": "incident_016_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.35,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.25,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.15,
+      "resource_exhaustion": 0.0,
+      "timeout_performance_degradation": 0.25
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "error_message"
+    ],
+    "truth": "network_communication"
+  },
+  {
+    "base_scenario_id": "scenario_017",
+    "condition": "gold_plus_hard",
+    "context_hash": "1ea7fdc2b85566b1a6420dd70108cafd82d9f18771887355ecefde37690b8b38",
+    "error": null,
+    "incident_id": "incident_017_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "network_communication",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.13636363636363635,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.22727272727272727,
+      "inconsistent_system_state": 0.045454545454545456,
+      "network_communication": 0.3181818181818181,
+      "resource_exhaustion": 0.18181818181818182,
+      "timeout_performance_degradation": 0.09090909090909091
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "timeout_performance_degradation"
+  },
+  {
+    "base_scenario_id": "scenario_021",
+    "condition": "gold_plus_hard",
+    "context_hash": "9a7d74bdd6f5746e7504356a9af653306f5be993a4c0fc3b9bedc78b672a5ec7",
+    "error": null,
+    "incident_id": "incident_021_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.0,
+      "configuration_error": 0.85,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.0,
+      "inconsistent_system_state": 0.0,
+      "network_communication": 0.0,
+      "resource_exhaustion": 0.15,
+      "timeout_performance_degradation": 0.0
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "resource_exhaustion"
+  },
+  {
+    "base_scenario_id": "scenario_025",
+    "condition": "gold_plus_hard",
+    "context_hash": "20a198caa9339c82c7b6ac707de13e4135cabb920ce197aecb6e9cae4bfc8c59",
+    "error": null,
+    "incident_id": "incident_025_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.09523809523809523,
+      "configuration_error": 0.42857142857142855,
+      "data_schema_mismatch": 0.19047619047619047,
+      "external_dependency_failure": 0.047619047619047616,
+      "inconsistent_system_state": 0.047619047619047616,
+      "network_communication": 0.047619047619047616,
+      "resource_exhaustion": 0.047619047619047616,
+      "timeout_performance_degradation": 0.09523809523809523
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "configuration.consumer_contract_version",
+      "configuration.producer_contract_version"
+    ],
+    "truth": "data_schema_mismatch"
+  },
+  {
+    "base_scenario_id": "scenario_030",
+    "condition": "gold_plus_hard",
+    "context_hash": "a583efe2e556d2a0e2227e46bc6c1c3d71d86d112462dd58c2be5ab499cd7d78",
+    "error": null,
+    "incident_id": "incident_030_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "configuration_error",
+    "probabilities": {
+      "authentication_authorization": 0.11764705882352942,
+      "configuration_error": 0.4117647058823529,
+      "data_schema_mismatch": 0.0,
+      "external_dependency_failure": 0.05882352941176471,
+      "inconsistent_system_state": 0.11764705882352942,
+      "network_communication": 0.17647058823529413,
+      "resource_exhaustion": 0.05882352941176471,
+      "timeout_performance_degradation": 0.05882352941176471
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [
+      "logs.0",
+      "logs.1",
+      "error_message"
+    ],
+    "truth": "inconsistent_system_state"
+  }
+]

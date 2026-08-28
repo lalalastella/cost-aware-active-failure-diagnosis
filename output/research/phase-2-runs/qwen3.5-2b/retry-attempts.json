@@ -1,0 +1,82 @@
+[
+  {
+    "attempt_number": 1,
+    "base_scenario_id": "scenario_029",
+    "condition": "hard_only",
+    "context_hash": "4b870c371ebf9e06f94f5122df5756b99e891e8cd647cb232752be4dd39d1a22",
+    "error": "ValueError: LLM probability sum must be positive",
+    "incident_id": "incident_029_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.125,
+      "configuration_error": 0.125,
+      "data_schema_mismatch": 0.125,
+      "external_dependency_failure": 0.125,
+      "inconsistent_system_state": 0.125,
+      "network_communication": 0.125,
+      "resource_exhaustion": 0.125,
+      "timeout_performance_degradation": 0.125
+    },
+    "provenance": {
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "attempt_number": 2,
+    "base_scenario_id": "scenario_029",
+    "condition": "hard_only",
+    "context_hash": "4b870c371ebf9e06f94f5122df5756b99e891e8cd647cb232752be4dd39d1a22",
+    "error": "ValueError: LLM probability sum must be positive",
+    "incident_id": "incident_029_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.125,
+      "configuration_error": 0.125,
+      "data_schema_mismatch": 0.125,
+      "external_dependency_failure": 0.125,
+      "inconsistent_system_state": 0.125,
+      "network_communication": 0.125,
+      "resource_exhaustion": 0.125,
+      "timeout_performance_degradation": 0.125
+    },
+    "provenance": {
+      "attempt_number": 2,
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  },
+  {
+    "attempt_number": 3,
+    "base_scenario_id": "scenario_029",
+    "condition": "hard_only",
+    "context_hash": "4b870c371ebf9e06f94f5122df5756b99e891e8cd647cb232752be4dd39d1a22",
+    "error": "ValueError: LLM probability sum must be positive",
+    "incident_id": "incident_029_v00",
+    "model_name": "controlled_rag:qwen3.5:2b",
+    "predicted": "authentication_authorization",
+    "probabilities": {
+      "authentication_authorization": 0.125,
+      "configuration_error": 0.125,
+      "data_schema_mismatch": 0.125,
+      "external_dependency_failure": 0.125,
+      "inconsistent_system_state": 0.125,
+      "network_communication": 0.125,
+      "resource_exhaustion": 0.125,
+      "timeout_performance_degradation": 0.125
+    },
+    "provenance": {
+      "attempt_number": 3,
+      "mode": "new_inference",
+      "prompt_version": "controlled-rag-v1"
+    },
+    "supporting_evidence": [],
+    "truth": "inconsistent_system_state"
+  }
+]

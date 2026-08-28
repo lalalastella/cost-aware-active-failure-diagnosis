@@ -1,0 +1,35 @@
+{
+  "models": {
+    "qwen3.5:2b": {
+      "cross_fold_scenario_leakage_count": 0,
+      "feature_names": [
+        "instruction_confidence",
+        "instruction_entropy",
+        "top1_similarity",
+        "similarity_margin",
+        "retrieved_label_agreement",
+        "top1_matches_instruction"
+      ],
+      "fold_count": 4,
+      "row_count": 384,
+      "scenario_count": 32,
+      "status": "validated"
+    },
+    "qwen3.5:9b": {
+      "cross_fold_scenario_leakage_count": 0,
+      "feature_names": [
+        "instruction_confidence",
+        "instruction_entropy",
+        "top1_similarity",
+        "similarity_margin",
+        "retrieved_label_agreement",
+        "top1_matches_instruction"
+      ],
+      "fold_count": 4,
+      "row_count": 384,
+      "scenario_count": 32,
+      "status": "validated"
+    }
+  },
+  "status": "validated"
+}
