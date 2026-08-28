@@ -93,8 +93,8 @@ Known research gaps:
 | A1 | Build unified research dataset | Complete | 1-2 days | Existing 2B/9B artifacts form one validated paired case table |
 | A2 | Automate RAG help/harm analysis | Complete | 1-2 days | Model, fold, label, scenario, and perturbation reports regenerate automatically |
 | A3 | Add controlled retrieval conditions | Complete | 2-4 days | Gold, random, hard, and mixed contexts pass leakage and balance checks |
-| A4 | Run controlled RAG experiments | In progress | 1-2 dev days plus runtime | Resumable runner and canonical reuse validation complete; 2B/9B inference remains |
-| A5 | Implement selective RAG | Pending | 2-4 days | Always, never, selective, and oracle gates are compared without leakage |
+| A4 | Run controlled RAG experiments | Complete | 1-2 dev days plus runtime | Both models have 224 condition results; failure-aware comparison and scenario intervals are generated |
+| A5 | Implement selective RAG | In progress | 2-4 days | Always, never, selective, and oracle gates are compared without leakage |
 | A6 | Add statistical analysis and report generation | Pending | 1-2 days | Scenario-level intervals, paired tests, tables, and figures regenerate automatically |
 | B0 | Audit and calibrate active updater | Pending | 3-5 days | Negative entropy behavior is explained or corrected and policies are rerun |
 | B1 | Unify retrieval/action/stop decisions | Blocked by B0 | 5-10 days | Common action space and value/cost evaluation work end to end |
@@ -350,3 +350,4 @@ Detailed A0-A2 execution is maintained in
 | 2026-08-29 | Changed matched controlled conditions from k=3 to k=2 and added Natural Top-2 | The nested split has only two training scenarios per label; k=3 Gold would leak validation data or duplicate a scenario |
 | 2026-08-29 | Implemented and dry-ran the A4 resumable exact-context runner | Reuse 64 canonical predictions per model and limit new inference to 160 calls per model while preserving provenance |
 | 2026-08-29 | Added the Windows Qwen 9B A4 runbook | Allow the collaborator to execute the identical frozen protocol with preflight, resume, validation, and cache-free handoff instructions |
+| 2026-08-29 | Completed A4 controlled retrieval for 2B and 9B and approved A5 | Gold evidence helps both models, while the controlled pilot shows materially greater distractor fragility for 2B |

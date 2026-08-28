@@ -41,6 +41,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=175)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--strict", action="store_true")
+    parser.add_argument(
+        "--max-retries",
+        type=int,
+        default=2,
+        help="Additional identical attempts after an invalid model response",
+    )
     return parser.parse_args()
 
 
@@ -88,7 +94,7 @@ def validate_results(results: dict[str, list[dict]], query_count: int, *, strict
         errors += sum(bool(row.get("error")) for row in rows)
     if strict and errors:
         raise ValueError(f"Strict validation failed with {errors} prediction errors")
-    return {"status": "validated", "condition_count": len(CONDITIONS), "query_count": query_count,
+    return {"status": "validated" if not errors else "validated_with_model_errors", "condition_count": len(CONDITIONS), "query_count": query_count,
             "result_count": query_count * len(CONDITIONS), "prediction_error_count": errors}
 
 
@@ -117,6 +123,9 @@ def main() -> None:
     base = OllamaJsonClient(args.model, args.base_url, args.timeout_seconds,
                             num_ctx=args.num_ctx, num_predict=args.num_predict, seed=args.seed)
     client = CachedJsonClient(base, run_dir / "cache", CONTROLLED_PROMPT_VERSION)
+    retry_path = run_dir / "retry-attempts.json"
+    retry_attempts = json.loads(retry_path.read_text()) if retry_path.exists() else []
+    retry_audits = []
     results: dict[str, list[dict]] = {name: [] for name in CONDITIONS}
     for condition in REUSED:
         results[condition] = [reused[(condition, q["incident_id"])] for q in queries]
@@ -124,25 +133,65 @@ def main() -> None:
     for condition in new_conditions:
         path = run_dir / f"{condition}.json"
         completed = json.loads(path.read_text()) if path.exists() else []
-        done = {row["incident_id"] for row in completed}
+        completed_by_id = {row["incident_id"]: row for row in completed}
         for query in queries:
             incident_id = query["incident_id"]
-            if incident_id in done:
+            current = completed_by_id.get(incident_id)
+            if current is not None and not current.get("error"):
                 continue
             record = by_id[incident_id]
             cases = query["conditions"][condition]
-            result = predict_with_context(client, record.incident, cases)
-            row = prediction_payload(incident_id, record.base_scenario_id, record.root_cause.value, result)
-            row["condition"] = condition
-            row["context_hash"] = context_hash(cases)
-            row["provenance"] = {"mode": "new_inference", "prompt_version": CONTROLLED_PROMPT_VERSION}
-            completed.append(row)
-            write_json(path, completed)
+            prior = [
+                item for item in retry_attempts
+                if item["condition"] == condition and item["incident_id"] == incident_id
+            ]
+            if current is not None and not prior:
+                retry_attempts.append({"attempt_number": 1, **current})
+                write_json(retry_path, retry_attempts)
+                prior = [retry_attempts[-1]]
+            attempts_used = max((item["attempt_number"] for item in prior), default=0)
+            while current is None or current.get("error"):
+                if attempts_used > args.max_retries:
+                    break
+                prompt_version = (
+                    CONTROLLED_PROMPT_VERSION
+                    if attempts_used == 0
+                    else f"{CONTROLLED_PROMPT_VERSION}-retry-{attempts_used}"
+                )
+                call_client = (
+                    client if attempts_used == 0
+                    else CachedJsonClient(base, run_dir / "cache", prompt_version)
+                )
+                result = predict_with_context(call_client, record.incident, cases)
+                row = prediction_payload(
+                    incident_id, record.base_scenario_id, record.root_cause.value, result
+                )
+                row["condition"] = condition
+                row["context_hash"] = context_hash(cases)
+                row["provenance"] = {
+                    "mode": "new_inference",
+                    "prompt_version": CONTROLLED_PROMPT_VERSION,
+                    "attempt_number": attempts_used + 1,
+                }
+                current = row
+                completed_by_id[incident_id] = row
+                completed = [
+                    completed_by_id[item["incident_id"]]
+                    for item in queries
+                    if item["incident_id"] in completed_by_id
+                ]
+                write_json(path, completed)
+                if call_client is not client:
+                    retry_audits.extend(asdict(item) for item in call_client.audits)
+                if row.get("error") or attempts_used > 0:
+                    retry_attempts.append({"attempt_number": attempts_used + 1, **row})
+                    write_json(retry_path, retry_attempts)
+                attempts_used += 1
         results[condition] = completed
 
-    audit = validate_results(results, len(queries), strict=args.strict)
     for condition in REUSED:
         write_json(run_dir / f"{condition}.json", results[condition])
+    audit = validate_results(results, len(queries), strict=args.strict)
     manifest = {
         "artifact_version": "controlled-rag-run-v1",
         "created_at": datetime.now(timezone.utc).isoformat(),
@@ -154,7 +203,10 @@ def main() -> None:
         "execution": {"num_ctx": args.num_ctx, "num_predict": args.num_predict, "seed": args.seed},
     }
     write_json(run_dir / "manifest.json", manifest)
-    write_json(run_dir / "audits.json", [asdict(item) for item in client.audits])
+    write_json(
+        run_dir / "audits.json",
+        [asdict(item) for item in client.audits] + retry_audits,
+    )
     write_json(run_dir / "validation.json", audit)
     print(json.dumps(audit, indent=2))
 
