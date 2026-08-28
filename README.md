@@ -18,6 +18,10 @@ incidents.
 - Estimated information gain and cost-adjusted expected information gain
 - Provider-neutral instruction-only and RAG LLM classifiers and action policies
 - Local Ollama adapter with JSON validation, prompt versioning, caching, and audits
+- Paired RAG help/harm and retrieval-versus-utilization failure analysis
+- Leakage-controlled retrieval experiments with Gold, hard, mixed, and random contexts
+- Four-fold cross-fitted confidence, retrieval-quality, and learned Selective RAG gates
+- Scenario-level bootstrap intervals, paired tests, and generated Markdown/LaTeX/SVG reports
 - Reproducible experiment manifests, predictions, metrics, robustness tables,
   diagnostic traces, confusion matrices, and SVG probability traces
 
@@ -29,7 +33,7 @@ Sentence-transformer retrieval remains an optional adapter.
 Run the tests:
 
 ```bash
-python3 -m unittest discover -s tests -v
+pytest -q
 ```
 
 Regenerate the dataset:
@@ -64,7 +68,9 @@ python3 scripts/build_experiment_report.py output/experiments/YOUR_RUN_ID
 The current validated HTML report is at
 `output/reports/offline-validation/report.html`.
 
-## Latest validated result
+## Validated results
+
+### Original offline prototype
 
 Run `20260814T170401Z_fd72c8094b` is ready to share with caveats. Manual rules
 reach 0.590 mean macro F1, while TF-IDF/logistic regression reaches 0.583 with
@@ -75,6 +81,46 @@ to EIG at the same 0.719 accuracy, but it does not beat cheapest-first overall.
 The independent validator recomputed 1,040 saved-result and artifact checks with
 zero failures. These are synthetic results from 32 independent causal scenarios;
 the 384 generated variants are correlated.
+
+### Selective RAG research expansion
+
+The completed A0-A6 expansion studies when retrieved evidence helps or harms an LLM
+diagnostician and whether a gate can invoke RAG only when its expected value exceeds
+its distraction and inference cost.
+
+Controlled experiments on the 32 clean held-out scenarios show that Qwen 2B is much
+more vulnerable to distracting context than Qwen 9B. Gold-only context raises 2B
+accuracy from 0.438 to 0.688, while Gold mixed with a hard distractor lowers it to
+0.281. Qwen 9B reaches 0.906 with Gold-only context and remains at 0.719 with hard
+distractors alone.
+
+On the full 384-incident paired evaluation, grouped four-fold Selective RAG produces:
+
+| Model and policy | Accuracy | Macro F1 | RAG invocation | Harmed switches | Estimated sequential latency |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen 2B, Always RAG | 0.411 | 0.405 | 1.000 | 45 | 2.066s |
+| Qwen 2B, Confidence gate | 0.456 | 0.426 | 0.284 | 3 | 1.328s |
+| Qwen 9B, Always RAG | 0.792 | 0.792 | 1.000 | 14 | 4.050s |
+| Qwen 9B, Learned gate | 0.794 | 0.796 | 0.344 | 6 | 2.703s |
+
+Scenario bootstrap supports the 2B Confidence gate over Never RAG (+0.055, 95% CI
+[+0.016, +0.107]) and the 9B Learned gate over Never RAG (+0.117, 95% CI
+[+0.029, +0.219]). The 9B Learned-versus-Always difference is not statistically
+resolved (+0.003, 95% CI [-0.021, +0.023]); the defensible result is preservation of
+Always-RAG accuracy with fewer retrieval calls, harmful switches, and lower latency.
+
+Regenerate the committed expansion analyses without new LLM calls:
+
+```bash
+python3 scripts/analyze_controlled_rag.py
+python3 scripts/run_selective_rag.py
+python3 scripts/run_a6_statistics.py
+```
+
+See the [A4 controlled results](docs/a4-controlled-results.md),
+[A5 Selective RAG results](docs/a5-selective-rag-results.md), and
+[A6 statistical analysis](docs/a6-statistical-results.md). The complete research
+protocol and execution record are in [docs/research-expansion-plan.md](docs/research-expansion-plan.md).
 
 To run the actual sentence-embedding baseline, install `sentence-transformers`
 in your environment and execute:
@@ -178,6 +224,10 @@ trusted retrieval context after the retriever has been fit on training scenarios
 | `src/simulator.py` | Budget-aware diagnostic episodes |
 | `src/policies.py` | Random, fixed, cheapest, rules, EIG, and EIG/cost |
 | `src/llm.py` | Validated instruction, RAG, and LLM action adapters |
+| `src/controlled_retrieval.py` | Deterministic controlled-context construction and audit |
+| `src/controlled_analysis.py` | Failure-aware controlled RAG comparison |
+| `src/selective_rag.py` | Grouped cross-fitted Selective RAG gates and evaluation |
+| `src/statistical_analysis.py` | Scenario bootstrap, fold summaries, and paired tests |
 | `src/experiments.py` | Reproducible evaluation and artifact orchestration |
 | `src/experiment_validation.py` | Independent recomputation and artifact validation |
 | `src/quality.py` | Dataset grain, balance, duplicate, and leakage audits |
@@ -189,6 +239,11 @@ trusted retrieval context after the retriever has been fit on training scenarios
 - [Dataset card](docs/dataset.md)
 - [Experiment guide](docs/experiments.md)
 - [Qwen 3.5 2B four-fold LLM/RAG analysis](docs/llm-four-fold-analysis.md)
+- [Research expansion protocol](docs/research-protocol.md)
+- [Research expansion execution plan](docs/research-expansion-plan.md)
+- [Controlled retrieval results](docs/a4-controlled-results.md)
+- [Selective RAG results](docs/a5-selective-rag-results.md)
+- [Scenario-aware statistical results](docs/a6-statistical-results.md)
 - [Development plan](docs/development-plan.md)
 - [Updated project status report](docs/project-status-report.md)
 - [Presentation outline](docs/presentation-outline.md)
