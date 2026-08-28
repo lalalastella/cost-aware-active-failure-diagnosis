@@ -1,0 +1,788 @@
+{
+  "manifest": {
+    "blocks": [
+      {
+        "body": "# Cost-Aware Active Failure Diagnosis \u2014 Offline Validation Report",
+        "id": "title",
+        "type": "markdown"
+      },
+      {
+        "body": "## Rules narrowly lead; calibrated evidence updates improve active diagnosis\n\nManual rules produced the strongest mean macro F1 (0.590), while TF-IDF/logistic regression reached 0.583 with lower fold variation. The validation-calibrated Bayesian updater gives positive mean entropy reduction for every active policy. Rule Based, Cheapest First, Fixed Order reach 0.906 final accuracy, while Rule Based has the lowest cost among them at 3.25. These synthetic results support the updater correction, not a universal deployed-policy ranking.",
+        "id": "summary",
+        "type": "markdown"
+      },
+      {
+        "cardIds": [
+          "best_f1",
+          "retrieval_mrr",
+          "eig_reduction",
+          "scenario_count"
+        ],
+        "id": "headline_metrics",
+        "type": "metric-strip"
+      },
+      {
+        "body": "## Rules and TF-IDF are statistically close at this scenario count\n\nRules lead mean macro F1 by only 0.007, while their fold standard deviation is substantially larger. TF-IDF also achieves 0.893 top-three recall, making it the more stable probabilistic baseline for active diagnosis. The four-fold spread should be emphasized because each label has only four independent scenarios.",
+        "id": "classification_finding",
+        "sourceId": "offline_classification",
+        "type": "markdown"
+      },
+      {
+        "chartId": "classifier_f1",
+        "id": "classifier_chart_block",
+        "layout": "full",
+        "type": "chart"
+      },
+      {
+        "id": "classifier_table_block",
+        "layout": "full",
+        "tableId": "classifier_table",
+        "type": "table"
+      },
+      {
+        "body": "## B0 corrects the sequential belief update\n\nThe legacy text updater diluted initial TF-IDF evidence and evaluated multi-observation states outside its training distribution. The calibrated Bayesian outcome updater makes average entropy reduction positive for all six policies. Rule Based, Cheapest First, Fixed Order reach 0.906 final accuracy; Rule Based has the lowest cost among those tied policies at 3.25. Paired accuracy gains are statistically resolved for some, not all, policies.",
+        "id": "active_finding",
+        "sourceId": "offline_active",
+        "type": "markdown"
+      },
+      {
+        "chartId": "policy_cost",
+        "id": "policy_chart_block",
+        "layout": "full",
+        "type": "chart"
+      },
+      {
+        "id": "policy_table_block",
+        "layout": "full",
+        "tableId": "policy_table",
+        "type": "table"
+      },
+      {
+        "body": "## Multiple missing fields and combined stress are the clearest robustness failures\n\nTF-IDF macro F1 falls to 0.505 for multiple missing fields and 0.521 under combined stress, versus 0.604 on clean incidents. Numeric jitter does not degrade the model, while paraphrase conditions reduce performance, indicating greater sensitivity to wording and evidence removal than to small numeric changes.",
+        "id": "robustness_finding",
+        "sourceId": "offline_robustness",
+        "type": "markdown"
+      },
+      {
+        "chartId": "robustness_f1",
+        "id": "robustness_chart_block",
+        "layout": "full",
+        "type": "chart"
+      },
+      {
+        "id": "ablation_table_block",
+        "layout": "full",
+        "tableId": "ablation_table",
+        "type": "table"
+      },
+      {
+        "body": "## Scope and metric definitions\n\nThe source has 384 generated rows but only 32 independent causal scenarios. Every outer fold tests one scenario from each of the eight labels; generated variants never cross folds. Macro F1 averages eight label-level F1 scores. Scenario accuracy averages probabilities over a scenario's twelve variants before classification. Retrieval relevance means same root-cause label, not human-judged incident similarity.",
+        "id": "scope",
+        "sourceId": "offline_headline",
+        "type": "markdown"
+      },
+      {
+        "body": "## Leakage-safe methodology and validation\n\nPublic evidence, labels, and simulator outcomes are stored separately. Feature builders omit identifiers. All ten actions are uniformly available, and outcomes remain hidden until execution. The independent validator completed 1040 checks with 0 discrepancies, including metric recomputation, retrieval train-only checks, trace cost reconciliation, budget recomputation, confusion matrices, and SVG parsing.",
+        "id": "methodology",
+        "type": "markdown"
+      },
+      {
+        "body": "## Limitations and uncertainty\n\n- Synthetic language and deterministic outcomes are easier than production incidents.\n- Four independent scenarios per label produce wide fold uncertainty.\n- Retrieval relevance by label may overstate practical similarity.\n- The dependency-free nearest-neighbor result is TF-IDF based; the sentence-transformer run remains pending.\n- Automated C1-A judgments are not a substitute for human relevance labels.\n- The calibrated updater assumes stationary train-derived action-outcome likelihoods; real observations may be noisy or contradictory.",
+        "id": "limitations",
+        "type": "markdown"
+      },
+      {
+        "body": "## Recommended next steps\n\n1. Compare rule-based, LLM-only, RAG-LLM, and hybrid action selection on the frozen B0 state.\n2. Add more independent scenarios before making strong per-label or policy-ranking claims.\n3. Optionally calibrate C1-A on a small independently labeled human subset.\n4. Prioritize human-authored paraphrases and noisy/inconclusive action outcomes in the next dataset version.",
+        "id": "next_steps",
+        "type": "markdown"
+      },
+      {
+        "body": "## Further questions\n\n- Does RAG improve ambiguous cases after controlling for retrieved-label copying?\n- Does EIG-per-cost remain competitive when observations can be inconclusive?\n- Which confusion pairs persist after adding independent scenarios and human-authored wording?",
+        "id": "questions",
+        "type": "markdown"
+      }
+    ],
+    "cards": [
+      {
+        "dataset": "headline",
+        "description": "Strongest mean eight-label macro F1 across four held-out scenario folds.",
+        "id": "best_f1",
+        "metrics": [
+          {
+            "field": "best_macro_f1",
+            "format": "number",
+            "label": "Best offline macro F1"
+          }
+        ],
+        "sourceId": "offline_headline"
+      },
+      {
+        "dataset": "headline",
+        "description": "Mean reciprocal rank for the first same-label training scenario.",
+        "id": "retrieval_mrr",
+        "metrics": [
+          {
+            "field": "retrieval_mrr",
+            "format": "number",
+            "label": "Retrieval MRR"
+          }
+        ],
+        "sourceId": "offline_headline"
+      },
+      {
+        "dataset": "headline",
+        "description": "Relative diagnostic-cost reduction of EIG-per-cost versus cost-agnostic EIG; accuracy is reported separately.",
+        "id": "eig_reduction",
+        "metrics": [
+          {
+            "field": "eig_cost_reduction",
+            "format": "percent",
+            "label": "EIG pair cost reduction"
+          }
+        ],
+        "sourceId": "offline_headline"
+      },
+      {
+        "dataset": "headline",
+        "description": "Independent manually authored causal scenario groups.",
+        "id": "scenario_count",
+        "metrics": [
+          {
+            "field": "scenario_count",
+            "format": "number",
+            "label": "Independent scenarios"
+          }
+        ],
+        "sourceId": "offline_headline"
+      }
+    ],
+    "charts": [
+      {
+        "dataset": "classification",
+        "encodings": {
+          "x": {
+            "field": "model",
+            "label": "Classifier",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "macro_f1",
+            "format": "number",
+            "label": "Macro F1",
+            "type": "quantitative"
+          }
+        },
+        "id": "classifier_f1",
+        "intent": "comparison",
+        "layout": "full",
+        "question": "Which offline baseline generalizes best to unseen causal scenarios?",
+        "rationale": "Horizontal bars support direct comparison across four model names.",
+        "sourceId": "offline_classification",
+        "subtitle": "Four-fold mean; one held-out scenario per root-cause label in every fold",
+        "surface": {
+          "surface": "export",
+          "viewMode": "both"
+        },
+        "title": "Offline classifier macro F1",
+        "type": "horizontalBar",
+        "valueFormat": "number",
+        "xAxisTitle": "Macro F1",
+        "yAxisTitle": "Classifier"
+      },
+      {
+        "dataset": "active",
+        "encodings": {
+          "x": {
+            "field": "policy",
+            "label": "Policy",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "average_cost",
+            "format": "number",
+            "label": "Average cost",
+            "type": "quantitative"
+          }
+        },
+        "id": "policy_cost",
+        "intent": "comparison",
+        "layout": "full",
+        "question": "How much diagnostic cost does each action policy accumulate?",
+        "rationale": "Sorted horizontal bars make six policy costs easy to compare.",
+        "sourceId": "offline_active",
+        "subtitle": "Normalized cost units under a shared four-action and eight-cost budget",
+        "surface": {
+          "surface": "export",
+          "viewMode": "both"
+        },
+        "title": "Average diagnostic cost by policy",
+        "type": "horizontalBar",
+        "valueFormat": "number",
+        "xAxisTitle": "Average accumulated cost",
+        "yAxisTitle": "Policy"
+      },
+      {
+        "dataset": "robustness",
+        "encodings": {
+          "x": {
+            "field": "variant",
+            "label": "Robustness condition",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "macro_f1",
+            "format": "number",
+            "label": "Macro F1",
+            "type": "quantitative"
+          }
+        },
+        "id": "robustness_f1",
+        "intent": "comparison",
+        "layout": "full",
+        "question": "Which controlled evidence perturbations most affect classification?",
+        "rationale": "A ranked category comparison exposes the strongest and weakest conditions.",
+        "sourceId": "offline_robustness",
+        "subtitle": "Each condition contains 32 paired incidents, one per causal scenario",
+        "surface": {
+          "surface": "export",
+          "viewMode": "both"
+        },
+        "title": "TF-IDF macro F1 by robustness condition",
+        "type": "horizontalBar",
+        "valueFormat": "number",
+        "xAxisTitle": "Macro F1",
+        "yAxisTitle": "Robustness condition"
+      }
+    ],
+    "description": "Validated four-fold classification, retrieval, robustness, and active-diagnosis results.",
+    "generatedAt": "2026-08-28T22:08:14.399135+00:00",
+    "sources": [
+      {
+        "id": "offline_headline",
+        "label": "Headline metrics calculated from the validated experiment summary. Run 20260828T214559Z_10474df3d2",
+        "path": "output/reports/offline-validation/report-data-20260828T214559Z_10474df3d2.sqlite",
+        "query": {
+          "description": "Headline metrics calculated from the validated experiment summary.",
+          "engine": "sqlite",
+          "executed_at": "2026-08-28T22:08:14.399135+00:00",
+          "language": "sql",
+          "metric_definitions": [
+            "best_macro_f1 is the highest mean eight-label macro F1 across four folds.",
+            "retrieval_mrr is reciprocal rank of the first same-label training scenario, averaged over queries.",
+            "eig_cost_reduction is (EIG cost - cost-adjusted EIG cost) / EIG cost.",
+            "scenario_count counts independent manually authored causal scenarios."
+          ],
+          "sql": "SELECT best_macro_f1, retrieval_mrr, eig_cost_reduction, scenario_count FROM headline",
+          "tables_used": [
+            "headline"
+          ]
+        }
+      },
+      {
+        "id": "offline_classification",
+        "label": "Four-fold aggregate classification metrics by model. Run 20260828T214559Z_10474df3d2",
+        "path": "output/reports/offline-validation/report-data-20260828T214559Z_10474df3d2.sqlite",
+        "query": {
+          "description": "Four-fold aggregate classification metrics by model.",
+          "engine": "sqlite",
+          "executed_at": "2026-08-28T22:08:14.399135+00:00",
+          "language": "sql",
+          "metric_definitions": [
+            "macro_f1 is the unweighted mean of eight root-cause label F1 scores.",
+            "scenario_accuracy averages variant probabilities within each scenario before argmax classification.",
+            "All values are means across four stratified scenario-group folds unless suffixed by _std."
+          ],
+          "sql": "SELECT model, macro_f1, macro_f1_std, accuracy, scenario_accuracy, top_3_recall FROM classification ORDER BY macro_f1 DESC",
+          "tables_used": [
+            "classification"
+          ]
+        }
+      },
+      {
+        "id": "offline_active",
+        "label": "Active-diagnosis outcomes by action-selection policy. Run 20260828T214559Z_10474df3d2",
+        "path": "output/reports/offline-validation/report-data-20260828T214559Z_10474df3d2.sqlite",
+        "query": {
+          "description": "Active-diagnosis outcomes by action-selection policy.",
+          "engine": "sqlite",
+          "executed_at": "2026-08-28T22:08:14.399135+00:00",
+          "language": "sql",
+          "metric_definitions": [
+            "final_accuracy is correct final diagnosis count divided by 32 held-out clean episodes.",
+            "average_cost is accumulated normalized diagnostic action cost per episode.",
+            "corrected_after_evidence_rate is the fraction of episodes changing from an incorrect initial diagnosis to a correct final diagnosis."
+          ],
+          "sql": "SELECT policy, final_accuracy, average_actions, average_cost, corrected_after_evidence_rate FROM active ORDER BY final_accuracy DESC, average_cost ASC",
+          "tables_used": [
+            "active"
+          ]
+        }
+      },
+      {
+        "id": "offline_robustness",
+        "label": "TF-IDF performance for each controlled robustness condition. Run 20260828T214559Z_10474df3d2",
+        "path": "output/reports/offline-validation/report-data-20260828T214559Z_10474df3d2.sqlite",
+        "query": {
+          "description": "TF-IDF performance for each controlled robustness condition.",
+          "engine": "sqlite",
+          "executed_at": "2026-08-28T22:08:14.399135+00:00",
+          "language": "sql",
+          "metric_definitions": [
+            "Each variant contains one paired incident for each of 32 independent scenarios.",
+            "macro_f1 is computed across the eight root-cause labels for that variant."
+          ],
+          "sql": "SELECT variant, macro_f1, accuracy, sample_count, scenario_count FROM robustness ORDER BY macro_f1 DESC",
+          "tables_used": [
+            "robustness"
+          ]
+        }
+      },
+      {
+        "id": "offline_ablations",
+        "label": "TF-IDF feature ablation results on identical grouped folds. Run 20260828T214559Z_10474df3d2",
+        "path": "output/reports/offline-validation/report-data-20260828T214559Z_10474df3d2.sqlite",
+        "query": {
+          "description": "TF-IDF feature ablation results on identical grouped folds.",
+          "engine": "sqlite",
+          "executed_at": "2026-08-28T22:08:14.399135+00:00",
+          "language": "sql",
+          "metric_definitions": [
+            "Ablations reuse the same four grouped folds as the full TF-IDF model.",
+            "macro_f1_std is population standard deviation across folds."
+          ],
+          "sql": "SELECT ablation, macro_f1, macro_f1_std, accuracy FROM ablations ORDER BY macro_f1 DESC",
+          "tables_used": [
+            "ablations"
+          ]
+        }
+      }
+    ],
+    "surface": "report",
+    "tables": [
+      {
+        "columns": [
+          {
+            "field": "model",
+            "label": "Model",
+            "type": "text"
+          },
+          {
+            "field": "macro_f1",
+            "format": "number",
+            "label": "Macro F1"
+          },
+          {
+            "field": "macro_f1_std",
+            "format": "number",
+            "label": "F1 std"
+          },
+          {
+            "field": "accuracy",
+            "format": "number",
+            "label": "Accuracy"
+          },
+          {
+            "field": "scenario_accuracy",
+            "format": "number",
+            "label": "Scenario accuracy"
+          },
+          {
+            "field": "top_3_recall",
+            "format": "number",
+            "label": "Top-3 recall"
+          }
+        ],
+        "dataset": "classification",
+        "defaultSort": {
+          "direction": "desc",
+          "field": "macro_f1"
+        },
+        "density": "dense",
+        "id": "classifier_table",
+        "layout": "full",
+        "sourceId": "offline_classification",
+        "subtitle": "Means across four stratified scenario-group folds",
+        "title": "Classifier metrics and fold variation"
+      },
+      {
+        "columns": [
+          {
+            "field": "policy",
+            "label": "Policy",
+            "type": "text"
+          },
+          {
+            "field": "final_accuracy",
+            "format": "number",
+            "label": "Final accuracy"
+          },
+          {
+            "field": "average_actions",
+            "format": "number",
+            "label": "Actions"
+          },
+          {
+            "field": "average_cost",
+            "format": "number",
+            "label": "Cost"
+          },
+          {
+            "field": "corrected_after_evidence_rate",
+            "format": "number",
+            "label": "Corrected after evidence"
+          }
+        ],
+        "dataset": "active",
+        "defaultSort": {
+          "direction": "desc",
+          "field": "final_accuracy"
+        },
+        "density": "dense",
+        "id": "policy_table",
+        "layout": "full",
+        "sourceId": "offline_active",
+        "subtitle": "Thirty-two clean held-out episodes across four folds",
+        "title": "Policy accuracy and cost"
+      },
+      {
+        "columns": [
+          {
+            "field": "ablation",
+            "label": "Ablation",
+            "type": "text"
+          },
+          {
+            "field": "macro_f1",
+            "format": "number",
+            "label": "Macro F1"
+          },
+          {
+            "field": "macro_f1_std",
+            "format": "number",
+            "label": "F1 std"
+          },
+          {
+            "field": "accuracy",
+            "format": "number",
+            "label": "Accuracy"
+          }
+        ],
+        "dataset": "ablations",
+        "defaultSort": {
+          "direction": "desc",
+          "field": "macro_f1"
+        },
+        "density": "dense",
+        "id": "ablation_table",
+        "layout": "full",
+        "sourceId": "offline_ablations",
+        "subtitle": "Full model macro F1 is 0.583; ablations use identical grouped folds",
+        "title": "TF-IDF feature ablations"
+      }
+    ],
+    "title": "Cost-Aware Active Failure Diagnosis \u2014 Offline Validation Report",
+    "version": 1
+  },
+  "snapshot": {
+    "accessIssues": [],
+    "datasets": {
+      "ablations": [
+        {
+          "ablation": "tfidf truncated 500 chars",
+          "accuracy": 0.6276041666666666,
+          "macro_f1": 0.5897268707260029,
+          "macro_f1_std": 0.02699018872841925
+        },
+        {
+          "ablation": "tfidf text only",
+          "accuracy": 0.59375,
+          "macro_f1": 0.5483877904043992,
+          "macro_f1_std": 0.022617267892667006
+        },
+        {
+          "ablation": "tfidf structured only",
+          "accuracy": 0.4973958333333333,
+          "macro_f1": 0.454179096396168,
+          "macro_f1_std": 0.08085320351981917
+        }
+      ],
+      "active": [
+        {
+          "average_actions": 1.96875,
+          "average_cost": 3.25,
+          "corrected_after_evidence_rate": 0.6666666666666666,
+          "final_accuracy": 0.90625,
+          "policy": "rule based"
+        },
+        {
+          "average_actions": 3.1875,
+          "average_cost": 3.8125,
+          "corrected_after_evidence_rate": 0.7083333333333333,
+          "final_accuracy": 0.90625,
+          "policy": "cheapest first"
+        },
+        {
+          "average_actions": 3.25,
+          "average_cost": 3.875,
+          "corrected_after_evidence_rate": 0.7083333333333333,
+          "final_accuracy": 0.90625,
+          "policy": "fixed order"
+        },
+        {
+          "average_actions": 2.25,
+          "average_cost": 3.3125,
+          "corrected_after_evidence_rate": 0.5416666666666666,
+          "final_accuracy": 0.84375,
+          "policy": "cost adjusted expected information gain"
+        },
+        {
+          "average_actions": 2.15625,
+          "average_cost": 4.1875,
+          "corrected_after_evidence_rate": 0.41666666666666663,
+          "final_accuracy": 0.8125,
+          "policy": "expected information gain"
+        },
+        {
+          "average_actions": 3.21875,
+          "average_cost": 6.21875,
+          "corrected_after_evidence_rate": 0.375,
+          "final_accuracy": 0.78125,
+          "policy": "random"
+        }
+      ],
+      "classification": [
+        {
+          "accuracy": 0.6536458333333334,
+          "macro_f1": 0.5899302627035505,
+          "macro_f1_std": 0.1596209511354088,
+          "model": "rules",
+          "scenario_accuracy": 0.6875,
+          "top_3_recall": 0.8125
+        },
+        {
+          "accuracy": 0.6302083333333333,
+          "macro_f1": 0.5828727863577651,
+          "macro_f1_std": 0.05163253012540065,
+          "model": "tfidf logistic regression",
+          "scenario_accuracy": 0.625,
+          "top_3_recall": 0.8932291666666666
+        },
+        {
+          "accuracy": 0.5755208333333334,
+          "macro_f1": 0.531136826167519,
+          "macro_f1_std": 0.1012811845234612,
+          "model": "tfidf nearest neighbor",
+          "scenario_accuracy": 0.59375,
+          "top_3_recall": 0.890625
+        },
+        {
+          "accuracy": 0.125,
+          "macro_f1": 0.027777777777777776,
+          "macro_f1_std": 0.0,
+          "model": "majority",
+          "scenario_accuracy": 0.125,
+          "top_3_recall": 0.375
+        }
+      ],
+      "headline": [
+        {
+          "best_macro_f1": 0.5899302627035505,
+          "eig_cost_reduction": 0.208955223880597,
+          "retrieval_mrr": 0.6888020833333334,
+          "scenario_count": 32
+        }
+      ],
+      "robustness": [
+        {
+          "accuracy": 0.6875,
+          "macro_f1": 0.625,
+          "sample_count": 32,
+          "scenario_count": 32,
+          "variant": "missing service health"
+        },
+        {
+          "accuracy": 0.6875,
+          "macro_f1": 0.6197916666666666,
+          "sample_count": 32,
+          "scenario_count": 32,
+          "variant": "numeric jitter"
+        },
+        {
+          "accuracy": 0.65625,
+          "macro_f1": 0.6041666666666666,
+          "sample_count": 32,
+          "scenario_count": 32,
+          "variant": "clean"
+        },
+        {
+          "accuracy": 0.65625,
+          "macro_f1": 0.59375,
+          "sample_count": 32,
+          "scenario_count": 32,
+          "variant": "irrelevant noise"
+        },
+        {
+          "accuracy": 0.625,
+          "macro_f1": 0.5677083333333334,
+          "sample_count": 32,
+          "scenario_count": 32,
+          "variant": "missing resource usage"
+        },
+        {
+          "accuracy": 0.625,
+          "macro_f1": 0.5677083333333334,
+          "sample_count": 32,
+          "scenario_count": 32,
+          "variant": "missing stack trace"
+        },
+        {
+          "accuracy": 0.625,
+          "macro_f1": 0.5625,
+          "sample_count": 32,
+          "scenario_count": 32,
+          "variant": "paraphrase noise"
+        },
+        {
+          "accuracy": 0.625,
+          "macro_f1": 0.5520833333333334,
+          "sample_count": 32,
+          "scenario_count": 32,
+          "variant": "paraphrase"
+        },
+        {
+          "accuracy": 0.625,
+          "macro_f1": 0.546875,
+          "sample_count": 32,
+          "scenario_count": 32,
+          "variant": "missing http status"
+        },
+        {
+          "accuracy": 0.59375,
+          "macro_f1": 0.53125,
+          "sample_count": 32,
+          "scenario_count": 32,
+          "variant": "missing configuration"
+        },
+        {
+          "accuracy": 0.59375,
+          "macro_f1": 0.5208333333333334,
+          "sample_count": 32,
+          "scenario_count": 32,
+          "variant": "combined stress"
+        },
+        {
+          "accuracy": 0.5625,
+          "macro_f1": 0.5052083333333334,
+          "sample_count": 32,
+          "scenario_count": 32,
+          "variant": "multiple missing"
+        }
+      ]
+    },
+    "generatedAt": "2026-08-28T22:08:14.399913+00:00",
+    "status": "ready",
+    "version": 1
+  },
+  "sources": [
+    {
+      "id": "offline_headline",
+      "label": "Headline metrics calculated from the validated experiment summary. Run 20260828T214559Z_10474df3d2",
+      "path": "output/reports/offline-validation/report-data-20260828T214559Z_10474df3d2.sqlite",
+      "query": {
+        "description": "Headline metrics calculated from the validated experiment summary.",
+        "engine": "sqlite",
+        "executed_at": "2026-08-28T22:08:14.399135+00:00",
+        "language": "sql",
+        "metric_definitions": [
+          "best_macro_f1 is the highest mean eight-label macro F1 across four folds.",
+          "retrieval_mrr is reciprocal rank of the first same-label training scenario, averaged over queries.",
+          "eig_cost_reduction is (EIG cost - cost-adjusted EIG cost) / EIG cost.",
+          "scenario_count counts independent manually authored causal scenarios."
+        ],
+        "sql": "SELECT best_macro_f1, retrieval_mrr, eig_cost_reduction, scenario_count FROM headline",
+        "tables_used": [
+          "headline"
+        ]
+      }
+    },
+    {
+      "id": "offline_classification",
+      "label": "Four-fold aggregate classification metrics by model. Run 20260828T214559Z_10474df3d2",
+      "path": "output/reports/offline-validation/report-data-20260828T214559Z_10474df3d2.sqlite",
+      "query": {
+        "description": "Four-fold aggregate classification metrics by model.",
+        "engine": "sqlite",
+        "executed_at": "2026-08-28T22:08:14.399135+00:00",
+        "language": "sql",
+        "metric_definitions": [
+          "macro_f1 is the unweighted mean of eight root-cause label F1 scores.",
+          "scenario_accuracy averages variant probabilities within each scenario before argmax classification.",
+          "All values are means across four stratified scenario-group folds unless suffixed by _std."
+        ],
+        "sql": "SELECT model, macro_f1, macro_f1_std, accuracy, scenario_accuracy, top_3_recall FROM classification ORDER BY macro_f1 DESC",
+        "tables_used": [
+          "classification"
+        ]
+      }
+    },
+    {
+      "id": "offline_active",
+      "label": "Active-diagnosis outcomes by action-selection policy. Run 20260828T214559Z_10474df3d2",
+      "path": "output/reports/offline-validation/report-data-20260828T214559Z_10474df3d2.sqlite",
+      "query": {
+        "description": "Active-diagnosis outcomes by action-selection policy.",
+        "engine": "sqlite",
+        "executed_at": "2026-08-28T22:08:14.399135+00:00",
+        "language": "sql",
+        "metric_definitions": [
+          "final_accuracy is correct final diagnosis count divided by 32 held-out clean episodes.",
+          "average_cost is accumulated normalized diagnostic action cost per episode.",
+          "corrected_after_evidence_rate is the fraction of episodes changing from an incorrect initial diagnosis to a correct final diagnosis."
+        ],
+        "sql": "SELECT policy, final_accuracy, average_actions, average_cost, corrected_after_evidence_rate FROM active ORDER BY final_accuracy DESC, average_cost ASC",
+        "tables_used": [
+          "active"
+        ]
+      }
+    },
+    {
+      "id": "offline_robustness",
+      "label": "TF-IDF performance for each controlled robustness condition. Run 20260828T214559Z_10474df3d2",
+      "path": "output/reports/offline-validation/report-data-20260828T214559Z_10474df3d2.sqlite",
+      "query": {
+        "description": "TF-IDF performance for each controlled robustness condition.",
+        "engine": "sqlite",
+        "executed_at": "2026-08-28T22:08:14.399135+00:00",
+        "language": "sql",
+        "metric_definitions": [
+          "Each variant contains one paired incident for each of 32 independent scenarios.",
+          "macro_f1 is computed across the eight root-cause labels for that variant."
+        ],
+        "sql": "SELECT variant, macro_f1, accuracy, sample_count, scenario_count FROM robustness ORDER BY macro_f1 DESC",
+        "tables_used": [
+          "robustness"
+        ]
+      }
+    },
+    {
+      "id": "offline_ablations",
+      "label": "TF-IDF feature ablation results on identical grouped folds. Run 20260828T214559Z_10474df3d2",
+      "path": "output/reports/offline-validation/report-data-20260828T214559Z_10474df3d2.sqlite",
+      "query": {
+        "description": "TF-IDF feature ablation results on identical grouped folds.",
+        "engine": "sqlite",
+        "executed_at": "2026-08-28T22:08:14.399135+00:00",
+        "language": "sql",
+        "metric_definitions": [
+          "Ablations reuse the same four grouped folds as the full TF-IDF model.",
+          "macro_f1_std is population standard deviation across folds."
+        ],
+        "sql": "SELECT ablation, macro_f1, macro_f1_std, accuracy FROM ablations ORDER BY macro_f1 DESC",
+        "tables_used": [
+          "ablations"
+        ]
+      }
+    }
+  ],
+  "surface": "report"
+}

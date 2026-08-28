@@ -507,15 +507,15 @@ def build_story():
             "Supports RAG testing; label-based relevance remains an optimistic proxy.",
         ],
         [
-            "Best active baseline",
-            f"{active['cheapest_first']['final_accuracy']:.3f} at cost "
-            f"{active['cheapest_first']['average_cost']:.2f}",
-            "Cheapest-first is both cheaper and more accurate than measured EIG variants.",
+            "Best calibrated active result",
+            f"{active['rule_based']['final_accuracy']:.3f} at cost "
+            f"{active['rule_based']['average_cost']:.2f}",
+            "Rule-based, fixed-order, and cheapest-first tie on accuracy; rule-based has the lowest cost.",
         ],
         [
             "EIG pair cost reduction",
             f"{eig_savings:.1%}",
-            "Cost adjustment helps within the EIG pair at equal final accuracy.",
+            "Cost-adjusted EIG is both cheaper and more accurate than EIG in the B0 run.",
         ],
         [
             "9B + RAG vs. TF-IDF accuracy",

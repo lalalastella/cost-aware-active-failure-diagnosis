@@ -86,10 +86,11 @@ scenario intervals, and legacy-versus-corrected traces are documented in
 After validation succeeds, construct the canonical analytical artifact:
 
 ```bash
-python3 scripts/build_experiment_report.py output/experiments/YOUR_RUN_ID
+python3 scripts/build_experiment_report.py output/experiments/YOUR_RUN_ID \
+  --output output/reports/offline-validation/artifact-YOUR_RUN_ID.json
 ```
 
-This creates `output/reports/offline-validation/artifact.json` plus a SQLite
+This creates a run-specific JSON artifact plus a run-specific SQLite
 snapshot containing the exact executed SQL sources declared by every report
 metric, chart, and table. The script writes JSON; it intentionally rejects an
 `.html` output path so it cannot overwrite the committed portable report. The

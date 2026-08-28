@@ -163,6 +163,21 @@ def build_artifact(
         if row["policy"] == "cost adjusted expected information gain"
     )
     eig_reduction = (eig_cost - eig_cost_aware) / eig_cost
+    calibrated_active = (
+        manifest.get("config", {}).get("active_updater")
+        == "validation_calibrated_bayesian_outcome"
+    )
+    active_by_policy = {row["policy"]: row for row in active}
+    best_active_accuracy = max(row["final_accuracy"] for row in active)
+    best_active = [
+        row for row in active if row["final_accuracy"] == best_active_accuracy
+    ]
+    lowest_cost_best = min(best_active, key=lambda row: row["average_cost"])
+    def display_name(value: str) -> str:
+        return value.title().replace("Eig", "EIG")
+
+    best_names = ", ".join(display_name(row["policy"]) for row in best_active)
+    lowest_cost_best_name = display_name(lowest_cost_best["policy"])
     headline = [
         {
             "best_macro_f1": classification[0]["macro_f1"],
@@ -191,7 +206,7 @@ def build_artifact(
             "id": "eig_reduction",
             "dataset": "headline",
             "sourceId": "offline_headline",
-            "description": "Cost reduction of EIG-per-cost relative to cost-agnostic EIG at equal final accuracy.",
+            "description": "Relative diagnostic-cost reduction of EIG-per-cost versus cost-agnostic EIG; accuracy is reported separately.",
             "metrics": [{"label": "EIG pair cost reduction", "field": "eig_cost_reduction", "format": "percent"}],
         },
         {
@@ -317,20 +332,52 @@ def build_artifact(
             ],
         },
     ]
+    if calibrated_active:
+        summary_heading = "Rules narrowly lead; calibrated evidence updates improve active diagnosis"
+        active_summary = (
+            "The validation-calibrated Bayesian updater gives positive mean entropy "
+            "reduction for every active policy. "
+            f"{best_names} reach {best_active_accuracy:.3f} final accuracy, while "
+            f"{lowest_cost_best_name} has the lowest cost among them at "
+            f"{lowest_cost_best['average_cost']:.2f}. These synthetic results support "
+            "the updater correction, not a universal deployed-policy ranking."
+        )
+        active_finding = (
+            "## B0 corrects the sequential belief update\n\n"
+            "The legacy text updater diluted initial TF-IDF evidence and evaluated "
+            "multi-observation states outside its training distribution. The calibrated "
+            "Bayesian outcome updater makes average entropy reduction positive for all "
+            f"six policies. {best_names} reach {best_active_accuracy:.3f} final accuracy; "
+            f"{lowest_cost_best_name} has the lowest cost among those tied policies "
+            f"at {lowest_cost_best['average_cost']:.2f}. Paired accuracy gains are "
+            "statistically resolved for some, not all, policies."
+        )
+    else:
+        summary_heading = "Rules narrowly lead; cost awareness helps within the EIG pair"
+        active_summary = (
+            f"Cost-adjusted EIG reduces average cost by {eig_reduction:.1%} relative "
+            "to cost-agnostic EIG. These synthetic-data baselines do not establish "
+            "EIG-per-cost as the best deployed policy."
+        )
+        cheapest = active_by_policy["cheapest first"]
+        active_finding = (
+            "## Cheapest-first remains the strongest measured active baseline\n\n"
+            f"Cheapest-first reaches {cheapest['final_accuracy']:.3f} final accuracy "
+            f"at {cheapest['average_cost']:.2f} average cost. EIG-per-cost reduces the "
+            f"EIG pair's cost from {eig_cost:.2f} to {eig_cost_aware:.2f}. The action "
+            "traces support a narrow cost-efficiency claim, not an overall policy win."
+        )
+
     blocks = [
         {"id": "title", "type": "markdown", "body": "# Cost-Aware Active Failure Diagnosis — Offline Validation Report"},
         {
             "id": "summary",
             "type": "markdown",
             "body": (
-                "## Rules narrowly lead; calibrated evidence updates improve active diagnosis\n\n"
+                f"## {summary_heading}\n\n"
                 f"Manual rules produced the strongest mean macro F1 ({classification[0]['macro_f1']:.3f}), "
                 f"while TF-IDF/logistic regression reached {next(row['macro_f1'] for row in classification if row['model'] == 'tfidf logistic regression'):.3f} "
-                "with lower fold variation. The B0 Bayesian updater gives positive mean entropy "
-                "reduction for every active policy. Rule-based, fixed-order, and cheapest-first "
-                "each reach 0.906 final accuracy, while rule-based has the lowest average cost "
-                "at 3.25. These synthetic results support the updater correction, not a universal "
-                "deployed-policy ranking."
+                f"with lower fold variation. {active_summary}"
             ),
         },
         {"id": "headline_metrics", "type": "metric-strip", "cardIds": ["best_f1", "retrieval_mrr", "eig_reduction", "scenario_count"]},
@@ -351,14 +398,7 @@ def build_artifact(
             "id": "active_finding",
             "type": "markdown",
             "sourceId": "offline_active",
-            "body": (
-                "## B0 corrects the sequential belief update\n\n"
-                "The legacy text updater diluted initial TF-IDF evidence and evaluated multi-observation "
-                "states outside its training distribution. The calibrated Bayesian outcome updater "
-                "makes average entropy reduction positive for all six policies. Rule-based reaches "
-                "0.906 final accuracy at 3.25 average cost; fixed-order and cheapest-first also reach "
-                "0.906. Paired accuracy gains are statistically resolved for some, not all, policies."
-            ),
+            "body": active_finding,
         },
         {"id": "policy_chart_block", "type": "chart", "chartId": "policy_cost", "layout": "full"},
         {"id": "policy_table_block", "type": "table", "tableId": "policy_table", "layout": "full"},
@@ -554,17 +594,18 @@ def main() -> None:
             "--output is a JSON artifact path, not an HTML renderer target; "
             "refusing to overwrite a portable HTML report"
         )
-    args.output.parent.mkdir(parents=True, exist_ok=True)
+    output_path = args.output.resolve()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     run_manifest = json.loads((args.run / "manifest.json").read_text())
-    database_file = args.output.parent / f"report-data-{run_manifest['run_id']}.sqlite"
+    database_file = output_path.parent / f"report-data-{run_manifest['run_id']}.sqlite"
     try:
         database_source_path = database_file.relative_to(ROOT).as_posix()
     except ValueError:
         database_source_path = str(database_file.resolve())
     artifact = build_artifact(args.run, args.quality, database_source_path)
     write_report_database(database_file, artifact["snapshot"]["datasets"])
-    args.output.write_text(json.dumps(artifact, indent=2, sort_keys=True) + "\n")
-    print(args.output)
+    output_path.write_text(json.dumps(artifact, indent=2, sort_keys=True) + "\n")
+    print(output_path)
 
 
 if __name__ == "__main__":

@@ -63,7 +63,8 @@ Build the canonical JSON report artifact and its reproducible SQLite source snap
 Do not use the committed portable HTML report as the `--output` target:
 
 ```bash
-python3 scripts/build_experiment_report.py output/experiments/YOUR_RUN_ID
+python3 scripts/build_experiment_report.py output/experiments/YOUR_RUN_ID \
+  --output output/reports/offline-validation/artifact-YOUR_RUN_ID.json
 ```
 
 The original validated portable HTML report, including its three charts, tables,
