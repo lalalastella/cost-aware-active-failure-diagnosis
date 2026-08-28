@@ -488,8 +488,9 @@ def build_story():
             "completed four folds with and without training-only RAG. Qwen 9B + RAG "
             "is the strongest Always-RAG diagnostic method. The completed A0-A6 "
             "expansion adds controlled retrieval, grouped cross-fitted Selective RAG, "
-            "and scenario-aware uncertainty estimates. No LLM training or fine-tuning "
-            "is required."
+            "and scenario-aware uncertainty estimates. C1-A adds a blinded automated "
+            "relevance audit over 132 unique retrieval pairs. No LLM training or "
+            "fine-tuning is required."
         ),
     ]
 
@@ -608,12 +609,13 @@ def build_story():
         ["4", "Active diagnosis, LLM, and RAG paths", "Complete", "Six policies and verified local LLM/RAG adapters"],
         ["5", "Final experiments and communication", "Complete", "Offline and full 2B/9B results validated; presentation assets ready"],
         ["A0-A6", "Controlled retrieval, Selective RAG, statistics", "Complete", "Grouped gates, bootstrap intervals, tables, and figures"],
+        ["C1-A", "Automated retrieval-relevance audit", "Complete", "132 blind pairs, two judges, agreement, and adjudication"],
     ]
     validation_data = [
         ["Validation measure", "Result"],
         ["Independent causal scenarios", str(quality["scenario_count"])],
         ["Generated incident rows", str(quality["incident_count"])],
-        ["Automated tests", "60 / 60 passing"],
+        ["Automated tests", "62 / 62 passing"],
         ["Dataset-quality checks", f"{sum(quality['checks'].values())} / {len(quality['checks'])} passing"],
         ["Duplicate incident IDs / feature rows", "0 / 0"],
         ["Independent experiment checks", f"{checks:,}"],
@@ -633,7 +635,7 @@ def build_story():
         ),
         P("3.2 Remaining research targets", "h2"),
         bullet("B0: audit and calibrate the active posterior updater and its negative mean entropy reduction."),
-        bullet("C1: complete a two-reviewer audit of the same-label retrieval-relevance proxy."),
+        bullet("Optionally calibrate C1-A with a small two-reviewer human subset."),
         bullet("Add independently authored scenarios or external evaluation before stronger generalization claims."),
         bullet("Optionally compare sentence-transformer retrieval after the core Selective RAG contribution."),
         PageBreak(),
@@ -844,8 +846,33 @@ def build_story():
             "claim is accuracy preservation with fewer calls, harmful switches, and lower "
             "latency - not significantly higher 9B accuracy."
         ),
-        PageBreak(),
-        P("6.4 Limitations and uncertainty", "h2"),
+        P("6.4 Automated retrieval-relevance audit", "h2"),
+        P(
+            "C1-A covers all 132 unique pairs appearing in Natural Top-3, Gold-only, "
+            "and hard-only contexts for the 32 clean scenarios. Two isolated LLM judges "
+            "use different rubrics and sample orders without access to true labels, "
+            "similarity, selection reason, model outcomes, or each other's outputs. Raw "
+            "agreement is 0.780 and quadratic weighted Cohen's kappa is 0.832; a third "
+            "isolated pass resolves 29 disagreements."
+        ),
+        table(
+            [
+                ["Condition", "Pairs", "Useful rate", "Misleading rate"],
+                ["Gold-only", "64", "1.000", "0.000"],
+                ["Natural Top-3", "96", "0.438", "0.229"],
+                ["Hard-only", "64", "0.000", "0.375"],
+            ],
+            [2.2 * inch, 0.8 * inch, 1.1 * inch, 1.25 * inch],
+        ),
+        Spacer(1, 7),
+        P(
+            "The 9B learned gate invokes RAG on 0.071 of clean queries containing a "
+            "judged misleading Natural Top-3 example versus 0.444 when no example is "
+            "judged misleading. This is post-hoc descriptive alignment: the gate was not "
+            "trained on C1-A labels. C1-A is an automated diagnostic audit, not a human "
+            "relevance study."
+        ),
+        P("6.5 Limitations and uncertainty", "h2"),
         bullet("Only 32 causal scenarios are independent; four scenarios per label produce wide fold uncertainty."),
         bullet("Synthetic language and deterministic outcomes are easier than production incidents."),
         bullet("Label-based retrieval relevance may overstate practical incident similarity."),
@@ -854,10 +881,11 @@ def build_story():
             "scenarios still favor TF-IDF; sentence-transformer results remain unmeasured."
         ),
         bullet("Active results may change after calibration or with ambiguous observations."),
+        PageBreak(),
         P("7. Recommended Next Steps and Further Questions", "h1"),
         P("7.1 Recommended next steps", "h2"),
         bullet("Audit and calibrate the active updater before integrating LLM action selection."),
-        bullet("Run a two-reviewer human relevance audit for the same-label Gold proxy."),
+        bullet("Optionally calibrate C1-A with a small independently labeled human subset."),
         bullet("Add more independent scenarios or an external evaluation set before strong generalization claims."),
         bullet("Keep recording model, prompt, parse failures, latency, and cache status."),
         P("7.2 Further questions", "h2"),
@@ -912,7 +940,7 @@ def build_story():
             f"HTML report; full LLM sessions {two_b_full['run'].name} and "
             f"{nine_b_full['run'].name}; the cross-model comparison report; and the "
             "controlled-retrieval, Selective RAG, and scenario-bootstrap artifacts under "
-            "output/research/.",
+            "output/research/, including the C1-A blind judgments and adjudication.",
             "small",
         ),
     ]

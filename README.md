@@ -109,17 +109,26 @@ Scenario bootstrap supports the 2B Confidence gate over Never RAG (+0.055, 95% C
 resolved (+0.003, 95% CI [-0.021, +0.023]); the defensible result is preservation of
 Always-RAG accuracy with fewer retrieval calls, harmful switches, and lower latency.
 
-Regenerate the committed expansion analyses without new LLM calls:
+C1-A adds a blinded automated relevance audit over all 132 unique Natural Top-3,
+Gold-only, and hard-only query-demonstration pairs from the 32 clean scenarios. Two
+isolated LLM judges reach 0.780 raw agreement and 0.832 quadratic weighted kappa
+before adjudication. The same-label Gold proxy is judged useful for 64/64 pairs;
+Natural Top-3 is only 43.8% useful and 22.9% potentially misleading. These are
+automated diagnostic judgments, not human relevance labels.
+
+Regenerate the committed expansion analyses without new diagnostic LLM calls:
 
 ```bash
 python3 scripts/analyze_controlled_rag.py
 python3 scripts/run_selective_rag.py
 python3 scripts/run_a6_statistics.py
+python3 scripts/run_c1a_relevance_audit.py analyze
 ```
 
 See the [A4 controlled results](docs/a4-controlled-results.md),
 [A5 Selective RAG results](docs/a5-selective-rag-results.md), and
-[A6 statistical analysis](docs/a6-statistical-results.md). The complete research
+[A6 statistical analysis](docs/a6-statistical-results.md), and
+[C1-A relevance audit](output/research/phase-5-relevance-audit/report.md). The complete research
 protocol and execution record are in [docs/research-expansion-plan.md](docs/research-expansion-plan.md).
 
 To run the actual sentence-embedding baseline, install `sentence-transformers`
@@ -244,6 +253,8 @@ trusted retrieval context after the retriever has been fit on training scenarios
 - [Controlled retrieval results](docs/a4-controlled-results.md)
 - [Selective RAG results](docs/a5-selective-rag-results.md)
 - [Scenario-aware statistical results](docs/a6-statistical-results.md)
+- [C1-A automated relevance-audit protocol](docs/c1a-automated-relevance-audit.md)
+- [C1-A judge prompt record](docs/c1a-judge-prompts.md)
 - [Development plan](docs/development-plan.md)
 - [Updated project status report](docs/project-status-report.md)
 - [Presentation outline](docs/presentation-outline.md)

@@ -59,6 +59,13 @@ seconds to 2.703 seconds. Scenario bootstrap does not support describing the 0.0
 accuracy difference as an improvement; the supported claim is accuracy preservation
 with lower retrieval use, harm, and latency.
 
+C1-A subsequently audits retrieval relevance without exposing hidden labels or model
+outcomes to the judges. Across 132 unique pairs, two isolated LLM judges achieve
+0.780 raw agreement and 0.832 quadratic weighted Cohen's kappa; a third pass resolves
+29 disagreements. The same-label Gold proxy is judged useful for 64/64 pairs, while
+Natural Top-3 is 43.8% useful and 22.9% potentially misleading. This is explicitly an
+automated diagnostic audit, not a human relevance study.
+
 ## 2. Approach/Algorithm
 
 ### 2.1 Incident environment and taxonomy
@@ -179,11 +186,12 @@ classifier. TF-IDF remains the efficient live-demo baseline for an 8 GB Mac; the
 | Week 4 | Implement active diagnosis, LLM, and RAG paths | Complete | Six offline policies plus verified local LLM/RAG adapters |
 | Week 5 | Validate results, finish model runs, report, demo, presentation | Complete | Offline and full 2B/9B results validated; presentation assets generated |
 | Expansion A0-A6 | Analyze RAG reliability, control context, implement Selective RAG, add statistics | Complete | Controlled results, grouped gates, bootstrap intervals, reports, tables, and figures |
+| Expansion C1-A | Audit retrieval relevance with isolated automated judges | Complete | 132 blind pairs, two judges, adjudication, agreement, and Help/Harm analysis |
 
-The current automated test suite contains 60 tests across classifiers, dataset,
+The current automated test suite contains 62 tests across classifiers, dataset,
 features, generation, LLM contracts, models, policies, quality, retrieval,
 scenarios, simulation, LLM sessions, controlled retrieval, selective gates, and
-scenario-aware statistics. All 60 pass. The independent
+scenario-aware statistics, and relevance-audit contracts. All 62 pass. The independent
 experiment validator recomputed 1,040 classification, retrieval, robustness, ablation, active-policy,
 budget, confusion-matrix, trace, and SVG checks with zero failures.
 
@@ -191,7 +199,7 @@ budget, confusion-matrix, trace, and SVG checks with zero failures.
 
 1. Audit and calibrate the active posterior updater, whose measured mean entropy
    reduction remains negative.
-2. Complete a two-reviewer human relevance audit for the same-label retrieval proxy.
+2. Optionally calibrate C1-A with a small two-reviewer human subset.
 3. Add independently authored scenarios or an external evaluation set to test
    generalization beyond the 32 synthetic causal scenarios.
 4. Optionally compare sentence-transformer retrieval after the core Selective RAG
@@ -231,7 +239,7 @@ parse failures and unsupported explanations instead of silently discarding them.
 | Root-cause labels | 8 |
 | Incidents / scenarios per label | 48 / 4 |
 | Paired variant conditions | 12 |
-| Automated tests passing | 60 / 60 |
+| Automated tests passing | 62 / 62 |
 | Dataset audit checks passing | 8 / 8 |
 | Duplicate incident IDs | 0 |
 | Duplicate feature rows | 0 |
@@ -372,7 +380,29 @@ Scenario bootstrap supports the 2B Confidence gate over Never RAG (+0.055, 95% C
 95% CI [-0.021, +0.023]). Selective RAG therefore supports an accuracy-cost and
 reliability result, not a claim of significantly higher 9B accuracy.
 
-### 4.8 Further questions
+### 4.8 Automated retrieval-relevance audit
+
+C1-A covers all 132 unique pairs appearing in Natural Top-3, Gold-only, and hard-only
+contexts for the 32 clean scenarios. The two judges use different rubrics and sample
+orders and cannot inspect true query labels, similarity, selection reason, model
+predictions, or Help/Harm outcomes.
+
+| Audit result | Value |
+| --- | ---: |
+| Raw judge agreement | 0.780 |
+| Quadratic weighted Cohen's kappa | 0.832 |
+| Adjudicated disagreements | 29 |
+| Gold-proxy useful rate | 1.000 (64/64) |
+| Natural Top-3 useful rate | 0.438 |
+| Natural Top-3 potentially misleading rate | 0.229 |
+| Hard-only potentially misleading rate | 0.375 |
+
+The 9B learned gate invokes RAG on 0.071 of clean queries whose Natural Top-3
+contains a judged misleading example, versus 0.444 when no retrieved example is
+judged misleading. The gate was not trained on C1-A labels, so this is a post-hoc
+descriptive alignment rather than evidence that it learned semantic relevance.
+
+### 4.9 Further questions
 
 - Which scenario and perturbation groups explain the seven cases where TF-IDF wins
   at scenario level?

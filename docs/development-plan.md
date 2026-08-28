@@ -6,7 +6,7 @@
 | --- | --- |
 | Team | Bingxi Jiang and Stella Jiang |
 | Duration | Five project weeks |
-| Current phase | Core five-week plan and A0-A6 Selective RAG expansion complete; B0 and C1 remain future research |
+| Current phase | Core plan, A0-A6, and C1-A automated relevance audit complete; B0 is next |
 | Source of truth | [prd.md](prd.md), [spec.md](spec.md), and [dataset.md](dataset.md) |
 
 Post-project research expansion is tracked separately in
@@ -291,7 +291,7 @@ expansion rather than an unfinished core deliverable:
 
 1. B0: audit and calibrate the active posterior updater, including the negative
    average entropy-reduction behavior.
-2. C1: complete a two-reviewer audit of the same-label retrieval-relevance proxy.
+2. Optionally calibrate C1-A on a small independently labeled human subset.
 3. Add independently authored scenarios or an external evaluation set before making
    stronger generalization claims.
 4. Optionally compare sentence-transformer retrieval after the core Selective RAG

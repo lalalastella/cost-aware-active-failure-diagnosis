@@ -115,12 +115,14 @@ harm, and latency—not statistically higher accuracy.
 
 - Synthetic benchmark with only 32 independent scenarios.
 - Same-label Gold is a proxy, not human semantic relevance.
+- C1-A is an automated dual-LLM audit, not a substitute for human judgment; it finds
+  Natural Top-3 only 43.8% useful and 22.9% potentially misleading.
 - Latency is reconstructed from saved calls and depends on hardware.
 - Oracle is unattainable and shown only as an upper bound.
 - The active updater still has negative mean entropy reduction and needs B0 audit.
-- External generalization and a two-reviewer relevance audit remain future work.
+- External generalization and optional human calibration remain future work.
 
-**Say:** Sixty automated tests and artifact validation establish internal
+**Say:** Sixty-two automated tests and artifact validation establish internal
 reproducibility, not production generalization.
 
 ## Slide 10 - Conclusion
@@ -129,7 +131,7 @@ reproducibility, not production generalization.
 > evidence, while a leakage-controlled Selective RAG policy can preserve diagnostic
 > performance and reduce harmful retrieval, model calls, and latency.
 
-Next steps: B0 active-updater audit, C1 two-reviewer relevance audit, and more
+Next steps: B0 active-updater audit, optional human calibration of C1-A, and more
 independent scenarios or external evaluation.
 
 ## Optional demonstration
