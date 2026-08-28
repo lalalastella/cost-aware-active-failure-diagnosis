@@ -865,19 +865,43 @@ def build_story():
         bullet("Does EIG-per-cost remain competitive when outcomes can be inconclusive?"),
         bullet("Which confusion pairs persist after adding independent scenarios?"),
         bullet("Can informative evidence reduce predictive entropy after calibration?"),
-        P("8. Resources Used", "h1"),
+        PageBreak(),
+        P("8. Resources Used and Research Background", "h1"),
+        P("8.1 Implementation and experiment infrastructure", "h2"),
         P(
-            "The implementation targets Python 3.10 or later. The offline experimental "
-            "runtime uses the Python standard library for data contracts, persistence, "
-            "deterministic generation, text processing, optimization, simulation, and "
-            "metrics. Pytest supports development tests; ReportLab builds this PDF. Git "
-            "and GitHub provide version control and reproducible history."
+            "Python 3.10 or later and the Python standard library implement data contracts, "
+            "deterministic generation, native TF-IDF models, retrieval, simulation, "
+            "policies, metrics, persistence, and experiment orchestration. Pytest runs the "
+            "60 automated tests; ReportLab generates this PDF; Git and GitHub preserve "
+            "version history and collaboration."
         ),
         P(
-            "Optional adapters support sentence-transformers and local Ollama instruction "
-            "models. The organized four-fold 2B and 9B artifacts supplement, rather than "
-            "replace, the validated offline result. OpenAI Codex "
-            "assisted with basic components, tests, validation, and report generation. The "
+            "Ollama provides local inference for the frozen qwen3.5:2b and qwen3.5:9b "
+            "model tags. Neither model is trained or fine-tuned. Saved artifacts record "
+            "model and prompt identifiers, settings, latency, cache state, and errors. "
+            "Sentence-transformers remains optional and has no formal measured result."
+        ),
+        P(
+            "Official documentation: Python (docs.python.org/3/); pytest "
+            "(docs.pytest.org); ReportLab User Guide (reportlab.com/docs/); Ollama Qwen3.5 "
+            "registry (ollama.com/library/qwen3.5/tags); and Qwen3.5 "
+            "(github.com/QwenLM/Qwen3.5).",
+            "small",
+        ),
+        P("8.2 Research background", "h2"),
+        P(
+            "These works provide conceptual background; the project does not claim to "
+            "reproduce their models or datasets."
+        ),
+        bullet("Lewis et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS 33, 2020."),
+        bullet("Heckerman, Breese, and Rommelse. Decision-Theoretic Troubleshooting. Communications of the ACM 38(3):49-57, 1995."),
+        bullet("Geifman and El-Yaniv. Selective Classification for Deep Neural Networks. NeurIPS 30, 2017."),
+        bullet("Shi et al. Large Language Models Can Be Easily Distracted by Irrelevant Context. ICML, PMLR 202:31210-31227, 2023."),
+        bullet("Yoran et al. Making Retrieval-Augmented Language Models Robust to Irrelevant Context. arXiv:2310.01558, 2023."),
+        P("8.3 Development assistance and evidence provenance", "h2"),
+        P(
+            "OpenAI Codex assisted with basic components, tests, validation, and report "
+            "generation. The "
             "team independently developed the architecture, research questions, diagnostic "
             "taxonomy, scenario catalog, causal data design, evaluation rules, and primary "
             "project logic."

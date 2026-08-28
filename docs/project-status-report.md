@@ -385,17 +385,51 @@ reliability result, not a claim of significantly higher 9B accuracy.
 
 ## 5. Resources Used
 
-The implementation targets Python 3.10 or later. The offline experimental runtime
-uses the Python standard library for data contracts, persistence, deterministic
-generation, text processing, optimization, simulation, and metrics. Pytest is used
-for development tests. ReportLab is used only to build the course PDF. Git and
-GitHub provide version control and reproducible project history.
+### 5.1 Implementation and experiment infrastructure
 
-The repository includes optional adapters for `sentence-transformers` and local
-Ollama instruction models. The full LLM artifacts record model
-identifier, prompt and schema version, temperature, context and generation limits,
-latency, cache status, and failures. They supplement rather than replace the
-validated four-fold offline result.
+- Python 3.10 or later and the Python standard library implement the data contracts,
+  deterministic generation, native TF-IDF models, retrieval, simulation, policies,
+  metrics, persistence, and experiment orchestration.
+- Pytest runs the 60 automated unit and integration tests. ReportLab generates the
+  course PDF; Git and GitHub preserve version history and collaboration.
+- Ollama provides local inference for the frozen `qwen3.5:2b` and `qwen3.5:9b`
+  model tags. Neither model is trained or fine-tuned in this project. The full
+  artifacts record model and prompt identifiers, generation settings, latency,
+  cache state, and errors.
+- `sentence-transformers` remains an optional adapter and has no formal measured
+  result, so it is not treated as an experimental resource used in the conclusions.
+
+Official software and model documentation consulted includes the
+[Python documentation](https://docs.python.org/3/),
+[pytest documentation](https://docs.pytest.org/en/stable/),
+[ReportLab user guide](https://www.reportlab.com/docs/reportlab-userguide.pdf),
+[Ollama Qwen3.5 model registry](https://ollama.com/library/qwen3.5/tags), and the
+[official Qwen3.5 repository](https://github.com/QwenLM/Qwen3.5).
+
+### 5.2 Research background
+
+The following works provide conceptual background. They motivate retrieval,
+cost-sensitive troubleshooting, selective decisions, and distraction analysis;
+the project does not claim to reproduce their models or datasets.
+
+1. Patrick Lewis et al. “Retrieval-Augmented Generation for Knowledge-Intensive
+   NLP Tasks.” *Advances in Neural Information Processing Systems 33*, 2020.
+   [NeurIPS paper](https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html)
+2. David Heckerman, John S. Breese, and Koos Rommelse. “Decision-Theoretic
+   Troubleshooting.” *Communications of the ACM*, 38(3):49-57, 1995.
+   [Microsoft Research record](https://www.microsoft.com/en-us/research/publication/decision-theoretic-troubleshooting/)
+3. Yonatan Geifman and Ran El-Yaniv. “Selective Classification for Deep Neural
+   Networks.” *Advances in Neural Information Processing Systems 30*, 2017.
+   [NeurIPS paper](https://papers.nips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html)
+4. Freda Shi et al. “Large Language Models Can Be Easily Distracted by Irrelevant
+   Context.” *Proceedings of the 40th International Conference on Machine
+   Learning*, PMLR 202:31210-31227, 2023.
+   [ICML paper](https://proceedings.mlr.press/v202/shi23a.html)
+5. Ori Yoran, Tomer Wolfson, Ori Ram, and Jonathan Berant. “Making
+   Retrieval-Augmented Language Models Robust to Irrelevant Context.”
+   arXiv:2310.01558, 2023. [arXiv](https://arxiv.org/abs/2310.01558)
+
+### 5.3 Development assistance and evidence provenance
 
 OpenAI Codex was used to assist with basic project components, tests, validation,
 and report generation. The team independently developed the system architecture,
