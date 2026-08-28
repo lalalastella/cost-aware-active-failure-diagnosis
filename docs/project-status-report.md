@@ -7,7 +7,7 @@
 **Group 8**  
 Bingxi Jiang (bingxij)  
 Stella Jiang (yuxuj10)  
-August 22, 2026
+Updated August 29, 2026
 
 ## 1. Project Summary
 
@@ -48,6 +48,16 @@ are:
 These are synthetic-data results from 32 independent causal scenarios. The 384
 generated incident rows are correlated variants and must not be interpreted as 384
 independent production incidents.
+
+The subsequent A0-A6 research expansion is also complete. Controlled retrieval
+experiments isolate relevant, hard, mixed, and random contexts. A grouped
+cross-fitted Selective RAG policy then decides whether retrieval is worth its
+distraction and inference cost. For Qwen 9B, the learned gate preserves Always-RAG
+accuracy (0.794 versus 0.792) while reducing the RAG invocation rate from 1.000 to
+0.344, harmful switches from 14 to 6, and estimated sequential latency from 4.050
+seconds to 2.703 seconds. Scenario bootstrap does not support describing the 0.002
+accuracy difference as an improvement; the supported claim is accuracy preservation
+with lower retrieval use, harm, and latency.
 
 ## 2. Approach/Algorithm
 
@@ -167,22 +177,25 @@ classifier. TF-IDF remains the efficient live-demo baseline for an 8 GB Mac; the
 | Week 2 | Expand scenarios; build generator, simulator, and safe split | Complete | 32 scenarios, 384 incidents, four stratified group folds |
 | Week 3 | Implement traditional baselines and retrieval | Complete | Four classifiers, retrieval metrics, predictions, confusion matrices |
 | Week 4 | Implement active diagnosis, LLM, and RAG paths | Complete | Six offline policies plus verified local LLM/RAG adapters |
-| Week 5 | Validate results, finish model runs, report, demo, presentation | In progress | Offline run validated; full 2B/9B LLM folds complete; presentation remains |
+| Week 5 | Validate results, finish model runs, report, demo, presentation | Complete | Offline and full 2B/9B results validated; presentation assets generated |
+| Expansion A0-A6 | Analyze RAG reliability, control context, implement Selective RAG, add statistics | Complete | Controlled results, grouped gates, bootstrap intervals, reports, tables, and figures |
 
-The current automated test suite contains 38 tests across classifiers, dataset,
+The current automated test suite contains 60 tests across classifiers, dataset,
 features, generation, LLM contracts, models, policies, quality, retrieval,
-scenarios, simulation, and LLM session aggregation. All 38 pass. The independent
+scenarios, simulation, LLM sessions, controlled retrieval, selective gates, and
+scenario-aware statistics. All 60 pass. The independent
 experiment validator recomputed 1,040 classification, retrieval, robustness, ablation, active-policy,
 budget, confusion-matrix, trace, and SVG checks with zero failures.
 
 ### 3.2 Remaining development targets
 
-1. Analyze the seven scenarios where TF-IDF still beats Qwen 9B + RAG.
-2. Calibrate the 9B probabilities to reduce the remaining overconfident errors.
-3. Optionally run one frozen sentence-transformer model on all four folds.
-4. Add human-authored paraphrases or additional independent scenarios if time
-   permits.
-5. Prepare the live demo and final presentation using the validated report assets.
+1. Audit and calibrate the active posterior updater, whose measured mean entropy
+   reduction remains negative.
+2. Complete a two-reviewer human relevance audit for the same-label retrieval proxy.
+3. Add independently authored scenarios or an external evaluation set to test
+   generalization beyond the 32 synthetic causal scenarios.
+4. Optionally compare sentence-transformer retrieval after the core Selective RAG
+   contribution.
 
 ### 3.3 Current limitations and anticipated challenges
 
@@ -218,7 +231,7 @@ parse failures and unsupported explanations instead of silently discarding them.
 | Root-cause labels | 8 |
 | Incidents / scenarios per label | 48 / 4 |
 | Paired variant conditions | 12 |
-| Automated tests passing | 38 / 38 |
+| Automated tests passing | 60 / 60 |
 | Dataset audit checks passing | 8 / 8 |
 | Duplicate incident IDs | 0 |
 | Duplicate feature rows | 0 |
@@ -321,7 +334,45 @@ Truncation is effectively tied with the full model, while structured-only featur
 lose substantial performance. The main signal is in the text, but structured
 evidence still adds value beyond text alone.
 
-### 4.7 Further questions
+### 4.7 Controlled retrieval and Selective RAG expansion
+
+The 32-clean-scenario controlled study compares no retrieval, Natural Top-3,
+Natural Top-2, Gold-only, hard-only, Gold-plus-hard, and random distractors. Gold is
+defined by the reproducible same-root-cause proxy and is not treated as human-judged
+semantic relevance.
+
+| Model | Condition | Accuracy | Macro F1 |
+| --- | --- | ---: | ---: |
+| Qwen 2B | No retrieval | 0.438 | 0.359 |
+| Qwen 2B | Gold only | 0.688 | 0.661 |
+| Qwen 2B | Gold + hard | 0.281 | 0.204 |
+| Qwen 9B | No retrieval | 0.719 | 0.701 |
+| Qwen 9B | Gold only | 0.906 | 0.912 |
+| Qwen 9B | Hard only | 0.719 | 0.712 |
+
+The contrast shows that 2B can use relevant demonstrations but is fragile to a
+conflicting example, while 9B is more robust. One 2B hard-only case produced an
+invalid all-zero probability vector on the original attempt and two identical
+retries; it remains an explicit model-output failure and is counted as incorrect.
+
+Selective gates are fit with four-fold grouped cross-fitting. Thresholds and learned
+weights use three folds and are applied to the held-out fold, so all twelve variants
+of a causal scenario stay on one side of the boundary.
+
+| Model and policy | Accuracy | Macro F1 | RAG rate | Harmed | Sequential latency |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2B Always RAG | 0.411 | 0.405 | 1.000 | 45 | 2.066s |
+| 2B Confidence gate | 0.456 | 0.426 | 0.284 | 3 | 1.328s |
+| 9B Always RAG | 0.792 | 0.792 | 1.000 | 14 | 4.050s |
+| 9B Learned gate | 0.794 | 0.796 | 0.344 | 6 | 2.703s |
+
+Scenario bootstrap supports the 2B Confidence gate over Never RAG (+0.055, 95% CI
+[+0.016, +0.107]) and the 9B Learned gate over Never RAG (+0.117, 95% CI
+[+0.029, +0.219]). The 9B Learned-versus-Always interval includes zero (+0.003,
+95% CI [-0.021, +0.023]). Selective RAG therefore supports an accuracy-cost and
+reliability result, not a claim of significantly higher 9B accuracy.
+
+### 4.8 Further questions
 
 - Which scenario and perturbation groups explain the seven cases where TF-IDF wins
   at scenario level?
@@ -357,3 +408,8 @@ audit, canonical offline HTML report, the organized full 2B and 9B sessions, and
 `output/reports/llm-model-comparison/report.md`. The full 9B session is stored at
 `output/llm-experiments/full_run_qwen3.5-9b_20260823T022136Z/` and is complete
 with four folds, 768 predictions, and zero prediction or provider errors.
+The expansion evidence is stored under `output/research/`: Phase 2 contains the
+controlled-context runs and comparison, Phase 3 contains Selective RAG results, and
+Phase 4 contains scenario-aware statistics, a LaTeX table, and the
+accuracy-invocation frontier. The frozen protocol and decisions are documented in
+`docs/research-protocol.md` and `docs/research-expansion-plan.md`.

@@ -1,204 +1,149 @@
-# Presentation Outline - Cost-Aware Active Failure Diagnosis
+# Presentation Outline - Selective and Cost-Aware Failure Diagnosis
 
-Use this as an 8-10 minute presentation plan. The recommended storyline is:
-**problem -> leakage-safe evaluation -> offline results -> frozen LLM/RAG smoke test
--> honest limitations -> next experiment**.
+Use this as an 8-10 minute current-project presentation. Storyline: **problem ->
+leakage-safe benchmark -> baseline -> RAG reliability -> controlled evidence ->
+Selective RAG -> statistical limits -> conclusion**.
 
-## Slide 1 - Problem and research questions
+## Slide 1 - Problem and contribution
 
-**Title:** Diagnosing failures when evidence and test budgets are limited
+**Title:** When should a diagnostic system retrieve prior incidents?
 
-- Software incidents begin with incomplete, noisy, and sometimes misleading evidence.
-- The system must identify one of eight root causes and decide which diagnostic test
-  to run next.
-- Research question 1: does retrieval improve diagnosis?
-- Research question 2: can cost-aware action selection preserve accuracy while
-  reducing diagnostic cost?
+- Software incidents begin with incomplete, noisy, or misleading evidence.
+- The system predicts one of eight root causes and may acquire additional evidence.
+- RAG can help, but irrelevant examples can also distract the model.
+- Contribution: a leakage-controlled benchmark plus a Selective RAG gate that trades
+  off diagnostic value, harm, latency, and model calls.
 
-**Say:** We are evaluating both a prediction problem and a sequential decision
-problem. The second problem matters because tests differ in cost.
+**Say:** We study when RAG works and whether the system can avoid retrieval when its
+expected value is low.
 
-## Slide 2 - System loop
-
-**Visual:** Reuse the pipeline figure from the updated PDF.
+## Slide 2 - System and evaluation boundary
 
 ```text
-incident evidence -> root-cause probabilities -> action policy
-        ^                                      |
-        |------ simulator observation + cost <-|
+public incident -> instruction diagnosis -> gate -> keep diagnosis
+                                         `-> retrieve -> RAG diagnosis
 ```
 
-- Evidence includes logs, HTTP status, configuration, resource measurements, and
-  service health.
-- Every incident exposes the same ten actions so action availability cannot leak the
-  label.
-- The simulator reveals an action outcome only after execution.
+- 32 independent causal scenarios, eight labels, twelve variants each.
+- 384 incidents per condition.
+- Four scenario-group folds; every variant of a scenario stays in one fold.
+- Public evidence, labels, and simulator outcomes remain separated.
 
-**Say:** The policy and classifier share one state representation, which makes cost
-and accuracy comparisons fair.
+**Say:** The scenario, not each generated variant, is the independent unit. Final
+uncertainty intervals therefore resample 32 scenarios rather than 384 rows.
 
-## Slide 3 - Dataset and leakage control
+## Slide 3 - Original baselines
 
-**Title:** 384 rows, but only 32 independent causal scenarios
-
-- 8 root-cause labels
-- 4 manually authored scenarios per label
-- 12 paired variants per scenario
-- 4 scenario-group folds; each fold holds out one scenario per label
-- Public evidence, labels, and future action outcomes are stored separately
-
-**Visual:** A four-fold diagram or a compact `32 scenarios x 12 variants = 384 rows`
-calculation.
-
-**Say:** The causal scenario is the experimental unit. Variants never cross folds,
-so paraphrases of one template cannot appear in both training and test data.
-
-## Slide 4 - Classification baselines
-
-**Title:** Rules narrowly lead; TF-IDF is much more stable
-
-| Model | Macro F1 | Fold std. | Top-3 recall |
-| --- | ---: | ---: | ---: |
-| Manual rules | 0.590 | 0.160 | 0.812 |
-| TF-IDF + logistic regression | 0.583 | 0.052 | 0.893 |
-| TF-IDF nearest neighbor | 0.531 | 0.101 | 0.891 |
-| Majority | 0.028 | 0.000 | 0.375 |
-
-**Visual:** Use the `Offline classifier macro F1` chart in
-`output/reports/offline-validation/report.html`.
-
-**Say:** The 0.007 mean gap between rules and TF-IDF is small. Rules vary far more
-across folds, so TF-IDF is the more stable probabilistic baseline for active
-diagnosis.
-
-## Slide 5 - Retrieval and active diagnosis
-
-**Title:** Retrieval is promising, but cheapest-first wins the current policy test
-
-**Retrieval:** Precision@3 = 0.423, Recall@3 = 0.634, MRR = 0.689.
-
-| Policy | Final accuracy | Average cost |
+| Method | Macro F1 | Accuracy |
 | --- | ---: | ---: |
-| Cheapest first | 0.750 | 4.38 |
-| Fixed order | 0.719 | 4.41 |
-| Cost-adjusted EIG | 0.719 | 5.72 |
-| Random | 0.719 | 6.62 |
-| EIG | 0.719 | 6.84 |
-| Rule based | 0.688 | 4.78 |
+| Manual rules | 0.590 | 0.654 |
+| TF-IDF logistic regression | 0.583 | 0.630 |
+| TF-IDF nearest neighbor | 0.531 | 0.576 |
+| Majority | 0.028 | 0.125 |
 
-**Visual:** Use `Average diagnostic cost by policy` from the HTML report. If space
-allows, annotate each bar with final accuracy.
+- Cheapest-first reaches 0.750 final active accuracy at average cost 4.38.
+- Cost-adjusted EIG reduces cost by 16.4% relative to EIG at the same 0.719 accuracy.
 
-**Say:** Cost adjustment reduces EIG cost by 16.4% at the same accuracy, which
-supports a narrow within-pair result. It is not an overall win because
-cheapest-first is cheaper and more accurate.
+**Say:** The cost-aware EIG result is a within-policy-pair saving, not an overall
+policy win.
 
-## Slide 6 - Frozen local model with and without RAG
+## Slide 4 - Frozen LLM and natural RAG
 
-**Title:** Full 9B + RAG beats TF-IDF on every fold
+| Model | Instruction accuracy | RAG accuracy | RAG macro F1 |
+| --- | ---: | ---: | ---: |
+| Qwen 2B | 0.401 | 0.411 | 0.375 |
+| Qwen 9B | 0.677 | 0.792 | 0.780 |
 
-```text
-same frozen Ollama model
-  |-- instruction only
-  `-- instruction + training-only TF-IDF retrieval
-```
+- 2B: RAG helps 49 incidents and harms 45.
+- 9B: RAG helps 58 incidents and harms 14.
 
-| Method | Accuracy | Macro F1 | Top-3 | Errors |
+**Say:** A stronger model benefits more consistently, but aggregate accuracy alone
+does not separate retrieval failure from failure to use retrieved evidence.
+
+## Slide 5 - Controlled retrieval experiment
+
+Seven conditions: no retrieval; Natural Top-3; Natural Top-2; Gold-only proxy;
+hard-only; Gold plus hard; and random distractors.
+
+| Model | No retrieval | Gold only | Hard only | Gold + hard |
 | --- | ---: | ---: | ---: | ---: |
-| TF-IDF logistic | 0.630 +/- 0.071 | 0.583 +/- 0.052 | 0.893 | 0 / 384 |
-| qwen3.5:2b + RAG | 0.411 +/- 0.106 | 0.375 +/- 0.088 | 0.857 | 0 / 384 |
-| qwen3.5:9b instruction | 0.677 +/- 0.110 | 0.638 +/- 0.124 | 0.872 | 0 / 384 |
-| qwen3.5:9b + RAG | **0.792 +/- 0.134** | **0.780 +/- 0.145** | **0.945** | 0 / 384 |
+| Qwen 2B | 0.438 | 0.688 | 0.281 | 0.281 |
+| Qwen 9B | 0.719 | 0.906 | 0.719 | 0.781 |
 
-**Say:** We did not train or fine-tune an LLM. RAG adds retrieved training cases to
-the prompt of the same frozen model. The 9B + RAG condition beats TF-IDF accuracy
-on all four folds and improves 9B accuracy by 0.115 overall. At incident level,
-9B + RAG alone solves 99 cases versus 37 for TF-IDF alone. The caveat is that the
-384 variants come from only 32 independent scenarios, and TF-IDF still wins seven
-scenarios. Use 9B as the measured headline; use TF-IDF or 2B for an 8 GB Mac demo.
+**Say:** Both models can use relevant examples, but 2B is more fragile to conflicting
+evidence. One 2B hard-only response repeatedly returned an invalid all-zero
+probability vector and remains counted as a failure.
 
-## Slide 7 - Robustness and ablations
+## Slide 6 - Selective RAG design
 
-**Title:** Missing and reworded evidence hurts more than numeric jitter
+Compare Never, Always, Random, instruction-confidence, retrieval-quality, learned
+logistic, and Oracle gates.
 
-- Clean TF-IDF macro F1: 0.604
-- Numeric jitter: 0.620
-- Paraphrase: 0.552
-- Combined stress: 0.521
-- Multiple missing fields: 0.505
-- Text-only ablation: 0.548; structured-only: 0.454
-- Truncating to 500 characters is effectively tied with the full model
-  (0.590 vs. 0.583 macro F1)
+Deployable features include instruction confidence/entropy, retrieval similarity
+and margin, retrieved-label agreement, and whether Top-1 agrees with the instruction
+prediction. Test truth, hidden perturbation type, and scenario ID are forbidden.
 
-**Visual:** Use `TF-IDF macro F1 by robustness condition` from the HTML report.
+**Say:** Every deployable threshold and learned weight is fit on three folds and
+applied to the held-out fourth fold.
 
-**Say:** The model mainly relies on text, but structured evidence still contributes.
-The main reliability risk is evidence removal and unfamiliar wording.
+## Slide 7 - Selective RAG results
 
-## Slide 8 - What the results do and do not establish
+| Model and policy | Accuracy | RAG rate | Harmed | Mean calls | Latency |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2B Always | 0.411 | 1.000 | 45 | 2.000 | 2.066s |
+| 2B Confidence | 0.456 | 0.284 | 3 | 1.284 | 1.328s |
+| 9B Always | 0.792 | 1.000 | 14 | 2.000 | 4.050s |
+| 9B Learned | 0.794 | 0.344 | 6 | 1.344 | 2.703s |
 
-**Title:** Ready to share with caveats
+**Visual:** `output/research/phase-4-statistics/accuracy-invocation-frontier.svg`
 
-- 38/38 automated tests pass.
-- 8/8 dataset-quality checks pass.
-- 1,040 independent experiment checks were recomputed with 0 failures.
-- Results remain synthetic and use deterministic observations.
-- Only 32 independent scenarios produce wide fold uncertainty.
-- Retrieval relevance uses same label, not expert similarity judgments.
-- Average entropy reduction is negative for every policy, so the probability updater
-  needs calibration work.
-- Both full LLM runs cover all 32 scenarios and twelve variants, but those variants
-  remain correlated within scenario and 9B fold variation remains material.
-- Sentence-transformer results remain unmeasured.
+**Say:** Selective RAG is especially useful for 2B. For 9B, it retains measured
+accuracy while using roughly one-third of the RAG calls.
 
-**Say:** Validation proves that the saved metrics are internally reproducible. It
-does not prove production generalization.
+## Slide 8 - What statistics support
 
-## Slide 9 - Conclusion and next experiment
+- 2B Confidence vs Never: +0.055, scenario 95% CI [+0.016, +0.107].
+- 2B Confidence vs Always: +0.044, CI [-0.042, +0.135].
+- 9B Learned vs Never: +0.117, CI [+0.029, +0.219].
+- 9B Learned vs Always: +0.003, CI [-0.021, +0.023].
 
-**Title:** The local RAG path works; stronger generalization is the next decision
+**Say:** We can claim improvement over Never RAG. For 9B versus Always RAG, the
+supported claim is comparable accuracy with substantially lower retrieval use,
+harm, and latency—not statistically higher accuracy.
 
-1. Use `qwen3.5:9b + RAG` as the strongest measured classifier.
-2. Use TF-IDF or 2B for the live 8 GB Mac demo to avoid memory risk.
-3. Analyze the seven scenarios where TF-IDF still beats 9B + RAG.
-4. Continue reporting parse failures, retrieved-label copying, latency, and model
-   version rather than hiding fallbacks.
+## Slide 9 - Limitations
 
-**Final takeaway:** The project now has a validated end-to-end offline benchmark.
-Cost normalization helps the EIG pair, but a simple cheapest-first policy is the
-current active baseline to beat. Full 9B + RAG evidence exceeds TF-IDF on every
-fold, while the paired scenario analysis keeps the remaining failures visible.
+- Synthetic benchmark with only 32 independent scenarios.
+- Same-label Gold is a proxy, not human semantic relevance.
+- Latency is reconstructed from saved calls and depends on hardware.
+- Oracle is unattainable and shown only as an upper bound.
+- The active updater still has negative mean entropy reduction and needs B0 audit.
+- External generalization and a two-reviewer relevance audit remain future work.
 
-## Optional demo slide
+**Say:** Sixty automated tests and artifact validation establish internal
+reproducibility, not production generalization.
 
-Show one saved trace from:
+## Slide 10 - Conclusion
 
-`output/experiments/20260814T170401Z_fd72c8094b/fold_0/active/cheapest_first/example_trace.svg`
+> RAG is not uniformly beneficial. Smaller models are more vulnerable to distracting
+> evidence, while a leakage-controlled Selective RAG policy can preserve diagnostic
+> performance and reduce harmful retrieval, model calls, and latency.
 
-Walk through initial evidence, chosen action, returned observation, accumulated
-cost, and final diagnosis. Keep the demo focused on the state update rather than on
-the synthetic incident wording.
+Next steps: B0 active-updater audit, C1 two-reviewer relevance audit, and more
+independent scenarios or external evaluation.
 
-## Presentation assets
+## Optional demonstration
 
-- Updated course report: `docs/project-status-report.md`
-- Local LLM/RAG smoke-test report: `docs/llm-smoke-test-results.md`
-- Updated PDF: `output/pdf/Project_Progress_Report_Group8.pdf`
-- Canonical interactive results report:
-  `output/reports/offline-validation/report.html`
-- Validated numerical summary:
-  `output/experiments/20260814T170401Z_fd72c8094b/summary.md`
-- Independent validation receipt:
-  `output/experiments/20260814T170401Z_fd72c8094b/validation-report.json`
-- Final 2B smoke run:
-  `output/llm-experiments/20260819T062223Z_df472c5aea/`
-- Final 9B smoke run:
-  `output/llm-experiments/20260819T062255Z_3ee069681c/`
-- Complete organized 2B four-fold run:
-  `output/llm-experiments/full_run_01_qwen3.5-2b_20260819T235312Z/`
-- Presentation-ready 2B instruction-vs-RAG summary:
-  `output/llm-experiments/full_run_01_qwen3.5-2b_20260819T235312Z/aggregate-summary.md`
-- Complete organized 9B four-fold run:
-  `output/llm-experiments/full_run_qwen3.5-9b_20260823T022136Z/`
-- Presentation-ready cross-model comparison:
-  `output/reports/llm-model-comparison/report.md`
+Show one incident under Instruction-only, Gold-only, and hard/mixed contexts. Then
+show the gate decision and saved Never/Always/Selective comparison. Prefer saved
+artifacts over a live 9B dependency.
+
+## Current presentation assets
+
+- Controlled study: `output/research/phase-2-analysis/report.md`
+- Selective RAG: `output/research/phase-3-selective-rag/report.md`
+- Statistical report: `output/research/phase-4-statistics/report.md`
+- Figure: `output/research/phase-4-statistics/accuracy-invocation-frontier.svg`
+- LaTeX table: `output/research/phase-4-statistics/selective-rag-table.tex`
+- Current status report: `docs/project-status-report.md`
+- Research decisions: `docs/research-expansion-plan.md`
