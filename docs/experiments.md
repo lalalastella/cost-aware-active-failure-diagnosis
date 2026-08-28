@@ -19,9 +19,11 @@ training scenarios and evaluates:
 - twelve paired robustness conditions
 - random, fixed-order, cheapest-first, rule-based, EIG, and EIG-per-cost policies
 
-An active-diagnosis classifier is trained with initial training incidents plus one
-single-action state for each training scenario/action. No validation or test
-observation is used for fitting.
+The current active-diagnosis path combines the initial classifier probabilities
+with a train-only Bayesian action-outcome likelihood model. Additive smoothing and
+update strength are selected using validation transitions; validation and test
+labels are never used to fit outcome likelihoods. The legacy text-reclassification
+updater remains available only as a reproducible B0 control.
 
 The dependency-free suite uses TF-IDF nearest neighbors. The separate semantic
 embedding entry point requires `sentence-transformers`:
@@ -74,6 +76,12 @@ python3 scripts/validate_experiment.py output/experiments/YOUR_RUN_ID
 The validator recomputes classifier, retrieval, robustness, ablation, active
 policy, and fixed-budget metrics from saved row-level artifacts. It also checks
 train-only retrieval provenance, trace costs, confusion matrices, and SVG files.
+
+The current validated canonical run is
+`output/experiments/20260828T214559Z_10474df3d2/`. Its calibrated updater passes
+1,040 independent artifact checks with zero failures. B0 methodology, paired
+scenario intervals, and legacy-versus-corrected traces are documented in
+[b0-active-updater-results.md](b0-active-updater-results.md).
 
 After validation succeeds, construct the canonical analytical artifact:
 

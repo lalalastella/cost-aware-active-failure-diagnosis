@@ -6,7 +6,7 @@
 | --- | --- |
 | Team | Bingxi Jiang and Stella Jiang |
 | Duration | Five project weeks |
-| Current phase | Core plan, A0-A6, and C1-A automated relevance audit complete; B0 is next |
+| Current phase | Core plan, A0-A6, C1-A, and B0 calibrated active-updater audit complete; B1 is unblocked |
 | Source of truth | [prd.md](prd.md), [spec.md](spec.md), and [dataset.md](dataset.md) |
 
 Post-project research expansion is tracked separately in
@@ -37,8 +37,8 @@ Current implemented baseline:
 - Four classification baselines and scenario-deduplicated retrieval
 - Six offline active policies plus provider-neutral LLM/RAG policies
 - Reproducible metrics, robustness results, traces, and SVG figures
-- 60 automated tests covering data, models, retrieval, policies, LLM contracts,
-  controlled contexts, Selective RAG, and scenario-aware statistics
+- 64 automated tests covering data, models, retrieval, policies, calibrated
+  updaters, LLM contracts, controlled contexts, Selective RAG, and statistics
 
 ## 3. Milestone overview
 
@@ -289,8 +289,8 @@ applicable.
 The original five-week development plan is complete. Further work is research
 expansion rather than an unfinished core deliverable:
 
-1. B0: audit and calibrate the active posterior updater, including the negative
-   average entropy-reduction behavior.
+1. B1: compare rule-based, LLM-only, RAG-LLM, and hybrid action selection on the
+   frozen calibrated state and shared budgets.
 2. Optionally calibrate C1-A on a small independently labeled human subset.
 3. Add independently authored scenarios or an external evaluation set before making
    stronger generalization claims.

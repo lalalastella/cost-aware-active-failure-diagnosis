@@ -41,11 +41,12 @@ uncertainty intervals therefore resample 32 scenarios rather than 384 rows.
 | TF-IDF nearest neighbor | 0.531 | 0.576 |
 | Majority | 0.028 | 0.125 |
 
-- Cheapest-first reaches 0.750 final active accuracy at average cost 4.38.
-- Cost-adjusted EIG reduces cost by 16.4% relative to EIG at the same 0.719 accuracy.
+- After B0 calibration, rule-based, fixed-order, and cheapest-first each reach 0.906
+  final active accuracy; rule-based has the lowest average cost at 3.25.
+- All six policies now have positive mean entropy reduction (+0.628 to +0.983).
 
-**Say:** The cost-aware EIG result is a within-policy-pair saving, not an overall
-policy win.
+**Say:** B0 fixes the updater's probability behavior. Paired accuracy gains are
+resolved for some policies, so we should not claim one universal winner.
 
 ## Slide 4 - Frozen LLM and natural RAG
 
@@ -119,10 +120,12 @@ harm, and latency—not statistically higher accuracy.
   Natural Top-3 only 43.8% useful and 22.9% potentially misleading.
 - Latency is reconstructed from saved calls and depends on hardware.
 - Oracle is unattainable and shown only as an upper bound.
-- The active updater still has negative mean entropy reduction and needs B0 audit.
+- The legacy updater had negative mean entropy reduction; B0 traced this to text
+  dilution and multi-observation distribution shift. The calibrated Bayesian
+  updater produces positive mean entropy reduction for all six policies.
 - External generalization and optional human calibration remain future work.
 
-**Say:** Sixty-two automated tests and artifact validation establish internal
+**Say:** Sixty-four automated tests and artifact validation establish internal
 reproducibility, not production generalization.
 
 ## Slide 10 - Conclusion
@@ -131,8 +134,8 @@ reproducibility, not production generalization.
 > evidence, while a leakage-controlled Selective RAG policy can preserve diagnostic
 > performance and reduce harmful retrieval, model calls, and latency.
 
-Next steps: B0 active-updater audit, optional human calibration of C1-A, and more
-independent scenarios or external evaluation.
+Next steps: B1 unified action-policy comparison, optional human calibration of
+C1-A, and more independent scenarios or external evaluation.
 
 ## Optional demonstration
 

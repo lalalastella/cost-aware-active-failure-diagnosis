@@ -67,7 +67,8 @@ Known research gaps:
 - Relevant retrieval does not guarantee correct evidence use by the 2B model.
 - Seven scenarios still favor TF-IDF over Qwen 9B + RAG.
 - Retrieval relevance currently uses same-label matching rather than human judgment.
-- Average entropy reduction is negative for every measured active policy.
+- The original text-reclassification updater has negative average entropy reduction
+  for every measured policy; B0 isolates and corrects this behavior.
 - The 384 generated incidents represent only 32 independent causal scenarios.
 
 ## 3. Execution principles
@@ -97,8 +98,8 @@ Known research gaps:
 | A4 | Run controlled RAG experiments | Complete | 1-2 dev days plus runtime | Both models have 224 condition results; failure-aware comparison and scenario intervals are generated |
 | A5 | Implement selective RAG | Complete | 2-4 days | Seven gates are compared with four-fold grouped cross-fitting and leakage validation |
 | A6 | Add statistical analysis and report generation | Complete | 1-2 days | Scenario intervals, paired tests, fold summaries, tables, and figures regenerate automatically |
-| B0 | Audit and calibrate active updater | Pending | 3-5 days | Negative entropy behavior is explained or corrected and policies are rerun |
-| B1 | Unify retrieval/action/stop decisions | Blocked by B0 | 5-10 days | Common action space and value/cost evaluation work end to end |
+| B0 | Audit and calibrate active updater | Complete | 3-5 days | Root cause is isolated; calibrated Bayesian updater and all six policies pass strict rerun validation |
+| B1 | Unify retrieval/action/stop decisions | Pending | 5-10 days | Common action space and value/cost evaluation work end to end |
 | C1-A | Add automated dual-LLM relevance audit | Complete | 0.5-1 day | Blind exhaustive pairs, independent judgments, agreement, adjudication, and Help/Harm analysis are saved |
 | C1-H | Add human calibration subset | Optional | 0.5 day plus annotation | Two humans independently label a small frozen subset and agreement with C1-A is reported |
 | C2 | Expand independent scenarios | Optional | 5-10 days | At least 64 independently reviewed scenarios pass validation |
@@ -112,8 +113,8 @@ Legacy proposal decisions:
 
 - Sentence-transformer baseline: deferred until Track A is complete; useful as a
   secondary modern baseline but not part of the immediate critical path.
-- Measured LLM/RAG action-policy comparison: blocked by B0 because the current active
-  updater has unresolved negative mean entropy reduction.
+- Measured LLM/RAG action-policy comparison: unblocked by B0, but remains a separate
+  B1 experiment and is not required for the current Selective RAG contribution.
 - Cross-domain synthetic moonshot: not planned because it is optional and has lower
   marginal research value than additional independent software-incident scenarios or
   external evaluation.
@@ -233,14 +234,29 @@ from validated artifacts.
 
 ### B0. Audit the current updater
 
-Before adding a unified policy, determine why every measured policy has negative mean
-entropy reduction. The audit should verify probability normalization, prior/posterior
-transitions, true-label probability movement, action-level entropy changes, observation
-likelihoods, accumulated cost, and calibration.
+Complete. The legacy updater appended each observation to the incident text and
+re-ran a normalized TF-IDF classifier. Accumulated observations diluted the original
+incident features, while training contained only initial and single-observation
+states and testing reached four-observation states. Across policies, the legacy
+updater reduced true-label probability by 0.040-0.060 on average and increased log
+loss.
 
-Compare the existing updater with suitable calibration methods and rerun cheapest-first,
-EIG, and cost-adjusted EIG under identical budgets. Do not make information-gain claims
-until the behavior is explained or corrected.
+The replacement estimates \`P(outcome code | action, cause)\` from training scenarios
+only and applies a Bayesian update after each executed action. Smoothing and
+likelihood strength are selected using validation-transition log loss. Held-out test
+labels are never used for fitting or calibration.
+
+All six policies now have positive mean entropy reduction (+0.628 to +0.983),
+positive true-label probability movement (+0.242 to +0.437), and lower log loss.
+Cheapest-first reaches 0.906 accuracy at cost 3.812, compared with the legacy 0.750
+at cost 4.375. Cost-adjusted EIG reaches 0.844 at cost 3.312, compared with legacy
+0.719 at cost 5.719. Scenario intervals still include zero for several accuracy
+comparisons, so the strongest supported B0 result is the consistent probability-
+quality, entropy, and cost correction.
+
+The new canonical run is \`20260828T214559Z_10474df3d2\`; 1,040 independent artifact
+checks report zero failures. Full audit artifacts are under
+\`output/research/phase-6-updater-audit/\`.
 
 ### B1. Unified decision space
 
@@ -376,3 +392,4 @@ Detailed A0-A2 execution is maintained in
 | 2026-08-29 | Completed A5 grouped cross-fitted Selective RAG evaluation | Learned/confidence gates reduce RAG invocation and harm while preserving or improving measured diagnostic accuracy |
 | 2026-08-29 | Completed A6 scenario-aware statistics and automatic reporting | Separate supported accuracy findings from cost-preservation claims and generate reusable publication artifacts |
 | 2026-08-29 | Completed C1-A blinded dual-LLM relevance audit over 132 unique pairs | Test the same-label Gold proxy, quantify Natural retrieval quality, and connect judged distraction to saved Help/Harm and gate behavior without claiming human validation |
+| 2026-08-29 | Completed B0 updater audit, calibrated Bayesian replacement, paired scenario analysis, and canonical rerun | Correct TF-IDF feature dilution and multi-observation distribution shift before any unified action-policy work |

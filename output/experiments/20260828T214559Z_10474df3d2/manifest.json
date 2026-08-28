@@ -1,0 +1,31 @@
+{
+  "config": {
+    "active_max_actions": 4,
+    "active_max_cost": 8,
+    "active_updater": "validation_calibrated_bayesian_outcome",
+    "classifiers": [
+      "majority",
+      "rules",
+      "tfidf_logistic_regression",
+      "tfidf_nearest_neighbor"
+    ],
+    "logistic_epochs": 60,
+    "n_folds": 4,
+    "policies": [
+      "random",
+      "fixed_order",
+      "cheapest_first",
+      "rule_based",
+      "expected_information_gain",
+      "cost_adjusted_expected_information_gain"
+    ],
+    "retriever": "tfidf_scenario_retriever",
+    "seed": 175
+  },
+  "environment": {
+    "platform": "macOS-14.5-arm64-arm-64bit-Mach-O",
+    "python": "3.13.1 (v3.13.1:06714517797, Dec  3 2024, 14:00:22) [Clang 15.0.0 (clang-1500.3.9.4)]"
+  },
+  "run_id": "20260828T214559Z_10474df3d2",
+  "started_at": "2026-08-28T21:45:59.803800+00:00"
+}

@@ -1,0 +1,903 @@
+{
+  "artifact_version": "b0-updater-audit-v1",
+  "calibration": [
+    {
+      "candidates": [
+        {
+          "brier_score": 0.5352824833624352,
+          "likelihood_strength": 0.25,
+          "log_loss": 1.1971526657461307,
+          "mean_entropy_reduction": 0.030315135902187013,
+          "mean_true_label_probability_delta": 0.021670379162197367,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5097296650826715,
+          "likelihood_strength": 0.5,
+          "log_loss": 1.1424271935962271,
+          "mean_entropy_reduction": 0.07241597474820487,
+          "mean_true_label_probability_delta": 0.041759643549626205,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.4920511644095333,
+          "likelihood_strength": 0.75,
+          "log_loss": 1.1075044409486383,
+          "mean_entropy_reduction": 0.12304056995943205,
+          "mean_true_label_probability_delta": 0.059571700389583385,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.4825577149510628,
+          "likelihood_strength": 1.0,
+          "log_loss": 1.0897192954322656,
+          "mean_entropy_reduction": 0.17797424604502424,
+          "mean_true_label_probability_delta": 0.07434412509072905,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.48278807306357374,
+          "likelihood_strength": 1.5,
+          "log_loss": 1.0942642505916298,
+          "mean_entropy_reduction": 0.28276248554375805,
+          "mean_true_label_probability_delta": 0.09376600162913515,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5434974807641999,
+          "likelihood_strength": 0.25,
+          "log_loss": 1.2158339762708814,
+          "mean_entropy_reduction": 0.021225224113972076,
+          "mean_true_label_probability_delta": 0.015970637246858512,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5228231878354488,
+          "likelihood_strength": 0.5,
+          "log_loss": 1.1696804646889503,
+          "mean_entropy_reduction": 0.0490458797212351,
+          "mean_true_label_probability_delta": 0.031162857914870168,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5060015326235539,
+          "likelihood_strength": 0.75,
+          "log_loss": 1.1348162764746823,
+          "mean_entropy_reduction": 0.08234242099496665,
+          "mean_true_label_probability_delta": 0.04537255237499134,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.49344882365242454,
+          "likelihood_strength": 1.0,
+          "log_loss": 1.1102229551308584,
+          "mean_entropy_reduction": 0.11972000270602767,
+          "mean_true_label_probability_delta": 0.058283971941625524,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.4812756345920004,
+          "likelihood_strength": 1.5,
+          "log_loss": 1.0877057090417375,
+          "mean_entropy_reduction": 0.20002240285080686,
+          "mean_true_label_probability_delta": 0.07908695215222483,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5509242797660743,
+          "likelihood_strength": 0.25,
+          "log_loss": 1.233277786914091,
+          "mean_entropy_reduction": 0.013945616962633028,
+          "mean_true_label_probability_delta": 0.010952882570207743,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.535803772501587,
+          "likelihood_strength": 0.5,
+          "log_loss": 1.1981104435941496,
+          "mean_entropy_reduction": 0.03106249393801075,
+          "mean_true_label_probability_delta": 0.021554453816296955,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5223076763247814,
+          "likelihood_strength": 0.75,
+          "log_loss": 1.1684864310713645,
+          "mean_entropy_reduction": 0.05102300439870487,
+          "mean_true_label_probability_delta": 0.03176902219431846,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5105947165682887,
+          "likelihood_strength": 1.0,
+          "log_loss": 1.144074189810397,
+          "mean_entropy_reduction": 0.07345582363003855,
+          "mean_true_label_probability_delta": 0.04152156900577,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.4930406445746174,
+          "likelihood_strength": 1.5,
+          "log_loss": 1.1095998086743848,
+          "mean_entropy_reduction": 0.12395950910592464,
+          "mean_true_label_probability_delta": 0.05923659933405061,
+          "smoothing": 1.0,
+          "transition_count": 80
+        }
+      ],
+      "fold": 0,
+      "selected": {
+        "brier_score": 0.4812756345920004,
+        "likelihood_strength": 1.5,
+        "log_loss": 1.0877057090417375,
+        "mean_entropy_reduction": 0.20002240285080686,
+        "mean_true_label_probability_delta": 0.07908695215222483,
+        "smoothing": 0.5,
+        "transition_count": 80
+      },
+      "selection_metric": "validation transition log loss"
+    },
+    {
+      "candidates": [
+        {
+          "brier_score": 0.5516506785233994,
+          "likelihood_strength": 0.25,
+          "log_loss": 1.23016477288136,
+          "mean_entropy_reduction": 0.03312748385815839,
+          "mean_true_label_probability_delta": 0.02024835455309842,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5310962171021771,
+          "likelihood_strength": 0.5,
+          "log_loss": 1.1895117356317426,
+          "mean_entropy_reduction": 0.08211146437631318,
+          "mean_true_label_probability_delta": 0.03898969359209382,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5173735588092728,
+          "likelihood_strength": 0.75,
+          "log_loss": 1.1691801521404213,
+          "mean_entropy_reduction": 0.13940293899425169,
+          "mean_true_label_probability_delta": 0.0557897297524942,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5095912992185497,
+          "likelihood_strength": 1.0,
+          "log_loss": 1.1651586242742087,
+          "mean_entropy_reduction": 0.19810370936203509,
+          "mean_true_label_probability_delta": 0.0699725392382428,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.506148087822175,
+          "likelihood_strength": 1.5,
+          "log_loss": 1.1918588707469726,
+          "mean_entropy_reduction": 0.3000701765542002,
+          "mean_true_label_probability_delta": 0.08926136003545436,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5585283656547925,
+          "likelihood_strength": 0.25,
+          "log_loss": 1.2454272287058323,
+          "mean_entropy_reduction": 0.02238603264827681,
+          "mean_true_label_probability_delta": 0.014926915124232032,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5414606393969709,
+          "likelihood_strength": 0.5,
+          "log_loss": 1.2091613274820507,
+          "mean_entropy_reduction": 0.054304483871717456,
+          "mean_true_label_probability_delta": 0.029042414527340566,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5282950374456099,
+          "likelihood_strength": 0.75,
+          "log_loss": 1.184993037693384,
+          "mean_entropy_reduction": 0.09283217044575666,
+          "mean_true_label_probability_delta": 0.042263416029976617,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5187677833867211,
+          "likelihood_strength": 1.0,
+          "log_loss": 1.1713060494434195,
+          "mean_entropy_reduction": 0.13514330491950793,
+          "mean_true_label_probability_delta": 0.054361489435970564,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5090746602880746,
+          "likelihood_strength": 1.5,
+          "log_loss": 1.169357112849751,
+          "mean_entropy_reduction": 0.2209382341030154,
+          "mean_true_label_probability_delta": 0.07420222927097828,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5649158457901751,
+          "likelihood_strength": 0.25,
+          "log_loss": 1.2600487726984864,
+          "mean_entropy_reduction": 0.014132411929566102,
+          "mean_true_label_probability_delta": 0.010245937986308285,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5520273526294817,
+          "likelihood_strength": 0.5,
+          "log_loss": 1.231264882826932,
+          "mean_entropy_reduction": 0.03311067344244213,
+          "mean_true_label_probability_delta": 0.020095729735314694,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5410787236204293,
+          "likelihood_strength": 0.75,
+          "log_loss": 1.2086202448643846,
+          "mean_entropy_reduction": 0.05602420206927938,
+          "mean_true_label_probability_delta": 0.029551232071397558,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5319665456016812,
+          "likelihood_strength": 1.0,
+          "log_loss": 1.1915892339989276,
+          "mean_entropy_reduction": 0.0819768677013317,
+          "mean_true_label_probability_delta": 0.03857386931193987,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5189242007749731,
+          "likelihood_strength": 1.5,
+          "log_loss": 1.1723702673754939,
+          "mean_entropy_reduction": 0.13949146785895397,
+          "mean_true_label_probability_delta": 0.055033223706613156,
+          "smoothing": 1.0,
+          "transition_count": 80
+        }
+      ],
+      "fold": 1,
+      "selected": {
+        "brier_score": 0.5095912992185497,
+        "likelihood_strength": 1.0,
+        "log_loss": 1.1651586242742087,
+        "mean_entropy_reduction": 0.19810370936203509,
+        "mean_true_label_probability_delta": 0.0699725392382428,
+        "smoothing": 0.25,
+        "transition_count": 80
+      },
+      "selection_metric": "validation transition log loss"
+    },
+    {
+      "candidates": [
+        {
+          "brier_score": 0.5715887985270269,
+          "likelihood_strength": 0.25,
+          "log_loss": 1.2857506504816205,
+          "mean_entropy_reduction": 0.03299421486945634,
+          "mean_true_label_probability_delta": 0.021166344153720727,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5466667784917453,
+          "likelihood_strength": 0.5,
+          "log_loss": 1.234799013991164,
+          "mean_entropy_reduction": 0.07814319847677095,
+          "mean_true_label_probability_delta": 0.040825756430585315,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5272655368893956,
+          "likelihood_strength": 0.75,
+          "log_loss": 1.2046093543846619,
+          "mean_entropy_reduction": 0.13059762883784992,
+          "mean_true_label_probability_delta": 0.05881030035670737,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.514120784854948,
+          "likelihood_strength": 1.0,
+          "log_loss": 1.1916810774279247,
+          "mean_entropy_reduction": 0.18565638320418829,
+          "mean_true_label_probability_delta": 0.07447498270365957,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5047282332872498,
+          "likelihood_strength": 1.5,
+          "log_loss": 1.2045373253130793,
+          "mean_entropy_reduction": 0.2853214101448348,
+          "mean_true_label_probability_delta": 0.09657420840824606,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5788588075921418,
+          "likelihood_strength": 0.25,
+          "log_loss": 1.3029099425866089,
+          "mean_entropy_reduction": 0.02244655450793235,
+          "mean_true_label_probability_delta": 0.01573713900696967,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5588593890185911,
+          "likelihood_strength": 0.5,
+          "log_loss": 1.2582662464635759,
+          "mean_entropy_reduction": 0.05215212109551506,
+          "mean_true_label_probability_delta": 0.03062427123292983,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5417560002395991,
+          "likelihood_strength": 0.75,
+          "log_loss": 1.225891901506942,
+          "mean_entropy_reduction": 0.08720263745819186,
+          "mean_true_label_probability_delta": 0.04467651402649476,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5278173009968135,
+          "likelihood_strength": 1.0,
+          "log_loss": 1.2043739562866174,
+          "mean_entropy_reduction": 0.12581965813158424,
+          "mean_true_label_probability_delta": 0.05774278554674733,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5104484943039264,
+          "likelihood_strength": 1.5,
+          "log_loss": 1.1886570002047994,
+          "mean_entropy_reduction": 0.20639827816317097,
+          "mean_true_label_probability_delta": 0.07981676957682773,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5856231219885245,
+          "likelihood_strength": 0.25,
+          "log_loss": 1.319569597042507,
+          "mean_entropy_reduction": 0.014227012215222701,
+          "mean_true_label_probability_delta": 0.01089476346864175,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5708607222007546,
+          "likelihood_strength": 0.5,
+          "log_loss": 1.2844479826443365,
+          "mean_entropy_reduction": 0.03213608816699717,
+          "mean_true_label_probability_delta": 0.021367857969234044,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5574901773430233,
+          "likelihood_strength": 0.75,
+          "log_loss": 1.2555199410866325,
+          "mean_entropy_reduction": 0.053110603092837175,
+          "mean_true_label_probability_delta": 0.031441828348696035,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5455244706697809,
+          "likelihood_strength": 1.0,
+          "log_loss": 1.2323217925661563,
+          "mean_entropy_reduction": 0.07658377318436652,
+          "mean_true_label_probability_delta": 0.04110643040434953,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5262028025197714,
+          "likelihood_strength": 1.5,
+          "log_loss": 1.201393747355551,
+          "mean_entropy_reduction": 0.12882933351756107,
+          "mean_true_label_probability_delta": 0.05899463200998715,
+          "smoothing": 1.0,
+          "transition_count": 80
+        }
+      ],
+      "fold": 2,
+      "selected": {
+        "brier_score": 0.5104484943039264,
+        "likelihood_strength": 1.5,
+        "log_loss": 1.1886570002047994,
+        "mean_entropy_reduction": 0.20639827816317097,
+        "mean_true_label_probability_delta": 0.07981676957682773,
+        "smoothing": 0.5,
+        "transition_count": 80
+      },
+      "selection_metric": "validation transition log loss"
+    },
+    {
+      "candidates": [
+        {
+          "brier_score": 0.5463227855946615,
+          "likelihood_strength": 0.25,
+          "log_loss": 1.238981006526536,
+          "mean_entropy_reduction": 0.03925731590178254,
+          "mean_true_label_probability_delta": 0.018680558847994185,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5294617089197201,
+          "likelihood_strength": 0.5,
+          "log_loss": 1.2010196798393724,
+          "mean_entropy_reduction": 0.0833932279264915,
+          "mean_true_label_probability_delta": 0.03447536303341531,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5170850889916985,
+          "likelihood_strength": 0.75,
+          "log_loss": 1.1802637828776175,
+          "mean_entropy_reduction": 0.12914022912279138,
+          "mean_true_label_probability_delta": 0.04790898786990512,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5091747484723951,
+          "likelihood_strength": 1.0,
+          "log_loss": 1.1737201146165428,
+          "mean_entropy_reduction": 0.17464885498367932,
+          "mean_true_label_probability_delta": 0.05922519444315821,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5053702504114741,
+          "likelihood_strength": 1.5,
+          "log_loss": 1.1929517648558248,
+          "mean_entropy_reduction": 0.2575928100203211,
+          "mean_true_label_probability_delta": 0.07544632296255559,
+          "smoothing": 0.25,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5516371852541899,
+          "likelihood_strength": 0.25,
+          "log_loss": 1.2526553608637823,
+          "mean_entropy_reduction": 0.02804856715223481,
+          "mean_true_label_probability_delta": 0.014014589396506997,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5377954771948735,
+          "likelihood_strength": 0.5,
+          "log_loss": 1.2191803868853144,
+          "mean_entropy_reduction": 0.05943907882074292,
+          "mean_true_label_probability_delta": 0.026420530867594345,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5265467138608383,
+          "likelihood_strength": 0.75,
+          "log_loss": 1.1958816002400636,
+          "mean_entropy_reduction": 0.0925669837825055,
+          "mean_true_label_probability_delta": 0.037430729469212776,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5177491237386824,
+          "likelihood_strength": 1.0,
+          "log_loss": 1.181478500909949,
+          "mean_entropy_reduction": 0.12646770180415765,
+          "mean_true_label_probability_delta": 0.04719962949388301,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5077197590356661,
+          "likelihood_strength": 1.5,
+          "log_loss": 1.1750076854567928,
+          "mean_entropy_reduction": 0.19383537267677992,
+          "mean_true_label_probability_delta": 0.06319600985367294,
+          "smoothing": 0.5,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5566286729337071,
+          "likelihood_strength": 0.25,
+          "log_loss": 1.2657808964579444,
+          "mean_entropy_reduction": 0.01866269701601736,
+          "mean_true_label_probability_delta": 0.009761581507002114,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.546211573811324,
+          "likelihood_strength": 0.5,
+          "log_loss": 1.2394001146054239,
+          "mean_entropy_reduction": 0.039222552590015045,
+          "mean_true_label_probability_delta": 0.01875146842160883,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.537143064244147,
+          "likelihood_strength": 0.75,
+          "log_loss": 1.2181785554900053,
+          "mean_entropy_reduction": 0.0610688390155818,
+          "mean_true_label_probability_delta": 0.027035450889736256,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5292951580656112,
+          "likelihood_strength": 1.0,
+          "log_loss": 1.201669905679787,
+          "mean_entropy_reduction": 0.0837610057221821,
+          "mean_true_label_probability_delta": 0.034673005988674545,
+          "smoothing": 1.0,
+          "transition_count": 80
+        },
+        {
+          "brier_score": 0.5171659136941557,
+          "likelihood_strength": 1.5,
+          "log_loss": 1.1812406593362081,
+          "mean_entropy_reduction": 0.1305167262563909,
+          "mean_true_label_probability_delta": 0.04817020043034349,
+          "smoothing": 1.0,
+          "transition_count": 80
+        }
+      ],
+      "fold": 3,
+      "selected": {
+        "brier_score": 0.5091747484723951,
+        "likelihood_strength": 1.0,
+        "log_loss": 1.1737201146165428,
+        "mean_entropy_reduction": 0.17464885498367932,
+        "mean_true_label_probability_delta": 0.05922519444315821,
+        "smoothing": 0.25,
+        "transition_count": 80
+      },
+      "selection_metric": "validation transition log loss"
+    }
+  ],
+  "evaluation": "four-fold train/validation/test scenario groups",
+  "paired_statistics": {
+    "cheapest_first": {
+      "accuracy_difference": 0.15625,
+      "accuracy_difference_95_ci": [
+        0.0,
+        0.3125
+      ],
+      "bayesian_only_correct": 6,
+      "bootstrap_samples": 10000,
+      "cost_difference": -0.5625,
+      "cost_difference_95_ci": [
+        -1,
+        -0.1875
+      ],
+      "entropy_reduction_difference": 0.7823496498889778,
+      "entropy_reduction_difference_95_ci": [
+        0.5923552180800971,
+        0.9768585488396427
+      ],
+      "legacy_only_correct": 1,
+      "mcnemar_exact_p": 0.125,
+      "scenario_count": 32
+    },
+    "cost_adjusted_expected_information_gain": {
+      "accuracy_difference": 0.125,
+      "accuracy_difference_95_ci": [
+        0.0,
+        0.28125
+      ],
+      "bayesian_only_correct": 5,
+      "bootstrap_samples": 10000,
+      "cost_difference": -2.40625,
+      "cost_difference_95_ci": [
+        -3.09375,
+        -1.71875
+      ],
+      "entropy_reduction_difference": 1.0921100566500783,
+      "entropy_reduction_difference_95_ci": [
+        0.9139201185763551,
+        1.2585228028020943
+      ],
+      "legacy_only_correct": 1,
+      "mcnemar_exact_p": 0.21875,
+      "scenario_count": 32
+    },
+    "expected_information_gain": {
+      "accuracy_difference": 0.09375,
+      "accuracy_difference_95_ci": [
+        -0.03125,
+        0.25
+      ],
+      "bayesian_only_correct": 4,
+      "bootstrap_samples": 10000,
+      "cost_difference": -2.65625,
+      "cost_difference_95_ci": [
+        -3.5,
+        -1.84375
+      ],
+      "entropy_reduction_difference": 1.1144946693647784,
+      "entropy_reduction_difference_95_ci": [
+        0.9636407767785552,
+        1.258251110607824
+      ],
+      "legacy_only_correct": 1,
+      "mcnemar_exact_p": 0.375,
+      "scenario_count": 32
+    },
+    "fixed_order": {
+      "accuracy_difference": 0.1875,
+      "accuracy_difference_95_ci": [
+        0.0625,
+        0.34375
+      ],
+      "bayesian_only_correct": 6,
+      "bootstrap_samples": 10000,
+      "cost_difference": -0.53125,
+      "cost_difference_95_ci": [
+        -0.875,
+        -0.21875
+      ],
+      "entropy_reduction_difference": 0.7606265195163866,
+      "entropy_reduction_difference_95_ci": [
+        0.5851615145091995,
+        0.9421328003040033
+      ],
+      "legacy_only_correct": 0,
+      "mcnemar_exact_p": 0.03125,
+      "scenario_count": 32
+    },
+    "random": {
+      "accuracy_difference": 0.0625,
+      "accuracy_difference_95_ci": [
+        -0.0625,
+        0.1875
+      ],
+      "bayesian_only_correct": 3,
+      "bootstrap_samples": 10000,
+      "cost_difference": -0.40625,
+      "cost_difference_95_ci": [
+        -0.875,
+        -0.03125
+      ],
+      "entropy_reduction_difference": 0.826843187002509,
+      "entropy_reduction_difference_95_ci": [
+        0.6922595037401554,
+        0.9655732568035361
+      ],
+      "legacy_only_correct": 1,
+      "mcnemar_exact_p": 0.625,
+      "scenario_count": 32
+    },
+    "rule_based": {
+      "accuracy_difference": 0.21875,
+      "accuracy_difference_95_ci": [
+        0.09375,
+        0.375
+      ],
+      "bayesian_only_correct": 7,
+      "bootstrap_samples": 10000,
+      "cost_difference": -1.53125,
+      "cost_difference_95_ci": [
+        -2.0625,
+        -0.96875
+      ],
+      "entropy_reduction_difference": 1.1230180858716927,
+      "entropy_reduction_difference_95_ci": [
+        0.9846294186396012,
+        1.2466172001574443
+      ],
+      "legacy_only_correct": 0,
+      "mcnemar_exact_p": 0.015625,
+      "scenario_count": 32
+    }
+  },
+  "results": {
+    "bayesian_outcome": {
+      "cheapest_first": {
+        "average_actions": 3.1875,
+        "average_cost": 3.8125,
+        "average_entropy_reduction": 0.6406256008321406,
+        "corrected_after_evidence_rate": 0.7083333333333333,
+        "entropy_decreasing_step_rate": 0.6856547619047619,
+        "final_accuracy": 0.90625,
+        "initial_accuracy": 0.6875,
+        "maximum_probability_normalization_error": 1.1102230246251565e-16,
+        "mean_log_loss_change": -0.7222769025143453,
+        "mean_step_entropy_reduction": 0.2016629242323638,
+        "mean_true_label_probability_delta": 0.29447077781177744
+      },
+      "cost_adjusted_expected_information_gain": {
+        "average_actions": 2.25,
+        "average_cost": 3.3125,
+        "average_entropy_reduction": 0.913432707259375,
+        "corrected_after_evidence_rate": 0.5416666666666666,
+        "entropy_decreasing_step_rate": 0.8176169590643274,
+        "final_accuracy": 0.84375,
+        "initial_accuracy": 0.6875,
+        "maximum_probability_normalization_error": 1.3877787807814457e-16,
+        "mean_log_loss_change": -0.6747772427409935,
+        "mean_step_entropy_reduction": 0.4079577097525629,
+        "mean_true_label_probability_delta": 0.38377620108943417
+      },
+      "expected_information_gain": {
+        "average_actions": 2.15625,
+        "average_cost": 4.1875,
+        "average_entropy_reduction": 0.9499859805706046,
+        "corrected_after_evidence_rate": 0.41666666666666663,
+        "entropy_decreasing_step_rate": 0.8177083333333334,
+        "final_accuracy": 0.8125,
+        "initial_accuracy": 0.6875,
+        "maximum_probability_normalization_error": 1.3877787807814457e-16,
+        "mean_log_loss_change": -0.7340846949467115,
+        "mean_step_entropy_reduction": 0.4470644514168312,
+        "mean_true_label_probability_delta": 0.39279240458472625
+      },
+      "fixed_order": {
+        "average_actions": 3.25,
+        "average_cost": 3.875,
+        "average_entropy_reduction": 0.628388538794667,
+        "corrected_after_evidence_rate": 0.7083333333333333,
+        "entropy_decreasing_step_rate": 0.6524137931034483,
+        "final_accuracy": 0.90625,
+        "initial_accuracy": 0.6875,
+        "maximum_probability_normalization_error": 1.1102230246251565e-16,
+        "mean_log_loss_change": -0.7468321460914744,
+        "mean_step_entropy_reduction": 0.19362453495677956,
+        "mean_true_label_probability_delta": 0.2998940546550893
+      },
+      "random": {
+        "average_actions": 3.21875,
+        "average_cost": 6.21875,
+        "average_entropy_reduction": 0.663944072307476,
+        "corrected_after_evidence_rate": 0.375,
+        "entropy_decreasing_step_rate": 0.8215276103207138,
+        "final_accuracy": 0.78125,
+        "initial_accuracy": 0.6875,
+        "maximum_probability_normalization_error": 1.6653345369377348e-16,
+        "mean_log_loss_change": -0.48714273931262786,
+        "mean_step_entropy_reduction": 0.20777765364911988,
+        "mean_true_label_probability_delta": 0.24218961005845724
+      },
+      "rule_based": {
+        "average_actions": 1.96875,
+        "average_cost": 3.25,
+        "average_entropy_reduction": 0.9828469096287303,
+        "corrected_after_evidence_rate": 0.6666666666666666,
+        "entropy_decreasing_step_rate": 0.8226715686274509,
+        "final_accuracy": 0.90625,
+        "initial_accuracy": 0.6875,
+        "maximum_probability_normalization_error": 1.1102230246251565e-16,
+        "mean_log_loss_change": -0.8099182666208226,
+        "mean_step_entropy_reduction": 0.5001468313828227,
+        "mean_true_label_probability_delta": 0.4365867432283003
+      }
+    },
+    "legacy_text": {
+      "cheapest_first": {
+        "average_actions": 3.53125,
+        "average_cost": 4.375,
+        "average_entropy_reduction": -0.14172404905683722,
+        "corrected_after_evidence_rate": 0.16666666666666666,
+        "entropy_decreasing_step_rate": 0.1376409151193634,
+        "final_accuracy": 0.75,
+        "initial_accuracy": 0.6875,
+        "maximum_probability_normalization_error": 1.1102230246251565e-16,
+        "mean_log_loss_change": 0.09095966988368315,
+        "mean_step_entropy_reduction": -0.04023793046476154,
+        "mean_true_label_probability_delta": -0.0457168903950908
+      },
+      "cost_adjusted_expected_information_gain": {
+        "average_actions": 3.71875,
+        "average_cost": 5.71875,
+        "average_entropy_reduction": -0.17867734939070332,
+        "corrected_after_evidence_rate": 0.08333333333333333,
+        "entropy_decreasing_step_rate": 0.09196783819628647,
+        "final_accuracy": 0.71875,
+        "initial_accuracy": 0.6875,
+        "maximum_probability_normalization_error": 1.1102230246251565e-16,
+        "mean_log_loss_change": 0.13144118840796498,
+        "mean_step_entropy_reduction": -0.048157861946951125,
+        "mean_true_label_probability_delta": -0.05958764757458613
+      },
+      "expected_information_gain": {
+        "average_actions": 3.375,
+        "average_cost": 6.84375,
+        "average_entropy_reduction": -0.16450868879417374,
+        "corrected_after_evidence_rate": 0.08333333333333333,
+        "entropy_decreasing_step_rate": 0.1322817807192807,
+        "final_accuracy": 0.71875,
+        "initial_accuracy": 0.6875,
+        "maximum_probability_normalization_error": 1.1102230246251565e-16,
+        "mean_log_loss_change": 0.12769451081660377,
+        "mean_step_entropy_reduction": -0.04885918280104863,
+        "mean_true_label_probability_delta": -0.05529589122158167
+      },
+      "fixed_order": {
+        "average_actions": 3.5625,
+        "average_cost": 4.40625,
+        "average_entropy_reduction": -0.1322379807217196,
+        "corrected_after_evidence_rate": 0.20833333333333331,
+        "entropy_decreasing_step_rate": 0.16021634615384617,
+        "final_accuracy": 0.71875,
+        "initial_accuracy": 0.6875,
+        "maximum_probability_normalization_error": 1.1102230246251565e-16,
+        "mean_log_loss_change": 0.07529355274111843,
+        "mean_step_entropy_reduction": -0.03719553193723656,
+        "mean_true_label_probability_delta": -0.039613617970185123
+      },
+      "random": {
+        "average_actions": 3.46875,
+        "average_cost": 6.625,
+        "average_entropy_reduction": -0.16289911469503304,
+        "corrected_after_evidence_rate": 0.125,
+        "entropy_decreasing_step_rate": 0.1574889324385292,
+        "final_accuracy": 0.71875,
+        "initial_accuracy": 0.6875,
+        "maximum_probability_normalization_error": 1.1102230246251565e-16,
+        "mean_log_loss_change": 0.13666331986009317,
+        "mean_step_entropy_reduction": -0.04730213726571167,
+        "mean_true_label_probability_delta": -0.05941281069991656
+      },
+      "rule_based": {
+        "average_actions": 3.5625,
+        "average_cost": 4.78125,
+        "average_entropy_reduction": -0.14017117624296238,
+        "corrected_after_evidence_rate": 0.08333333333333333,
+        "entropy_decreasing_step_rate": 0.16201923076923078,
+        "final_accuracy": 0.6875,
+        "initial_accuracy": 0.6875,
+        "maximum_probability_normalization_error": 1.1102230246251565e-16,
+        "mean_log_loss_change": 0.0829296315767834,
+        "mean_step_entropy_reduction": -0.03967867561936749,
+        "mean_true_label_probability_delta": -0.042682449464744705
+      }
+    }
+  },
+  "seed": 175
+}

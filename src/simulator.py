@@ -28,6 +28,15 @@ class DiagnosticPolicy(Protocol):
     ) -> str | None: ...
 
 
+class DiagnosticBeliefUpdater(Protocol):
+    def update(
+        self,
+        prior: DiagnosisResult,
+        action_name: str,
+        outcome_code: str,
+    ) -> DiagnosisResult: ...
+
+
 @dataclass(frozen=True)
 class DiagnosticStep:
     step_index: int
@@ -113,6 +122,7 @@ def run_episode(
     max_actions: int = 4,
     max_cost: int = 8,
     min_actions: int = 0,
+    belief_updater: DiagnosticBeliefUpdater | None = None,
 ) -> EpisodeResult:
     state = make_state(record, max_actions=max_actions, max_cost=max_cost)
     initial = classifier.predict_one(state.incident)
@@ -139,7 +149,11 @@ def run_episode(
         before = current
         observation = execute_action(state, selected)
         outcome_code = state.oracle.action_outcomes[selected].outcome_code
-        current = classifier.predict_one(state.incident)
+        current = (
+            belief_updater.update(before, selected, outcome_code)
+            if belief_updater is not None
+            else classifier.predict_one(state.incident)
+        )
         steps.append(
             DiagnosticStep(
                 step_index=len(steps) + 1,

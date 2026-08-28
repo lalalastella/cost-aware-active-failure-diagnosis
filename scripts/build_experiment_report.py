@@ -323,13 +323,14 @@ def build_artifact(
             "id": "summary",
             "type": "markdown",
             "body": (
-                "## Rules narrowly lead; cost awareness helps only within the EIG pair\n\n"
+                "## Rules narrowly lead; calibrated evidence updates improve active diagnosis\n\n"
                 f"Manual rules produced the strongest mean macro F1 ({classification[0]['macro_f1']:.3f}), "
                 f"while TF-IDF/logistic regression reached {next(row['macro_f1'] for row in classification if row['model'] == 'tfidf logistic regression'):.3f} "
-                "with lower fold variation. Cost-adjusted EIG reduced average cost by "
-                f"{eig_reduction:.1%} relative to cost-agnostic EIG at the same final accuracy, "
-                "but cheapest-first was both cheaper and more accurate. These are synthetic-data baselines, "
-                "not evidence that EIG-per-cost is the best deployed policy."
+                "with lower fold variation. The B0 Bayesian updater gives positive mean entropy "
+                "reduction for every active policy. Rule-based, fixed-order, and cheapest-first "
+                "each reach 0.906 final accuracy, while rule-based has the lowest average cost "
+                "at 3.25. These synthetic results support the updater correction, not a universal "
+                "deployed-policy ranking."
             ),
         },
         {"id": "headline_metrics", "type": "metric-strip", "cardIds": ["best_f1", "retrieval_mrr", "eig_reduction", "scenario_count"]},
@@ -351,11 +352,12 @@ def build_artifact(
             "type": "markdown",
             "sourceId": "offline_active",
             "body": (
-                "## Cheapest-first remains the strongest measured active baseline\n\n"
-                "Cheapest-first reaches 0.750 final accuracy at 4.38 average cost. "
-                f"EIG-per-cost reduces the EIG pair's cost from {eig_cost:.2f} to {eig_cost_aware:.2f}, "
-                "but both finish at 0.719 accuracy. The action traces therefore support a narrow cost-efficiency claim, "
-                "not an overall policy win."
+                "## B0 corrects the sequential belief update\n\n"
+                "The legacy text updater diluted initial TF-IDF evidence and evaluated multi-observation "
+                "states outside its training distribution. The calibrated Bayesian outcome updater "
+                "makes average entropy reduction positive for all six policies. Rule-based reaches "
+                "0.906 final accuracy at 3.25 average cost; fixed-order and cheapest-first also reach "
+                "0.906. Paired accuracy gains are statistically resolved for some, not all, policies."
             ),
         },
         {"id": "policy_chart_block", "type": "chart", "chartId": "policy_cost", "layout": "full"},
@@ -406,8 +408,8 @@ def build_artifact(
                 "- Four independent scenarios per label produce wide fold uncertainty.\n"
                 "- Retrieval relevance by label may overstate practical similarity.\n"
                 "- The dependency-free nearest-neighbor result is TF-IDF based; the sentence-transformer run remains pending.\n"
-                "- Instruction-only and RAG LLM measurements remain pending a frozen local model choice.\n"
-                "- Active-policy comparisons use a learned update classifier and shared stopping rules; results may change with calibration."
+                "- Automated C1-A judgments are not a substitute for human relevance labels.\n"
+                "- The calibrated updater assumes stationary train-derived action-outcome likelihoods; real observations may be noisy or contradictory."
             ),
         },
         {
@@ -415,9 +417,9 @@ def build_artifact(
             "type": "markdown",
             "body": (
                 "## Recommended next steps\n\n"
-                "1. Freeze and run one sentence-transformer model across all four folds.\n"
-                "2. Freeze one local instruction model, then run instruction-only and RAG prompts with temperature zero.\n"
-                "3. Add more independent scenarios before making strong per-label or policy-ranking claims.\n"
+                "1. Compare rule-based, LLM-only, RAG-LLM, and hybrid action selection on the frozen B0 state.\n"
+                "2. Add more independent scenarios before making strong per-label or policy-ranking claims.\n"
+                "3. Optionally calibrate C1-A on a small independently labeled human subset.\n"
                 "4. Prioritize human-authored paraphrases and noisy/inconclusive action outcomes in the next dataset version."
             ),
         },

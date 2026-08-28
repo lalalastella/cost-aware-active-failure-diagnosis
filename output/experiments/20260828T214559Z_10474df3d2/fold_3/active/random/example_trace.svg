@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400">
+<rect width="100%" height="100%" fill="white"/>
+<text x="24" y="28" font-family="sans-serif" font-size="18" font-weight="bold">Diagnostic trace: incident_016_v00</text>
+<text x="24" y="46" font-family="sans-serif" font-size="10" fill="#4b5563">Root-cause probability after each paid diagnostic action</text>
+<text x="18" y="185.0" transform="rotate(-90 18 185.0)" text-anchor="middle" font-family="sans-serif" font-size="10">Probability</text>
+<line x1="70" y1="310.0" x2="690" y2="310.0" stroke="#e5e7eb"/>
+<text x="62" y="314.0" text-anchor="end" font-family="sans-serif" font-size="10">0.0</text>
+<line x1="70" y1="260.0" x2="690" y2="260.0" stroke="#e5e7eb"/>
+<text x="62" y="264.0" text-anchor="end" font-family="sans-serif" font-size="10">0.2</text>
+<line x1="70" y1="210.0" x2="690" y2="210.0" stroke="#e5e7eb"/>
+<text x="62" y="214.0" text-anchor="end" font-family="sans-serif" font-size="10">0.4</text>
+<line x1="70" y1="160.0" x2="690" y2="160.0" stroke="#e5e7eb"/>
+<text x="62" y="164.0" text-anchor="end" font-family="sans-serif" font-size="10">0.6</text>
+<line x1="70" y1="109.99999999999999" x2="690" y2="109.99999999999999" stroke="#e5e7eb"/>
+<text x="62" y="113.99999999999999" text-anchor="end" font-family="sans-serif" font-size="10">0.8</text>
+<line x1="70" y1="60.0" x2="690" y2="60.0" stroke="#e5e7eb"/>
+<text x="62" y="64.0" text-anchor="end" font-family="sans-serif" font-size="10">1.0</text>
+<polyline points="70.0,287.1 225.0,285.4 380.0,288.5 535.0,277.6 690.0,277.6" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="698" y="72" font-family="sans-serif" font-size="9" fill="#2563eb">authentication_authorization</text>
+<polyline points="70.0,281.0 225.0,278.9 380.0,282.8 535.0,269.0 690.0,269.0" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<text x="698" y="86" font-family="sans-serif" font-size="9" fill="#7c3aed">configuration_error</text>
+<polyline points="70.0,249.1 225.0,244.6 380.0,252.8 535.0,223.9 690.0,223.9" fill="none" stroke="#db2777" stroke-width="2"/>
+<text x="698" y="100" font-family="sans-serif" font-size="9" fill="#db2777">network_communication</text>
+<polyline points="70.0,265.7 225.0,262.4 380.0,268.4 535.0,303.0 690.0,303.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="698" y="114" font-family="sans-serif" font-size="9" fill="#dc2626">external_dependency_failure</text>
+<polyline points="70.0,275.5 225.0,273.0 380.0,277.6 535.0,304.6 690.0,304.6" fill="none" stroke="#ea580c" stroke-width="2"/>
+<text x="698" y="128" font-family="sans-serif" font-size="9" fill="#ea580c">resource_exhaustion</text>
+<polyline points="70.0,286.0 225.0,284.2 380.0,269.4 535.0,276.1 690.0,276.1" fill="none" stroke="#ca8a04" stroke-width="2"/>
+<text x="698" y="142" font-family="sans-serif" font-size="9" fill="#ca8a04">timeout_performance_degradation</text>
+<polyline points="70.0,290.9 225.0,307.7 380.0,306.4 535.0,304.6 690.0,304.6" fill="none" stroke="#16a34a" stroke-width="2"/>
+<text x="698" y="156" font-family="sans-serif" font-size="9" fill="#16a34a">inconsistent_system_state</text>
+<polyline points="70.0,294.7 225.0,293.6 380.0,284.2 535.0,271.2 690.0,271.2" fill="none" stroke="#0891b2" stroke-width="2"/>
+<text x="698" y="170" font-family="sans-serif" font-size="9" fill="#0891b2">data_schema_mismatch</text>
+<text x="70.0" y="330" transform="rotate(-25 70.0 330)" text-anchor="end" font-family="sans-serif" font-size="9">initial</text>
+<text x="225.0" y="330" transform="rotate(-25 225.0 330)" text-anchor="end" font-family="sans-serif" font-size="9">inspect_application_state</text>
+<text x="380.0" y="330" transform="rotate(-25 380.0 330)" text-anchor="end" font-family="sans-serif" font-size="9">replay_request</text>
+<text x="535.0" y="330" transform="rotate(-25 535.0 330)" text-anchor="end" font-family="sans-serif" font-size="9">check_service_health</text>
+<text x="690.0" y="330" transform="rotate(-25 690.0 330)" text-anchor="end" font-family="sans-serif" font-size="9">inspect_recent_logs</text>
+<text x="24" y="382" font-family="sans-serif" font-size="11">True: network_communication | Final: network_communication | Cost: 8</text>
+</svg>

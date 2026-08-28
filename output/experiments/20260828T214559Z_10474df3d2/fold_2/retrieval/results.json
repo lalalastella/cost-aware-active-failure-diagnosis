@@ -1,0 +1,2882 @@
+[
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.3480307454357487,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.34551111664335576,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_003",
+        "incident_id": "incident_003_v00",
+        "key_observation": "The configured key ID was revoked after rotation.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.31875963974401283,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_009_v11",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4024403271083757,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.3888837218582957,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.36912225386535497,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_020_v03",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.5245069432842292,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.31723451175004397,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3019774979543645,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_013_v05",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3758414294653076,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3755734594976676,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.37422059213861447,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_022_v06",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5862643377565359,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5052151198169423,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.2699954034842288,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_027_v07",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4952020938636482,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.32893589248732785,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3194959954762378,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_013_v08",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.523915999314724,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.31044406411935055,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.29564501679692756,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_013_v03",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.46473774163072445,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.311503618814158,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3094512980745638,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_013_v09",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.392916937356357,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3922464818606117,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3776364751385353,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_004_v01",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.5462908796780661,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.32492676202171583,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.31081178773040696,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_013_v00",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.40213177179270676,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.38487636103255,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.36857729650329174,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_004_v05",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4218292797849592,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3646034144283794,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3612704669230435,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_022_v08",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.6217620046974294,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.4730199086104426,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.2677822338000029,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_027_v08",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.41976641506979373,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.35693290454762777,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3192009842895346,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_029_v06",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.5024951102560378,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.33408860473267477,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_003",
+        "incident_id": "incident_003_v00",
+        "key_observation": "The configured key ID was revoked after rotation.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3198881539958802,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_009_v00",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.41507953401344605,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4001442460456652,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.38084518967905645,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_004_v00",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.6108779619789186,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5106073929629722,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.29480860870090686,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_027_v06",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3389879572559043,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.33623089882999574,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.33579232529346137,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_004_v11",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4018288460757604,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.33701269345135226,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.33555930723500976,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_022_v07",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.46074072564935853,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.3659515539154313,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3452868928484173,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_013_v04",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.41507953401344605,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4001442460456652,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.38084518967905645,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_004_v04",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3896013488465014,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3322863753685575,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3317332970777314,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_007_v06",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.47822509696373783,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.43928933192878433,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3343882334731161,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_020_v02",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5529732534754284,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.4089743841240724,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.28784160324130753,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_027_v11",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.442878872743327,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4068208995471047,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.36925804481754226,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_020_v09",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.353988647963346,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.35092345971823413,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3417718082177051,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_004_v09",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.39891563719614026,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.32985276900304245,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_003",
+        "incident_id": "incident_003_v00",
+        "key_observation": "The configured key ID was revoked after rotation.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.30211052096656177,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_009_v09",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.5453680776254642,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.31044406411935055,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.29564501679692756,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_013_v10",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.6085745491904349,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5099912890085435,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.288712174907041,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_027_v00",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.46019467439706513,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.3583568562917379,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_003",
+        "incident_id": "incident_003_v00",
+        "key_observation": "The configured key ID was revoked after rotation.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3431248824624142,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_009_v04",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4022049324624572,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.34476005742217175,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.33836336460415145,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_007_v05",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3853913125604949,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.35835227467037645,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.32948302016348074,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_029_v05",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.5256901052137117,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3241181618618609,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.32305203421907636,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_013_v07",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.4256026999181539,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.42351203532537307,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4019518803433574,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_004_v10",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3801578832317655,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3788172140888559,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.37438706031002117,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_022_v02",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5648887541694398,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.517479625000833,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.2771198219363864,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_027_v02",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3718824104314117,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.35254981574145794,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.3444839481616527,
+        "useful_action": "validate_payload_schema"
+      }
+    ],
+    "query_incident_id": "incident_022_v01",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.39393001904117847,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.33752293191975075,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.33271031776577986,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_007_v04",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.45608507178187474,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3950707144446853,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.38059971850523916,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_020_v04",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.36298865787534096,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.35731831163629263,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.2960524552578977,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_029_v09",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.5461899102567132,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.3206913242286977,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3062855240706241,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_013_v06",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.51446961510285,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.33637660023864113,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_003",
+        "incident_id": "incident_003_v00",
+        "key_observation": "The configured key ID was revoked after rotation.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3221497992316998,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_009_v05",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.6001161159997486,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.500864227153261,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.2742846570506841,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_027_v05",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4725287588405718,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.31416519387954056,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_003",
+        "incident_id": "incident_003_v00",
+        "key_observation": "The configured key ID was revoked after rotation.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3008115885912917,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_009_v07",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3969192571040932,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.36914295746862413,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.34080525706138215,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_029_v08",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3741503050148974,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.35015595381213455,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.30224662080372,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_029_v03",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4006031899397229,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.35941299472029115,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.3518066550438885,
+        "useful_action": "validate_payload_schema"
+      }
+    ],
+    "query_incident_id": "incident_007_v10",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.37613017679112504,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3621833907222484,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3218972785753499,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_029_v01",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.381352595231557,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.36754622255106173,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3588904971446838,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_004_v08",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4276340703007392,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.34087688509119823,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3292398819279219,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_007_v01",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.37339388856337546,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.35995852306322335,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3594420627306333,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_004_v07",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.39078285999039714,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.36343598372469815,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3355363859790818,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_029_v00",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.406929028535946,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3905395095907187,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.37312352870014054,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_004_v03",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.39078285999039714,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.36343598372469815,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3355363859790818,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_029_v04",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5851546562465788,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5040615604960023,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.26821216866440595,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_027_v09",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.39393001904117847,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.33752293191975075,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.33271031776577986,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_007_v00",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4467049151720207,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4103539858113028,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.37277204514750883,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_020_v00",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4295595529250291,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3946038395799315,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.3584643634262439,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_020_v07",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.42616132695708286,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.3523815078467042,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_003",
+        "incident_id": "incident_003_v00",
+        "key_observation": "The configured key ID was revoked after rotation.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.322744481534331,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_009_v01",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3812702390903501,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3266759138202852,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.32201796326957516,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_007_v07",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.36695753276871823,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3279401172674722,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.3204372866265819,
+        "useful_action": "validate_payload_schema"
+      }
+    ],
+    "query_incident_id": "incident_022_v09",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4464370189393538,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3825316760234863,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.34430404551949784,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_007_v02",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3969192571040932,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.36914295746862413,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.34080525706138215,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_029_v02",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.40075186724650824,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3433679553911244,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3384719992179058,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_007_v08",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.35585338123737364,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3551499051680317,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3045441234452153,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_029_v11",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.40859472293667376,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.32570018642668885,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.31458129199442764,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_007_v09",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4318411392749922,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.3437350061959848,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3263657397113208,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_022_v11",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4814651852395805,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.3167393344537781,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.30426646079166036,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_013_v01",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.5669999733030737,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.32492676202171583,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.31081178773040696,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_013_v02",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.41723684299476144,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_005",
+        "incident_id": "incident_005_v00",
+        "key_observation": "The effective catalog host differs from the staging deployment manifest.",
+        "root_cause": "configuration_error",
+        "similarity": 0.33258901772096194,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.32123494937380975,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_007_v11",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3807346622128558,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.35631805456145543,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.30756560541117167,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_029_v10",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4297750373044451,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.36922807425327436,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_003",
+        "incident_id": "incident_003_v00",
+        "key_observation": "The configured key ID was revoked after rotation.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.35354367900641726,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_009_v02",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.6074873990387828,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.508819563084615,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.2868647849115715,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_027_v01",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.39487486331668475,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3650678115234395,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.36349343603073986,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_022_v00",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.5063016124000599,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.32087182344574494,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_003",
+        "incident_id": "incident_003_v00",
+        "key_observation": "The configured key ID was revoked after rotation.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.32007708688427294,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_009_v06",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.44249996304257444,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.40644391767744265,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.3684369989417021,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_020_v06",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5329715924212932,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.42744916978395076,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3258959352532456,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_027_v04",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3692726996846247,
+        "useful_action": "validate_credentials"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.36451512020378485,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_032",
+        "incident_id": "incident_032_v00",
+        "key_observation": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3129822174670457,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_029_v07",
+    "true_label": "inconsistent_system_state"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.4558871413406021,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.41378755471672196,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.2934470019018185,
+        "useful_action": "validate_configuration"
+      }
+    ],
+    "query_incident_id": "incident_027_v10",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_026",
+        "incident_id": "incident_026_v00",
+        "key_observation": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.5167152716019761,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_028",
+        "incident_id": "incident_028_v00",
+        "key_observation": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "root_cause": "data_schema_mismatch",
+        "similarity": 0.41248213108545995,
+        "useful_action": "validate_payload_schema"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.31376315772669894,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_027_v03",
+    "true_label": "data_schema_mismatch"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4218292797849592,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3837800446773375,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.3646034144283794,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_022_v04",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.5521194321138467,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.3296857564824099,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_003",
+        "incident_id": "incident_003_v00",
+        "key_observation": "The configured key ID was revoked after rotation.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3156724490028045,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_009_v08",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.34691356521577316,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.34257780884660133,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.31147024081517244,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_007_v03",
+    "true_label": "configuration_error"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4619739358813388,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.42436129544496204,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.3851788893507973,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_020_v01",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.41126829949633015,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3952820978831092,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.3771828285008019,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_004_v06",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.45608507178187474,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3950707144446853,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.38059971850523916,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_020_v08",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4360223223243057,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3998980354685299,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_001",
+        "incident_id": "incident_001_v00",
+        "key_observation": "The presented token expired four minutes before the first failed request.",
+        "root_cause": "authentication_authorization",
+        "similarity": 0.35235967069191054,
+        "useful_action": "validate_credentials"
+      }
+    ],
+    "query_incident_id": "incident_020_v10",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.44543674451201676,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.3254290285951384,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.32520090155530107,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_009_v10",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4680912830639652,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.38347883389882803,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.36925804481754226,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_020_v11",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.40441443522349624,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3186512003427832,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.3165517882407677,
+        "useful_action": "check_service_health"
+      }
+    ],
+    "query_incident_id": "incident_013_v11",
+    "true_label": "network_communication"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4338565398186176,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_018",
+        "incident_id": "incident_018_v00",
+        "key_observation": "Nearly all request time is database lock wait, not execution.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.3984061930099025,
+        "useful_action": "profile_request"
+      },
+      {
+        "base_scenario_id": "scenario_014",
+        "incident_id": "incident_014_v00",
+        "key_observation": "DNS resolves, but TCP port 6379 is denied by the new egress policy.",
+        "root_cause": "network_communication",
+        "similarity": 0.35951838039870876,
+        "useful_action": "test_connectivity"
+      }
+    ],
+    "query_incident_id": "incident_020_v05",
+    "true_label": "timeout_performance_degradation"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.37091143410646144,
+        "useful_action": "inspect_resource_usage"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.37072681505835225,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_024",
+        "incident_id": "incident_024_v00",
+        "key_observation": "The container is throttled during 76 percent of scheduled CPU time.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.36649863474836925,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_022_v10",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.38736404392316115,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.3557039626544991,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_023",
+        "incident_id": "incident_023_v00",
+        "key_observation": "Pool utilization is 100 percent with a growing waiter queue.",
+        "root_cause": "resource_exhaustion",
+        "similarity": 0.3555798316383884,
+        "useful_action": "inspect_resource_usage"
+      }
+    ],
+    "query_incident_id": "incident_022_v03",
+    "true_label": "resource_exhaustion"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.433528346112962,
+        "useful_action": "inspect_application_state"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.4327885931662744,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_019",
+        "incident_id": "incident_019_v00",
+        "key_observation": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "root_cause": "timeout_performance_degradation",
+        "similarity": 0.4114030334806554,
+        "useful_action": "profile_request"
+      }
+    ],
+    "query_incident_id": "incident_004_v02",
+    "true_label": "authentication_authorization"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_012",
+        "incident_id": "incident_012_v00",
+        "key_observation": "Search cluster health is red with unavailable primary shards.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.5174959689740783,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_015",
+        "incident_id": "incident_015_v00",
+        "key_observation": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "root_cause": "network_communication",
+        "similarity": 0.29126086858164196,
+        "useful_action": "test_connectivity"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.2910279180033228,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_009_v03",
+    "true_label": "external_dependency_failure"
+  },
+  {
+    "cases": [
+      {
+        "base_scenario_id": "scenario_010",
+        "incident_id": "incident_010_v00",
+        "key_observation": "Managed database reports a failover in progress and read-only primary.",
+        "root_cause": "external_dependency_failure",
+        "similarity": 0.4128188581582294,
+        "useful_action": "check_service_health"
+      },
+      {
+        "base_scenario_id": "scenario_008",
+        "incident_id": "incident_008_v00",
+        "key_observation": "An empty environment variable was parsed as pool size zero.",
+        "root_cause": "configuration_error",
+        "similarity": 0.37750861982107176,
+        "useful_action": "validate_configuration"
+      },
+      {
+        "base_scenario_id": "scenario_031",
+        "incident_id": "incident_031_v00",
+        "key_observation": "Workflow is completed at version 9; job record remains running at version 8.",
+        "root_cause": "inconsistent_system_state",
+        "similarity": 0.35322138542139636,
+        "useful_action": "inspect_application_state"
+      }
+    ],
+    "query_incident_id": "incident_022_v05",
+    "true_label": "resource_exhaustion"
+  }
+]

@@ -70,13 +70,23 @@ The current validated HTML report is at
 
 ## Validated results
 
-### Original offline prototype
+### Offline prototype and calibrated active diagnosis
 
-Run `20260814T170401Z_fd72c8094b` is ready to share with caveats. Manual rules
+The original run `20260814T170401Z_fd72c8094b` establishes the classification,
+retrieval, robustness, and legacy active-policy baselines. Manual rules
 reach 0.590 mean macro F1, while TF-IDF/logistic regression reaches 0.583 with
-substantially lower fold variation. Cheapest-first reaches 0.750 final active
-accuracy at 4.38 average cost. Cost-adjusted EIG reduces cost by 16.4% relative
-to EIG at the same 0.719 accuracy, but it does not beat cheapest-first overall.
+substantially lower fold variation.
+
+B0 identifies a defect in the legacy text-reclassification updater: repeated
+observation appends dilute the initial TF-IDF evidence, and the classifier is
+trained on only single-observation states but evaluated on multi-observation
+states. The corrected canonical run `20260828T214559Z_10474df3d2` uses a
+train-only Bayesian outcome model whose smoothing and update strength are selected
+on validation transitions. All six policies now reduce entropy on average
+(+0.628 to +0.983). Rule-based, fixed-order, and cheapest-first each reach 0.906
+final accuracy at average costs 3.25, 3.88, and 3.81, respectively. Paired
+scenario intervals support the probability-quality and cost correction broadly;
+only some accuracy differences are statistically resolved at 32 scenarios.
 
 The independent validator recomputed 1,040 saved-result and artifact checks with
 zero failures. These are synthetic results from 32 independent causal scenarios;
@@ -123,12 +133,14 @@ python3 scripts/analyze_controlled_rag.py
 python3 scripts/run_selective_rag.py
 python3 scripts/run_a6_statistics.py
 python3 scripts/run_c1a_relevance_audit.py analyze
+python3 scripts/run_b0_updater_audit.py
 ```
 
 See the [A4 controlled results](docs/a4-controlled-results.md),
 [A5 Selective RAG results](docs/a5-selective-rag-results.md), and
-[A6 statistical analysis](docs/a6-statistical-results.md), and
-[C1-A relevance audit](output/research/phase-5-relevance-audit/report.md). The complete research
+[A6 statistical analysis](docs/a6-statistical-results.md),
+[C1-A relevance audit](output/research/phase-5-relevance-audit/report.md), and
+[B0 active-updater results](docs/b0-active-updater-results.md). The complete research
 protocol and execution record are in [docs/research-expansion-plan.md](docs/research-expansion-plan.md).
 
 To run the actual sentence-embedding baseline, install `sentence-transformers`

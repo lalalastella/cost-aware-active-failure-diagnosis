@@ -579,11 +579,13 @@ def build_story():
         P("2.4 Active diagnosis", "h2"),
         P(
             "All policies use the same initial states, maximum of four actions, maximum cost "
-            "of eight, and stopping rule. The active updater is trained with initial "
-            "training incidents plus one single-action state for each training scenario/action."
+            "of eight, and stopping rule. B0 combines initial classifier probabilities with "
+            "train-only action-outcome likelihoods. Bayesian smoothing and update strength "
+            "are selected on validation transitions; held-out test labels are used only for "
+            "final evaluation."
         ),
         P(
-            "s_(t+1) = append(s_t, O(a_t))<br/>"
+            "p_(t+1)(y) proportional to p_t(y) * P(o_t | a_t, y)^lambda<br/>"
             "C_(t+1) = C_t + cost(a_t)<br/>"
             "a* = argmax_a EIG(a | s_t) / cost(a)",
             "code",
@@ -610,12 +612,13 @@ def build_story():
         ["5", "Final experiments and communication", "Complete", "Offline and full 2B/9B results validated; presentation assets ready"],
         ["A0-A6", "Controlled retrieval, Selective RAG, statistics", "Complete", "Grouped gates, bootstrap intervals, tables, and figures"],
         ["C1-A", "Automated retrieval-relevance audit", "Complete", "132 blind pairs, two judges, agreement, and adjudication"],
+        ["B0", "Calibrated sequential belief updater", "Complete", "Root cause isolated; six policies rerun and validated"],
     ]
     validation_data = [
         ["Validation measure", "Result"],
         ["Independent causal scenarios", str(quality["scenario_count"])],
         ["Generated incident rows", str(quality["incident_count"])],
-        ["Automated tests", "62 / 62 passing"],
+        ["Automated tests", "64 / 64 passing"],
         ["Dataset-quality checks", f"{sum(quality['checks'].values())} / {len(quality['checks'])} passing"],
         ["Duplicate incident IDs / feature rows", "0 / 0"],
         ["Independent experiment checks", f"{checks:,}"],
@@ -634,7 +637,7 @@ def build_story():
             "consistency and artifact integrity, not production generalization."
         ),
         P("3.2 Remaining research targets", "h2"),
-        bullet("B0: audit and calibrate the active posterior updater and its negative mean entropy reduction."),
+        bullet("B1: compare rule-based, LLM-only, RAG-LLM, and hybrid action selection on the frozen B0 state."),
         bullet("Optionally calibrate C1-A with a small two-reviewer human subset."),
         bullet("Add independently authored scenarios or external evaluation before stronger generalization claims."),
         bullet("Optionally compare sentence-transformer retrieval after the core Selective RAG contribution."),
@@ -736,10 +739,10 @@ def build_story():
         P("5. Active-Diagnosis Results", "h1"),
         P(
             "The active results aggregate 32 clean held-out episodes across four folds. "
-            f"Cheapest-first reaches {active['cheapest_first']['final_accuracy']:.3f} final "
-            f"accuracy at {active['cheapest_first']['average_cost']:.2f} average cost. "
-            f"Cost-adjusted EIG reduces the EIG pair's cost by {eig_savings:.1%} at the same "
-            "0.719 final accuracy, but it does not beat cheapest-first overall."
+            f"Rule-based reaches {active['rule_based']['final_accuracy']:.3f} final accuracy "
+            f"at {active['rule_based']['average_cost']:.2f} average cost. Fixed-order and "
+            "cheapest-first reach the same final accuracy. Every calibrated policy improves "
+            "over the shared 0.688 initial accuracy."
         ),
         horizontal_bar_chart(
             "Average diagnostic cost by policy",
@@ -778,10 +781,11 @@ def build_story():
         ),
         Spacer(1, 7),
         P(
-            "<b>Calibration warning.</b> Average entropy reduction is negative for every "
-            "policy, so final predictive entropy is higher on average than initial entropy. "
-            "Some wrong cases are corrected, but the probability update mechanism needs "
-            "calibration work before entropy-based policy claims are mature."
+            "<b>B0 updater audit.</b> The legacy updater diluted initial TF-IDF evidence and "
+            "evaluated multi-observation states outside its training distribution. The "
+            "validation-calibrated Bayesian replacement gives positive average entropy "
+            "reduction for all six policies (+0.628 to +0.983). Paired accuracy gains are "
+            "statistically resolved for fixed-order and rule-based, but not every policy."
         ),
         PageBreak(),
         P("6. Robustness, Ablations, and Limitations", "h1"),
@@ -880,11 +884,11 @@ def build_story():
             "The full 9B run covers 32 scenarios, but variants are correlated and seven "
             "scenarios still favor TF-IDF; sentence-transformer results remain unmeasured."
         ),
-        bullet("Active results may change after calibration or with ambiguous observations."),
+        bullet("The calibrated updater assumes stable train-derived outcome likelihoods; ambiguous or contradictory observations remain untested."),
         PageBreak(),
         P("7. Recommended Next Steps and Further Questions", "h1"),
         P("7.1 Recommended next steps", "h2"),
-        bullet("Audit and calibrate the active updater before integrating LLM action selection."),
+        bullet("Compare rule-based, LLM-only, RAG-LLM, and hybrid action selection on the frozen B0 state."),
         bullet("Optionally calibrate C1-A with a small independently labeled human subset."),
         bullet("Add more independent scenarios or an external evaluation set before strong generalization claims."),
         bullet("Keep recording model, prompt, parse failures, latency, and cache status."),
@@ -892,7 +896,7 @@ def build_story():
         bullet("Which scenario and perturbation groups explain the remaining 9B errors?"),
         bullet("Does EIG-per-cost remain competitive when outcomes can be inconclusive?"),
         bullet("Which confusion pairs persist after adding independent scenarios?"),
-        bullet("Can informative evidence reduce predictive entropy after calibration?"),
+        bullet("Can LLM or hybrid policies improve decisions without erasing B0's calibration and cost gains?"),
         PageBreak(),
         P("8. Resources Used and Research Background", "h1"),
         P("8.1 Implementation and experiment infrastructure", "h2"),
@@ -900,7 +904,7 @@ def build_story():
             "Python 3.10 or later and the Python standard library implement data contracts, "
             "deterministic generation, native TF-IDF models, retrieval, simulation, "
             "policies, metrics, persistence, and experiment orchestration. Pytest runs the "
-            "60 automated tests; ReportLab generates this PDF; Git and GitHub preserve "
+            "64 automated tests; ReportLab generates this PDF; Git and GitHub preserve "
             "version history and collaboration."
         ),
         P(
@@ -940,7 +944,8 @@ def build_story():
             f"HTML report; full LLM sessions {two_b_full['run'].name} and "
             f"{nine_b_full['run'].name}; the cross-model comparison report; and the "
             "controlled-retrieval, Selective RAG, and scenario-bootstrap artifacts under "
-            "output/research/, including the C1-A blind judgments and adjudication.",
+            "output/research/, including the C1-A blind judgments, adjudication, and "
+            "B0 updater audit.",
             "small",
         ),
     ]

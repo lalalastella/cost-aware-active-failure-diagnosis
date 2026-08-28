@@ -26,7 +26,9 @@ independent artifact validation. The provider-neutral LLM path is also implement
 and locally verified with frozen `qwen3.5:9b` and `qwen3.5:2b` models, each tested
 with and without training-only retrieval. No LLM training or fine-tuning is used.
 
-The latest validated offline run is `20260814T170401Z_fd72c8094b`. Its main findings
+The original validated run `20260814T170401Z_fd72c8094b` establishes the
+classification, retrieval, robustness, and legacy active-policy baselines. The
+corrected active-diagnosis run is `20260828T214559Z_10474df3d2`. The main findings
 are:
 
 - Manual rules have the highest mean macro F1 at 0.590, but their fold standard
@@ -34,12 +36,15 @@ are:
   0.583 macro F1 and is more stable across folds (standard deviation 0.052).
 - Training-only retrieval reaches Precision@3 of 0.423, Recall@3 of 0.634, and MRR
   of 0.689 under a same-root-cause relevance definition.
-- Cheapest-first is the strongest measured active baseline: 0.750 final accuracy
-  at 4.38 average cost. Cost-adjusted expected information gain reaches the same
-  0.719 accuracy as cost-agnostic information gain while reducing average cost
-  from 6.84 to 5.72, a 16.4% reduction within that policy pair.
-- The cost-aware result partially supports the original cost hypothesis, but it
-  does not establish cost-adjusted information gain as the best overall policy.
+- B0 traced the legacy updater's negative entropy reduction to repeated TF-IDF
+  text dilution and a single-observation versus multi-observation distribution
+  shift. A train-only Bayesian outcome updater corrects this behavior: all six
+  policies now have positive mean entropy reduction (+0.628 to +0.983).
+- Rule-based, fixed-order, and cheapest-first each reach 0.906 final accuracy.
+  Rule-based has the lowest average cost at 3.25; cost-adjusted EIG reaches 0.844
+  accuracy at 3.31 cost. Because only some paired accuracy differences are
+  statistically resolved, the strongest B0 conclusion is improved probability
+  quality and cost behavior rather than universal policy superiority.
 - In the complete four-fold comparison, frozen 9B + RAG reaches 0.792 +/- 0.134
   accuracy and 0.780 +/- 0.145 macro F1, exceeding TF-IDF at 0.630 and 0.583.
   RAG improves 9B accuracy on every fold. Both full LLM sessions contain 768
@@ -65,6 +70,13 @@ outcomes to the judges. Across 132 unique pairs, two isolated LLM judges achieve
 29 disagreements. The same-label Gold proxy is judged useful for 64/64 pairs, while
 Natural Top-3 is 43.8% useful and 22.9% potentially misleading. This is explicitly an
 automated diagnostic audit, not a human relevance study.
+
+B0 subsequently audits the sequential belief update itself. Outcome likelihoods
+are fit from training scenarios only, while additive smoothing and update strength
+are selected on validation transitions. Held-out test labels are used only for final
+evaluation. The corrected canonical run reproduces the non-active baseline results,
+passes 1,040 independent artifact checks with zero failures, and preserves the
+legacy updater as a reproducible control.
 
 ## 2. Approach/Algorithm
 
@@ -149,10 +161,16 @@ The cost-aware policy selects
 a* = argmax_a EIG(a | s_t) / cost(a).
 ```
 
-Outcome likelihoods are estimated from training-only simulator outcomes. The active
-updater is trained with initial training incidents plus one single-action state for
-each training scenario/action. This permits sequential evaluation without exposing
-held-out outcomes during fitting.
+Outcome likelihoods are estimated from training-only simulator outcomes. The B0
+updater applies a Bayesian correction,
+
+```text
+p_(t+1)(y) proportional_to p_t(y) * P(o_t | a_t, y)^lambda,
+```
+
+where additive smoothing and update strength `lambda` are selected on validation
+transitions. Held-out test labels are used only for final evaluation. This permits
+sequential belief updates without exposing held-out outcomes during fitting.
 
 ### 2.5 LLM and RAG implementation status
 
@@ -187,18 +205,19 @@ classifier. TF-IDF remains the efficient live-demo baseline for an 8 GB Mac; the
 | Week 5 | Validate results, finish model runs, report, demo, presentation | Complete | Offline and full 2B/9B results validated; presentation assets generated |
 | Expansion A0-A6 | Analyze RAG reliability, control context, implement Selective RAG, add statistics | Complete | Controlled results, grouped gates, bootstrap intervals, reports, tables, and figures |
 | Expansion C1-A | Audit retrieval relevance with isolated automated judges | Complete | 132 blind pairs, two judges, adjudication, agreement, and Help/Harm analysis |
+| Expansion B0 | Audit and calibrate the sequential belief updater | Complete | Root cause isolated; six calibrated policies validated on held-out scenarios |
 
-The current automated test suite contains 62 tests across classifiers, dataset,
+The current automated test suite contains 64 tests across classifiers, dataset,
 features, generation, LLM contracts, models, policies, quality, retrieval,
 scenarios, simulation, LLM sessions, controlled retrieval, selective gates, and
-scenario-aware statistics, and relevance-audit contracts. All 62 pass. The independent
+scenario-aware statistics, relevance-audit, and updater contracts. All 64 pass. The independent
 experiment validator recomputed 1,040 classification, retrieval, robustness, ablation, active-policy,
 budget, confusion-matrix, trace, and SVG checks with zero failures.
 
 ### 3.2 Remaining development targets
 
-1. Audit and calibrate the active posterior updater, whose measured mean entropy
-   reduction remains negative.
+1. Compare rule-based, LLM-only, RAG-LLM, and hybrid action selection on the frozen
+   B0 state under identical action and cost budgets.
 2. Optionally calibrate C1-A with a small two-reviewer human subset.
 3. Add independently authored scenarios or an external evaluation set to test
    generalization beyond the 32 synthetic causal scenarios.
@@ -217,11 +236,12 @@ ambiguous, delayed, noisy, and sometimes contradictory observations. The current
 environment is suitable for reproducible algorithm comparisons but likely
 overstates the clarity of both retrieval and active evidence.
 
-The active updater does not become better calibrated after evidence in the current
-run: average entropy reduction is negative for every measured policy, meaning final
-predictive entropy is higher on average than initial entropy. Some diagnoses are
-corrected, but the probability update mechanism needs calibration work before
-entropy-based policy claims can be treated as mature.
+The legacy active updater became less certain after evidence because it repeatedly
+appended observations to normalized TF-IDF text and evaluated multi-observation
+states outside its single-observation training distribution. B0 replaces that
+mechanism with a validation-calibrated Bayesian outcome update. Mean entropy
+reduction is now positive for every measured policy, although the deterministic
+synthetic oracle still likely overstates how cleanly real evidence updates beliefs.
 
 Finally, retrieval relevance is label-based and may reward cases that share a broad
 root-cause category without being operationally similar. The RAG experiment must
@@ -239,7 +259,7 @@ parse failures and unsupported explanations instead of silently discarding them.
 | Root-cause labels | 8 |
 | Incidents / scenarios per label | 48 / 4 |
 | Paired variant conditions | 12 |
-| Automated tests passing | 62 / 62 |
+| Automated tests passing | 64 / 64 |
 | Dataset audit checks passing | 8 / 8 |
 | Duplicate incident IDs | 0 |
 | Duplicate feature rows | 0 |
@@ -309,19 +329,19 @@ The active results aggregate 32 clean held-out episodes across the four folds.
 
 | Policy | Final accuracy | Avg. actions | Avg. cost | Initially wrong cases corrected |
 | --- | ---: | ---: | ---: | ---: |
-| Cheapest first | 0.750 | 3.53 | 4.38 | 0.167 |
-| Fixed order | 0.719 | 3.56 | 4.41 | 0.208 |
-| Cost-adjusted EIG | 0.719 | 3.72 | 5.72 | 0.083 |
-| Random | 0.719 | 3.47 | 6.62 | 0.125 |
-| EIG | 0.719 | 3.38 | 6.84 | 0.083 |
-| Rule based | 0.688 | 3.56 | 4.78 | 0.083 |
+| Rule based | 0.906 | 1.97 | 3.25 | 0.667 |
+| Fixed order | 0.906 | 3.25 | 3.88 | 0.708 |
+| Cheapest first | 0.906 | 3.19 | 3.81 | 0.708 |
+| Cost-adjusted EIG | 0.844 | 2.25 | 3.31 | 0.542 |
+| EIG | 0.812 | 2.16 | 4.19 | 0.417 |
+| Random | 0.781 | 3.22 | 6.22 | 0.375 |
 
-Initial accuracy is 0.688 for all policies. Cheapest-first improves final accuracy
-to 0.750 while remaining low cost. Cost-adjusted EIG reduces average cost by 16.4%
-relative to EIG at identical final accuracy, which supports the narrow claim that
-cost normalization improves this EIG pair. Because cheapest-first is both cheaper
-and more accurate, the broader claim that EIG-per-cost is the best policy is not
-supported.
+Initial accuracy is 0.688 for all policies. With the calibrated updater, every
+policy improves final accuracy and reduces predictive entropy. Rule-based is the
+lowest-cost policy and ties fixed-order and cheapest-first at 0.906 accuracy. Across
+paired scenarios, the accuracy gains over the legacy updater are statistically
+resolved for fixed-order and rule-based, but not for every policy. Therefore B0
+supports a broad calibration and cost correction, not a universal ranking claim.
 
 ### 4.6 Robustness and feature ablations
 
@@ -410,8 +430,8 @@ descriptive alignment rather than evidence that it learned semantic relevance.
   contradictory?
 - Which confusion pairs persist after adding independent scenarios and
   human-authored wording?
-- Can calibration improve so that informative evidence reduces predictive entropy
-  on average?
+- Do LLM-only, RAG-LLM, or hybrid action selectors improve the calibrated B0 state
+  under the same action and cost budgets?
 
 ## 5. Resources Used
 
@@ -420,7 +440,7 @@ descriptive alignment rather than evidence that it learned semantic relevance.
 - Python 3.10 or later and the Python standard library implement the data contracts,
   deterministic generation, native TF-IDF models, retrieval, simulation, policies,
   metrics, persistence, and experiment orchestration.
-- Pytest runs the 60 automated unit and integration tests. ReportLab generates the
+- Pytest runs the 64 automated unit and integration tests. ReportLab generates the
   course PDF; Git and GitHub preserve version history and collaboration.
 - Ollama provides local inference for the frozen `qwen3.5:2b` and `qwen3.5:9b`
   model tags. Neither model is trained or fine-tuned in this project. The full

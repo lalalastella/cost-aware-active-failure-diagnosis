@@ -31,6 +31,7 @@ from .policies import (
 )
 from .retrieval import TfidfNearestNeighborClassifier, TfidfRetriever
 from .simulator import EpisodeResult, augment_with_single_observations, run_episode
+from .updaters import select_calibrated_updater
 from .visualization import confusion_matrix_svg, diagnostic_trace_svg
 
 
@@ -132,6 +133,7 @@ def run_offline_experiments(
         "logistic_epochs": logistic_epochs,
         "active_max_actions": active_max_actions,
         "active_max_cost": active_max_cost,
+        "active_updater": "validation_calibrated_bayesian_outcome",
         "classifiers": list(_classifier_factories(seed, logistic_epochs)),
         "retriever": "tfidf_scenario_retriever",
         "policies": [
@@ -161,7 +163,7 @@ def run_offline_experiments(
             fold_index=fold_index,
             n_splits=n_folds,
         )
-        train, test = splits["train"], splits["test"]
+        train, validation, test = splits["train"], splits["validation"], splits["test"]
         fold_dir = f"fold_{fold_index}"
         for model_name, factory in _classifier_factories(seed + fold_index, logistic_epochs).items():
             classifier = factory().fit(train)
@@ -252,6 +254,12 @@ def run_offline_experiments(
             epochs=max(35, logistic_epochs // 2),
             seed=seed + fold_index,
         ).fit(active_training)
+        active_updater, updater_calibration = select_calibrated_updater(
+            train, validation, active_classifier
+        )
+        run.write_json(
+            f"{fold_dir}/active/updater-calibration.json", updater_calibration
+        )
         policies = [
             RandomPolicy(seed + fold_index),
             FixedOrderPolicy(),
@@ -273,6 +281,7 @@ def run_offline_experiments(
                     max_actions=active_max_actions,
                     max_cost=active_max_cost,
                     min_actions=1,
+                    belief_updater=active_updater,
                 )
                 for record in clean_test
             ]
