@@ -197,10 +197,20 @@ def cross_fitted_gates(rows: Sequence[dict[str, Any]], *, seed: int = 175) -> di
             decisions["learned"][key] = logistic_score(row, learned) >= learned["threshold"]
             decisions["oracle"][key] = _correct(row, True) and not _correct(row, False)
     ordered = sorted(rows, key=lambda row: row["incident_id"])
+    decision_rows = []
+    for row in ordered:
+        for name, mapping in decisions.items():
+            use_rag = mapping[row["incident_id"]]
+            prediction = row["rag_prediction"] if use_rag else row["instruction_prediction"]
+            decision_rows.append({"gate": name, "incident_id": row["incident_id"],
+                                  "base_scenario_id": row["base_scenario_id"], "fold": row["fold"],
+                                  "true_label": row["true_label"], "prediction": prediction,
+                                  "correct": prediction == row["true_label"], "use_rag": use_rag})
     return {
         "feature_names": list(FEATURE_NAMES), "fold_parameters": fold_parameters,
         "gates": {
             name: evaluate_decisions(ordered, [mapping[row["incident_id"]] for row in ordered])
             for name, mapping in decisions.items()
         },
+        "decision_rows": decision_rows,
     }

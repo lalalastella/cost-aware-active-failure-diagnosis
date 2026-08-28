@@ -95,7 +95,7 @@ Known research gaps:
 | A3 | Add controlled retrieval conditions | Complete | 2-4 days | Gold, random, hard, and mixed contexts pass leakage and balance checks |
 | A4 | Run controlled RAG experiments | Complete | 1-2 dev days plus runtime | Both models have 224 condition results; failure-aware comparison and scenario intervals are generated |
 | A5 | Implement selective RAG | Complete | 2-4 days | Seven gates are compared with four-fold grouped cross-fitting and leakage validation |
-| A6 | Add statistical analysis and report generation | In progress | 1-2 days | Scenario-level intervals, paired tests, tables, and figures regenerate automatically |
+| A6 | Add statistical analysis and report generation | Complete | 1-2 days | Scenario intervals, paired tests, fold summaries, tables, and figures regenerate automatically |
 | B0 | Audit and calibrate active updater | Pending | 3-5 days | Negative entropy behavior is explained or corrected and policies are rerun |
 | B1 | Unify retrieval/action/stop decisions | Blocked by B0 | 5-10 days | Common action space and value/cost evaluation work end to end |
 | C1 | Add human retrieval-relevance audit | Pending | 0.5-1 day plus annotation | Stratified sample, agreement score, and resolved labels are saved |
@@ -352,3 +352,4 @@ Detailed A0-A2 execution is maintained in
 | 2026-08-29 | Added the Windows Qwen 9B A4 runbook | Allow the collaborator to execute the identical frozen protocol with preflight, resume, validation, and cache-free handoff instructions |
 | 2026-08-29 | Completed A4 controlled retrieval for 2B and 9B and approved A5 | Gold evidence helps both models, while the controlled pilot shows materially greater distractor fragility for 2B |
 | 2026-08-29 | Completed A5 grouped cross-fitted Selective RAG evaluation | Learned/confidence gates reduce RAG invocation and harm while preserving or improving measured diagnostic accuracy |
+| 2026-08-29 | Completed A6 scenario-aware statistics and automatic reporting | Separate supported accuracy findings from cost-preservation claims and generate reusable publication artifacts |
