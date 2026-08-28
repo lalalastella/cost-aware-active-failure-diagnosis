@@ -1,0 +1,54 @@
+{
+  "models": {
+    "qwen3.5:2b": {
+      "folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "paired_case_count": 384,
+      "scenario_count": 32,
+      "variant_types": [
+        "clean",
+        "combined_stress",
+        "irrelevant_noise",
+        "missing_configuration",
+        "missing_http_status",
+        "missing_resource_usage",
+        "missing_service_health",
+        "missing_stack_trace",
+        "multiple_missing",
+        "numeric_jitter",
+        "paraphrase",
+        "paraphrase_noise"
+      ]
+    },
+    "qwen3.5:9b": {
+      "folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "paired_case_count": 384,
+      "scenario_count": 32,
+      "variant_types": [
+        "clean",
+        "combined_stress",
+        "irrelevant_noise",
+        "missing_configuration",
+        "missing_http_status",
+        "missing_resource_usage",
+        "missing_service_health",
+        "missing_stack_trace",
+        "multiple_missing",
+        "numeric_jitter",
+        "paraphrase",
+        "paraphrase_noise"
+      ]
+    }
+  },
+  "paired_case_count": 768,
+  "status": "validated"
+}

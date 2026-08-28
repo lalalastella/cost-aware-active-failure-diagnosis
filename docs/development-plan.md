@@ -9,6 +9,11 @@
 | Current phase | Offline suite and 2B four-fold LLM/RAG comparison validated; demo and final communication remain |
 | Source of truth | [prd.md](prd.md), [spec.md](spec.md), and [dataset.md](dataset.md) |
 
+Post-project research expansion is tracked separately in
+[research-expansion-plan.md](research-expansion-plan.md). That plan treats the
+completed course pipeline and 2B/9B results as the research baseline and records the
+automation-first selective-RAG and active-evidence-acquisition work.
+
 ## 1. Delivery principles
 
 - Preserve the frozen eight-label taxonomy.
