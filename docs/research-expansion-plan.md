@@ -93,7 +93,7 @@ Known research gaps:
 | A1 | Build unified research dataset | Complete | 1-2 days | Existing 2B/9B artifacts form one validated paired case table |
 | A2 | Automate RAG help/harm analysis | Complete | 1-2 days | Model, fold, label, scenario, and perturbation reports regenerate automatically |
 | A3 | Add controlled retrieval conditions | Complete | 2-4 days | Gold, random, hard, and mixed contexts pass leakage and balance checks |
-| A4 | Run controlled RAG experiments | Pending | 1-2 dev days plus runtime | Pilot is complete, validated, and supports a documented go/no-go decision |
+| A4 | Run controlled RAG experiments | In progress | 1-2 dev days plus runtime | Resumable runner and canonical reuse validation complete; 2B/9B inference remains |
 | A5 | Implement selective RAG | Pending | 2-4 days | Always, never, selective, and oracle gates are compared without leakage |
 | A6 | Add statistical analysis and report generation | Pending | 1-2 days | Scenario-level intervals, paired tests, tables, and figures regenerate automatically |
 | B0 | Audit and calibrate active updater | Pending | 3-5 days | Negative entropy behavior is explained or corrected and policies are rerun |
@@ -348,3 +348,4 @@ Detailed A0-A2 execution is maintained in
 | 2026-08-29 | Completed P1.4 qualitative review of 12 representative cases and approved six controlled retrieval conditions for A3 | Convert measured failure patterns into a bounded Phase 2 experiment |
 | 2026-08-29 | Completed A3 deterministic context generation and strict audit for 32 clean queries and seven conditions | Establish leakage-free, context-length-aware inputs before any new model calls |
 | 2026-08-29 | Changed matched controlled conditions from k=3 to k=2 and added Natural Top-2 | The nested split has only two training scenarios per label; k=3 Gold would leak validation data or duplicate a scenario |
+| 2026-08-29 | Implemented and dry-ran the A4 resumable exact-context runner | Reuse 64 canonical predictions per model and limit new inference to 160 calls per model while preserving provenance |

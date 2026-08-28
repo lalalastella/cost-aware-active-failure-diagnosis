@@ -40,3 +40,24 @@ This design constructs contexts only. A4 performs model calls and must save the 
 ordered contexts, prompt version, model identity, prediction, probabilities, latency,
 cache state, and errors.
 
+## A4 execution contract
+
+`scripts/run_controlled_rag_experiments.py` validates the supplied canonical session
+before reuse. The `none` condition reuses `diagnosis-v5` predictions and
+`natural_top3` reuses `rag-diagnosis-v5` predictions. This contributes 64 of 224
+query-condition predictions per model. The five new controlled conditions require
+160 model calls per model. Each condition is checkpointed after every prediction,
+so an interrupted run resumes without discarding completed work.
+
+Dry-run example:
+
+```bash
+python3 scripts/run_controlled_rag_experiments.py \
+  --model qwen3.5:2b \
+  --source-session output/llm-experiments/full_run_01_qwen3.5-2b_20260819T235312Z \
+  --dry-run
+```
+
+The completed run must contain 32 predictions for every condition, zero duplicate
+incident IDs, the frozen context hash for every new inference, and no fallback error
+when `--strict` is used.
