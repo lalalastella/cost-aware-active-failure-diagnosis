@@ -91,7 +91,11 @@ python3 scripts/build_experiment_report.py output/experiments/YOUR_RUN_ID
 
 This creates `output/reports/offline-validation/artifact.json` plus a SQLite
 snapshot containing the exact executed SQL sources declared by every report
-metric, chart, and table.
+metric, chart, and table. The script writes JSON; it intentionally rejects an
+`.html` output path so it cannot overwrite the committed portable report. The
+original styled HTML with three charts remains at
+`output/reports/offline-validation/report.html`, while B0 has its own run and
+audit artifacts.
 
 ## LLM suite
 

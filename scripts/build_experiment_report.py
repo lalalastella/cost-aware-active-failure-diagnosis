@@ -549,6 +549,11 @@ def main() -> None:
         default=ROOT / "output" / "reports" / "offline-validation" / "artifact.json",
     )
     args = parser.parse_args()
+    if args.output.suffix.lower() == ".html":
+        parser.error(
+            "--output is a JSON artifact path, not an HTML renderer target; "
+            "refusing to overwrite a portable HTML report"
+        )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     run_manifest = json.loads((args.run / "manifest.json").read_text())
     database_file = args.output.parent / f"report-data-{run_manifest['run_id']}.sqlite"

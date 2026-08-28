@@ -59,14 +59,18 @@ python3 scripts/audit_dataset.py
 python3 scripts/validate_experiment.py output/experiments/YOUR_RUN_ID
 ```
 
-Build the canonical report artifact and its reproducible SQLite source snapshot:
+Build the canonical JSON report artifact and its reproducible SQLite source snapshot.
+Do not use the committed portable HTML report as the `--output` target:
 
 ```bash
 python3 scripts/build_experiment_report.py output/experiments/YOUR_RUN_ID
 ```
 
-The current validated HTML report is at
-`output/reports/offline-validation/report.html`.
+The original validated portable HTML report, including its three charts, tables,
+styles, and source provenance, is preserved at
+`output/reports/offline-validation/report.html`. B0 is reported separately in the
+new canonical run, [B0 results](docs/b0-active-updater-results.md), and the updated
+project-status report so the original report is not destructively regenerated.
 
 ## Validated results
 
