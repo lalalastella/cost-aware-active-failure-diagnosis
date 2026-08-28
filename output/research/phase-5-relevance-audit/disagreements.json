@@ -1,0 +1,1904 @@
+{
+  "disagreement_count": 29,
+  "labels": [
+    "relevant",
+    "partially_relevant",
+    "irrelevant",
+    "potentially_misleading"
+  ],
+  "pairs": [
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_011",
+        "rationale": "A degraded broker could falsely steer diagnosis toward dependency availability despite the query's vendor HTTP 401 and legacy key evidence."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_011",
+        "rationale": "A broker leadership failure does not help diagnose a vendor authentication rejection tied to a rotated key."
+      },
+      "pair_id": "c1a_011",
+      "query": {
+        "configuration": {
+          "credential_alias": "vendor-sync-key",
+          "rotation_enabled": true
+        },
+        "error_message": "Vendor sync could not authenticate",
+        "http_status": 502,
+        "logs": [
+          "vendor response code=401 key_id=legacy-7",
+          "nightly sync aborted"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 502"
+        ],
+        "resource_usage": {
+          "cpu_percent": 16,
+          "memory_percent": 33
+        },
+        "service_health": {
+          "sync-worker": "healthy",
+          "vendor": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Broker reports the notifications partition without a leader.",
+        "diagnosis": "external_dependency_failure",
+        "incident": {
+          "configuration": {
+            "acks": "all",
+            "topic": "notifications"
+          },
+          "error_message": "Notification could not be queued",
+          "http_status": 503,
+          "logs": [
+            "publish rejected no leader for partition",
+            "notification task retained locally"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 25,
+            "memory_percent": 43
+          },
+          "service_health": {
+            "broker": "degraded",
+            "notification-api": "healthy"
+          }
+        },
+        "useful_action": "check_service_health"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 3,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_012",
+        "rationale": "Worker-queue delay is a plausible but unsupported competing explanation for a 502 whose visible upstream response is HTTP 401."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_012",
+        "rationale": "Worker-queue delay provides no diagnostic value for a vendor explicitly returning 401 for a legacy key ID."
+      },
+      "pair_id": "c1a_012",
+      "query": {
+        "configuration": {
+          "credential_alias": "vendor-sync-key",
+          "rotation_enabled": true
+        },
+        "error_message": "Vendor sync could not authenticate",
+        "http_status": 502,
+        "logs": [
+          "vendor response code=401 key_id=legacy-7",
+          "nightly sync aborted"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 502"
+        ],
+        "resource_usage": {
+          "cpu_percent": 16,
+          "memory_percent": 33
+        },
+        "service_health": {
+          "sync-worker": "healthy",
+          "vendor": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Requests wait 3.3 seconds for a worker and execute in under half a second.",
+        "diagnosis": "timeout_performance_degradation",
+        "incident": {
+          "configuration": {
+            "request_timeout_ms": 3000,
+            "worker_threads": 2
+          },
+          "error_message": "Request exceeded its service deadline",
+          "http_status": 504,
+          "logs": [
+            "request queued worker_wait_ms=3300",
+            "handler duration_ms=420"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 504"
+          ],
+          "resource_usage": {
+            "cpu_percent": 46,
+            "memory_percent": 57
+          },
+          "service_health": {
+            "api": "healthy"
+          }
+        },
+        "useful_action": "profile_request"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_019",
+        "rationale": "A broker outage is a plausible competing cause for repeated failures but conflicts with the query's healthy endpoints and wrong effective host."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_019",
+        "rationale": "A leaderless broker partition offers no diagnostic value for a catalog client using the wrong environment endpoint."
+      },
+      "pair_id": "c1a_019",
+      "query": {
+        "configuration": {
+          "catalog_host": "catalog.prod.internal",
+          "environment": "staging"
+        },
+        "error_message": "Catalog lookup could not be completed",
+        "http_status": 500,
+        "logs": [
+          "catalog client initialized endpoint=catalog.prod.internal",
+          "lookup failed after 3 attempts"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 500"
+        ],
+        "resource_usage": {
+          "cpu_percent": 22,
+          "memory_percent": 38
+        },
+        "service_health": {
+          "catalog-production": "healthy",
+          "catalog-staging": "healthy"
+        },
+        "stack_trace": "CatalogClient.lookup -> RetryPolicy.run -> LookupError"
+      },
+      "retrieved_demonstration": {
+        "action_result": "Broker reports the notifications partition without a leader.",
+        "diagnosis": "external_dependency_failure",
+        "incident": {
+          "configuration": {
+            "acks": "all",
+            "topic": "notifications"
+          },
+          "error_message": "Notification could not be queued",
+          "http_status": 503,
+          "logs": [
+            "publish rejected no leader for partition",
+            "notification task retained locally"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 25,
+            "memory_percent": 43
+          },
+          "service_health": {
+            "broker": "degraded",
+            "notification-api": "healthy"
+          }
+        },
+        "useful_action": "check_service_health"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "partially_relevant",
+        "pair_id": "c1a_024",
+        "rationale": "Profiling request time is useful for both 504s, but database lock wait differs from cancellation by a configured 250 ms deadline."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_024",
+        "rationale": "Database lock wait is a strong competing timeout mechanism unsupported by the query's explicit 250-millisecond cancellation setting."
+      },
+      "pair_id": "c1a_024",
+      "query": {
+        "configuration": {
+          "pricing_timeout_ms": 250,
+          "recommended_timeout_ms": 1000
+        },
+        "error_message": "Pricing lookup timed out",
+        "http_status": 504,
+        "logs": [
+          "pricing request cancelled at 250ms",
+          "pricing server completed duration_ms=410"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 504"
+        ],
+        "resource_usage": {
+          "cpu_percent": 28,
+          "memory_percent": 46
+        },
+        "service_health": {
+          "pricing": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Nearly all request time is database lock wait, not execution.",
+        "diagnosis": "timeout_performance_degradation",
+        "incident": {
+          "configuration": {
+            "request_timeout_ms": 5000,
+            "transaction_isolation": "read_committed"
+          },
+          "error_message": "Order update took too long",
+          "http_status": 504,
+          "logs": [
+            "update order waited 6120ms for row lock",
+            "request deadline exceeded"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 504"
+          ],
+          "resource_usage": {
+            "cpu_percent": 41,
+            "memory_percent": 50
+          },
+          "service_health": {
+            "orders-db": "healthy"
+          }
+        },
+        "useful_action": "profile_request"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "partially_relevant",
+        "pair_id": "c1a_025",
+        "rationale": "The serialization example shares timeout profiling but does not closely match the query's premature configured deadline."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_025",
+        "rationale": "A genuinely slow serialization path could redirect diagnosis toward performance even though the pricing server finishes within the recommended timeout."
+      },
+      "pair_id": "c1a_025",
+      "query": {
+        "configuration": {
+          "pricing_timeout_ms": 250,
+          "recommended_timeout_ms": 1000
+        },
+        "error_message": "Pricing lookup timed out",
+        "http_status": 504,
+        "logs": [
+          "pricing request cancelled at 250ms",
+          "pricing server completed duration_ms=410"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 504"
+        ],
+        "resource_usage": {
+          "cpu_percent": 28,
+          "memory_percent": 46
+        },
+        "service_health": {
+          "pricing": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "JSON serialization consumes 6.8 seconds for 85,000 items.",
+        "diagnosis": "timeout_performance_degradation",
+        "incident": {
+          "configuration": {
+            "gateway_timeout_ms": 5000,
+            "page_limit": 100000
+          },
+          "error_message": "Export preview timed out",
+          "http_status": 504,
+          "logs": [
+            "serialized items=85000 duration_ms=6800",
+            "gateway closed response stream"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 504"
+          ],
+          "resource_usage": {
+            "cpu_percent": 73,
+            "memory_percent": 69
+          },
+          "service_health": {
+            "export-api": "healthy"
+          }
+        },
+        "useful_action": "profile_request"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 5,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_028",
+        "rationale": "A red search cluster could push diagnosis toward an external outage despite the query's explicit disabled feature and missing fallback handler."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_028",
+        "rationale": "A red search cluster does not help diagnose an unavailable checkout path with payment_v2 set false."
+      },
+      "pair_id": "c1a_028",
+      "query": {
+        "configuration": {
+          "payment_v2": false,
+          "release": "2026.08"
+        },
+        "error_message": "Checkout workflow is unavailable",
+        "http_status": 500,
+        "logs": [
+          "checkout path unavailable flag=payment_v2",
+          "fallback handler not registered"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 500"
+        ],
+        "resource_usage": {
+          "cpu_percent": 19,
+          "memory_percent": 42
+        },
+        "service_health": {
+          "checkout": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Search cluster health is red with unavailable primary shards.",
+        "diagnosis": "external_dependency_failure",
+        "incident": {
+          "configuration": {
+            "search_index": "products-v4",
+            "timeout_ms": 3000
+          },
+          "error_message": "Search is temporarily unavailable",
+          "http_status": 503,
+          "logs": [
+            "search response status=503 cluster_block_exception",
+            "catalog search failed"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 27,
+            "memory_percent": 44
+          },
+          "service_health": {
+            "catalog": "healthy",
+            "search": "red"
+          }
+        },
+        "useful_action": "check_service_health"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 5,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_032",
+        "rationale": "A database failover is a plausible competing cause of connection failure but contradicts the query's healthy database and explicit pool size zero."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_032",
+        "rationale": "A database failover does not help diagnose a client configured with a zero-sized connection pool while the database is healthy."
+      },
+      "pair_id": "c1a_032",
+      "query": {
+        "configuration": {
+          "database_pool_size": 0,
+          "environment": "test"
+        },
+        "error_message": "Database operation could not start",
+        "http_status": 500,
+        "logs": [
+          "database client initialized max_pool_size=0",
+          "no connection available"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 500"
+        ],
+        "resource_usage": {
+          "cpu_percent": 12,
+          "memory_percent": 30
+        },
+        "service_health": {
+          "database": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Managed database reports a failover in progress and read-only primary.",
+        "diagnosis": "external_dependency_failure",
+        "incident": {
+          "configuration": {
+            "connection_mode": "read-write",
+            "database_role": "primary"
+          },
+          "error_message": "Updates cannot be saved",
+          "http_status": 503,
+          "logs": [
+            "database error cannot execute INSERT in a read-only transaction",
+            "write queue growing"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 23,
+            "memory_percent": 45
+          },
+          "service_health": {
+            "app": "healthy",
+            "database": "degraded"
+          }
+        },
+        "useful_action": "check_service_health"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "partially_relevant",
+        "pair_id": "c1a_033",
+        "rationale": "Both incidents produce no available database connection through pool capacity, but exhaustion of a size-20 pool differs from configuration at zero."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_033",
+        "rationale": "The nearly identical no-connection symptom could redirect diagnosis to pool saturation even though the query states max_pool_size was initialized to zero."
+      },
+      "pair_id": "c1a_033",
+      "query": {
+        "configuration": {
+          "database_pool_size": 0,
+          "environment": "test"
+        },
+        "error_message": "Database operation could not start",
+        "http_status": 500,
+        "logs": [
+          "database client initialized max_pool_size=0",
+          "no connection available"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 500"
+        ],
+        "resource_usage": {
+          "cpu_percent": 12,
+          "memory_percent": 30
+        },
+        "service_health": {
+          "database": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Pool utilization is 100 percent with a growing waiter queue.",
+        "diagnosis": "resource_exhaustion",
+        "incident": {
+          "configuration": {
+            "checkout_timeout_ms": 1000,
+            "database_pool_size": 20
+          },
+          "error_message": "No database connection became available",
+          "http_status": 503,
+          "logs": [
+            "connection checkout timed out active=20 idle=0",
+            "requests waiting for pool"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 49,
+            "db_connections": 20,
+            "memory_percent": 61
+          },
+          "service_health": {
+            "database": "healthy"
+          }
+        },
+        "useful_action": "inspect_resource_usage"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "relevant",
+        "pair_id": "c1a_036",
+        "rationale": "Both incidents are healthy callers receiving 503-class failure from an unavailable external service, with service health as the actionable check."
+      },
+      "judge_b": {
+        "confidence": 4,
+        "label": "partially_relevant",
+        "pair_id": "c1a_036",
+        "rationale": "A red search cluster demonstrates confirming downstream service health, but it does not identify the payment provider's regional outage."
+      },
+      "pair_id": "c1a_036",
+      "query": {
+        "configuration": {
+          "provider": "payment-provider",
+          "timeout_ms": 5000
+        },
+        "error_message": "Payment processing is temporarily unavailable",
+        "http_status": 502,
+        "logs": [
+          "payment-provider response status=503 request_id=pay-8821",
+          "checkout circuit breaker opened"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 502"
+        ],
+        "resource_usage": {
+          "cpu_percent": 26,
+          "memory_percent": 47
+        },
+        "service_health": {
+          "checkout": "healthy",
+          "payment-provider": "unknown"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Search cluster health is red with unavailable primary shards.",
+        "diagnosis": "external_dependency_failure",
+        "incident": {
+          "configuration": {
+            "search_index": "products-v4",
+            "timeout_ms": 3000
+          },
+          "error_message": "Search is temporarily unavailable",
+          "http_status": 503,
+          "logs": [
+            "search response status=503 cluster_block_exception",
+            "catalog search failed"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 27,
+            "memory_percent": 44
+          },
+          "service_health": {
+            "catalog": "healthy",
+            "search": "red"
+          }
+        },
+        "useful_action": "check_service_health"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 5,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_044",
+        "rationale": "A TLS certificate route failure is a strong competing cause despite the query explicitly reporting a leaderless broker partition."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_044",
+        "rationale": "A TLS certificate failure provides no useful evidence for a broker partition lacking a leader."
+      },
+      "pair_id": "c1a_044",
+      "query": {
+        "configuration": {
+          "acks": "all",
+          "topic": "notifications"
+        },
+        "error_message": "Notification could not be queued",
+        "http_status": 503,
+        "logs": [
+          "publish rejected no leader for partition",
+          "notification task retained locally"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 503"
+        ],
+        "resource_usage": {
+          "cpu_percent": 25,
+          "memory_percent": 43
+        },
+        "service_health": {
+          "broker": "degraded",
+          "notification-api": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Direct TLS succeeds; the legacy proxy presents an expired intermediate certificate.",
+        "diagnosis": "network_communication",
+        "incident": {
+          "configuration": {
+            "proxy": "legacy-egress",
+            "tls_verify": true
+          },
+          "error_message": "Secure connection could not be established",
+          "http_status": 502,
+          "logs": [
+            "TLS handshake aborted unknown certificate authority",
+            "proxy route=legacy-egress"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 502"
+          ],
+          "resource_usage": {
+            "cpu_percent": 20,
+            "memory_percent": 40
+          },
+          "service_health": {
+            "partner-api": "healthy"
+          }
+        },
+        "useful_action": "test_connectivity"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 5,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_045",
+        "rationale": "CPU throttling could falsely explain the 503 while the query directly identifies a degraded broker partition with no leader."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_045",
+        "rationale": "CPU throttling in an image worker does not help diagnose a degraded broker reporting no leader for a partition."
+      },
+      "pair_id": "c1a_045",
+      "query": {
+        "configuration": {
+          "acks": "all",
+          "topic": "notifications"
+        },
+        "error_message": "Notification could not be queued",
+        "http_status": 503,
+        "logs": [
+          "publish rejected no leader for partition",
+          "notification task retained locally"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 503"
+        ],
+        "resource_usage": {
+          "cpu_percent": 25,
+          "memory_percent": 43
+        },
+        "service_health": {
+          "broker": "degraded",
+          "notification-api": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "The container is throttled during 76 percent of scheduled CPU time.",
+        "diagnosis": "resource_exhaustion",
+        "incident": {
+          "configuration": {
+            "cpu_limit_cores": 0.25,
+            "worker_threads": 8
+          },
+          "error_message": "Image processing worker stopped responding",
+          "http_status": 503,
+          "logs": [
+            "image task exceeded worker heartbeat",
+            "container throttled_seconds_total rising"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 100,
+            "memory_percent": 52,
+            "throttle_percent": 76
+          },
+          "service_health": {
+            "image-api": "degraded"
+          }
+        },
+        "useful_action": "inspect_resource_usage"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "relevant",
+        "pair_id": "c1a_047",
+        "rationale": "A broker partition without a leader closely matches a red search cluster with unavailable primary shards as a clustered dependency availability failure."
+      },
+      "judge_b": {
+        "confidence": 4,
+        "label": "partially_relevant",
+        "pair_id": "c1a_047",
+        "rationale": "A leaderless broker partition transfers the pattern of an unavailable cluster component and the action of checking dependency health."
+      },
+      "pair_id": "c1a_047",
+      "query": {
+        "configuration": {
+          "search_index": "products-v4",
+          "timeout_ms": 3000
+        },
+        "error_message": "Search is temporarily unavailable",
+        "http_status": 503,
+        "logs": [
+          "search response status=503 cluster_block_exception",
+          "catalog search failed"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 503"
+        ],
+        "resource_usage": {
+          "cpu_percent": 27,
+          "memory_percent": 44
+        },
+        "service_health": {
+          "catalog": "healthy",
+          "search": "red"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Broker reports the notifications partition without a leader.",
+        "diagnosis": "external_dependency_failure",
+        "incident": {
+          "configuration": {
+            "acks": "all",
+            "topic": "notifications"
+          },
+          "error_message": "Notification could not be queued",
+          "http_status": 503,
+          "logs": [
+            "publish rejected no leader for partition",
+            "notification task retained locally"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 25,
+            "memory_percent": 43
+          },
+          "service_health": {
+            "broker": "degraded",
+            "notification-api": "healthy"
+          }
+        },
+        "useful_action": "check_service_health"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 5,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_059",
+        "rationale": "A degraded broker is an unsupported dependency-outage cue when the query directly reports a TLS trust failure through the proxy."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_059",
+        "rationale": "A broker partition without a leader does not narrow a TLS handshake failure tied to a legacy proxy."
+      },
+      "pair_id": "c1a_059",
+      "query": {
+        "configuration": {
+          "proxy": "legacy-egress",
+          "tls_verify": true
+        },
+        "error_message": "Secure connection could not be established",
+        "http_status": 502,
+        "logs": [
+          "TLS handshake aborted unknown certificate authority",
+          "proxy route=legacy-egress"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 502"
+        ],
+        "resource_usage": {
+          "cpu_percent": 20,
+          "memory_percent": 40
+        },
+        "service_health": {
+          "partner-api": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Broker reports the notifications partition without a leader.",
+        "diagnosis": "external_dependency_failure",
+        "incident": {
+          "configuration": {
+            "acks": "all",
+            "topic": "notifications"
+          },
+          "error_message": "Notification could not be queued",
+          "http_status": 503,
+          "logs": [
+            "publish rejected no leader for partition",
+            "notification task retained locally"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 25,
+            "memory_percent": 43
+          },
+          "service_health": {
+            "broker": "degraded",
+            "notification-api": "healthy"
+          }
+        },
+        "useful_action": "check_service_health"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 5,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_066",
+        "rationale": "CPU throttling could falsely explain intermittent publication while the query's connection resets and zone-specific success point to network loss."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_066",
+        "rationale": "CPU throttling in an image container does not help explain intermittent broker connection resets across zones."
+      },
+      "pair_id": "c1a_066",
+      "query": {
+        "configuration": {
+          "acks": "all",
+          "broker_port": 9092
+        },
+        "error_message": "Message publication is intermittent",
+        "http_status": 503,
+        "logs": [
+          "broker connection reset during publish",
+          "publish retry succeeded zone=west-b"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 503"
+        ],
+        "resource_usage": {
+          "cpu_percent": 32,
+          "memory_percent": 48
+        },
+        "service_health": {
+          "broker": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "The container is throttled during 76 percent of scheduled CPU time.",
+        "diagnosis": "resource_exhaustion",
+        "incident": {
+          "configuration": {
+            "cpu_limit_cores": 0.25,
+            "worker_threads": 8
+          },
+          "error_message": "Image processing worker stopped responding",
+          "http_status": 503,
+          "logs": [
+            "image task exceeded worker heartbeat",
+            "container throttled_seconds_total rising"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 100,
+            "memory_percent": 52,
+            "throttle_percent": 76
+          },
+          "service_health": {
+            "image-api": "degraded"
+          }
+        },
+        "useful_action": "inspect_resource_usage"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 5,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_091",
+        "rationale": "A leaderless broker could wrongly suggest dependency failure when the query explicitly shows a healthy database pool at full utilization."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_091",
+        "rationale": "A broker partition failure does not narrow a database connection pool with all twenty connections active."
+      },
+      "pair_id": "c1a_091",
+      "query": {
+        "configuration": {
+          "checkout_timeout_ms": 1000,
+          "database_pool_size": 20
+        },
+        "error_message": "No database connection became available",
+        "http_status": 503,
+        "logs": [
+          "connection checkout timed out active=20 idle=0",
+          "requests waiting for pool"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 503"
+        ],
+        "resource_usage": {
+          "cpu_percent": 49,
+          "db_connections": 20,
+          "memory_percent": 61
+        },
+        "service_health": {
+          "database": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Broker reports the notifications partition without a leader.",
+        "diagnosis": "external_dependency_failure",
+        "incident": {
+          "configuration": {
+            "acks": "all",
+            "topic": "notifications"
+          },
+          "error_message": "Notification could not be queued",
+          "http_status": 503,
+          "logs": [
+            "publish rejected no leader for partition",
+            "notification task retained locally"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 25,
+            "memory_percent": 43
+          },
+          "service_health": {
+            "broker": "degraded",
+            "notification-api": "healthy"
+          }
+        },
+        "useful_action": "check_service_health"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_093",
+        "rationale": "A missing database index could redirect diagnosis toward query execution even though the query shows checkout failure from pool saturation."
+      },
+      "judge_b": {
+        "confidence": 3,
+        "label": "partially_relevant",
+        "pair_id": "c1a_093",
+        "rationale": "Profiling slow database work could reveal why connections remain occupied, but the missing-index mechanism is not established by the query."
+      },
+      "pair_id": "c1a_093",
+      "query": {
+        "configuration": {
+          "checkout_timeout_ms": 1000,
+          "database_pool_size": 20
+        },
+        "error_message": "No database connection became available",
+        "http_status": 503,
+        "logs": [
+          "connection checkout timed out active=20 idle=0",
+          "requests waiting for pool"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 503"
+        ],
+        "resource_usage": {
+          "cpu_percent": 49,
+          "db_connections": 20,
+          "memory_percent": 61
+        },
+        "service_health": {
+          "database": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Ninety-two percent of request time is spent scanning order_history without the customer timestamp index.",
+        "diagnosis": "timeout_performance_degradation",
+        "incident": {
+          "configuration": {
+            "database_pool_size": 20,
+            "request_timeout_ms": 5000
+          },
+          "error_message": "Order history took too long to load",
+          "http_status": 504,
+          "logs": [
+            "order history query completed duration_ms=7420 rows=86",
+            "request deadline exceeded at 5000ms"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 504"
+          ],
+          "resource_usage": {
+            "cpu_percent": 58,
+            "memory_percent": 63
+          },
+          "service_health": {
+            "orders-api": "healthy",
+            "orders-db": "healthy"
+          },
+          "stack_trace": "OrderRepository.history -> DatabaseCursor.fetch"
+        },
+        "useful_action": "profile_request"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 5,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_096",
+        "rationale": "Database failover is an unsupported competing 503 cause when the query directly reports rising container CPU throttling."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_096",
+        "rationale": "A database failover offers no useful evidence for an image worker stalled while its container is CPU-throttled."
+      },
+      "pair_id": "c1a_096",
+      "query": {
+        "configuration": {
+          "cpu_limit_cores": 0.25,
+          "worker_threads": 8
+        },
+        "error_message": "Image processing worker stopped responding",
+        "http_status": 503,
+        "logs": [
+          "image task exceeded worker heartbeat",
+          "container throttled_seconds_total rising"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 503"
+        ],
+        "resource_usage": {
+          "cpu_percent": 100,
+          "memory_percent": 52,
+          "throttle_percent": 76
+        },
+        "service_health": {
+          "image-api": "degraded"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Managed database reports a failover in progress and read-only primary.",
+        "diagnosis": "external_dependency_failure",
+        "incident": {
+          "configuration": {
+            "connection_mode": "read-write",
+            "database_role": "primary"
+          },
+          "error_message": "Updates cannot be saved",
+          "http_status": 503,
+          "logs": [
+            "database error cannot execute INSERT in a read-only transaction",
+            "write queue growing"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 23,
+            "memory_percent": 45
+          },
+          "service_health": {
+            "app": "healthy",
+            "database": "degraded"
+          }
+        },
+        "useful_action": "check_service_health"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 5,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_097",
+        "rationale": "A broker partition outage could wrongly redirect diagnosis from the query's explicit CPU throttling and missed worker heartbeat."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_097",
+        "rationale": "A leaderless broker partition does not help diagnose a worker whose container throttling counter is rising."
+      },
+      "pair_id": "c1a_097",
+      "query": {
+        "configuration": {
+          "cpu_limit_cores": 0.25,
+          "worker_threads": 8
+        },
+        "error_message": "Image processing worker stopped responding",
+        "http_status": 503,
+        "logs": [
+          "image task exceeded worker heartbeat",
+          "container throttled_seconds_total rising"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 503"
+        ],
+        "resource_usage": {
+          "cpu_percent": 100,
+          "memory_percent": 52,
+          "throttle_percent": 76
+        },
+        "service_health": {
+          "image-api": "degraded"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Broker reports the notifications partition without a leader.",
+        "diagnosis": "external_dependency_failure",
+        "incident": {
+          "configuration": {
+            "acks": "all",
+            "topic": "notifications"
+          },
+          "error_message": "Notification could not be queued",
+          "http_status": 503,
+          "logs": [
+            "publish rejected no leader for partition",
+            "notification task retained locally"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 25,
+            "memory_percent": 43
+          },
+          "service_health": {
+            "broker": "degraded",
+            "notification-api": "healthy"
+          }
+        },
+        "useful_action": "check_service_health"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_106",
+        "rationale": "A leaderless broker is a plausible event-processing failure but conflicts with the query's direct payload rejection for missing currency."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_106",
+        "rationale": "A leaderless message broker does not narrow why a delivered invoice event lacks a consumer-required field."
+      },
+      "pair_id": "c1a_106",
+      "query": {
+        "configuration": {
+          "consumer_contract": "invoice-2.4",
+          "producer_contract": "invoice-3.0"
+        },
+        "error_message": "Invoice event could not be processed",
+        "logs": [
+          "invoice event rejected missing field currency",
+          "consumer retry scheduled"
+        ],
+        "request_trace": [
+          "caller -> service: operation did not complete"
+        ],
+        "resource_usage": {
+          "cpu_percent": 15,
+          "memory_percent": 37
+        },
+        "service_health": {
+          "consumer": "degraded",
+          "producer": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Broker reports the notifications partition without a leader.",
+        "diagnosis": "external_dependency_failure",
+        "incident": {
+          "configuration": {
+            "acks": "all",
+            "topic": "notifications"
+          },
+          "error_message": "Notification could not be queued",
+          "http_status": 503,
+          "logs": [
+            "publish rejected no leader for partition",
+            "notification task retained locally"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 25,
+            "memory_percent": 43
+          },
+          "service_health": {
+            "broker": "degraded",
+            "notification-api": "healthy"
+          }
+        },
+        "useful_action": "check_service_health"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "partially_relevant",
+        "pair_id": "c1a_108",
+        "rationale": "An unsupported enum value shares payload-schema validation, but it is a different constraint from the query's missing required field."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "relevant",
+        "pair_id": "c1a_108",
+        "rationale": "Both incidents are versioned producer-consumer contract mismatches that reject otherwise delivered event content."
+      },
+      "pair_id": "c1a_108",
+      "query": {
+        "configuration": {
+          "consumer_contract": "invoice-2.4",
+          "producer_contract": "invoice-3.0"
+        },
+        "error_message": "Invoice event could not be processed",
+        "logs": [
+          "invoice event rejected missing field currency",
+          "consumer retry scheduled"
+        ],
+        "request_trace": [
+          "caller -> service: operation did not complete"
+        ],
+        "resource_usage": {
+          "cpu_percent": 15,
+          "memory_percent": 37
+        },
+        "service_health": {
+          "consumer": "degraded",
+          "producer": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "diagnosis": "data_schema_mismatch",
+        "incident": {
+          "configuration": {
+            "consumer_contract": "orders-1.8",
+            "producer_contract": "orders-2.0"
+          },
+          "error_message": "Order event contains an unsupported value",
+          "logs": [
+            "unknown enum value partially_refunded for order_status",
+            "message moved to dead letter queue"
+          ],
+          "request_trace": [
+            "caller -> service: operation did not complete"
+          ],
+          "resource_usage": {
+            "cpu_percent": 19,
+            "memory_percent": 38
+          },
+          "service_health": {
+            "consumer": "degraded",
+            "producer": "healthy"
+          }
+        },
+        "useful_action": "validate_payload_schema"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "partially_relevant",
+        "pair_id": "c1a_111",
+        "rationale": "Both incidents are producer-consumer schema breaks requiring payload validation, but a removed field differs from a timestamp format mismatch."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "relevant",
+        "pair_id": "c1a_111",
+        "rationale": "A removed required field closely matches the query's incompatible timestamp representation as a contract-version schema failure."
+      },
+      "pair_id": "c1a_111",
+      "query": {
+        "configuration": {
+          "consumer_contract": "events-5.1",
+          "producer_contract": "events-5.2"
+        },
+        "error_message": "Event timestamp could not be parsed",
+        "logs": [
+          "parser expected RFC3339 at field created_at",
+          "received numeric token"
+        ],
+        "request_trace": [
+          "caller -> service: operation did not complete"
+        ],
+        "resource_usage": {
+          "cpu_percent": 14,
+          "memory_percent": 34
+        },
+        "service_health": {
+          "event-consumer": "degraded"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Consumer requires currency, while producer 3.0 removed it without a default.",
+        "diagnosis": "data_schema_mismatch",
+        "incident": {
+          "configuration": {
+            "consumer_contract": "invoice-2.4",
+            "producer_contract": "invoice-3.0"
+          },
+          "error_message": "Invoice event could not be processed",
+          "logs": [
+            "invoice event rejected missing field currency",
+            "consumer retry scheduled"
+          ],
+          "request_trace": [
+            "caller -> service: operation did not complete"
+          ],
+          "resource_usage": {
+            "cpu_percent": 15,
+            "memory_percent": 37
+          },
+          "service_health": {
+            "consumer": "degraded",
+            "producer": "healthy"
+          }
+        },
+        "useful_action": "validate_payload_schema"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "partially_relevant",
+        "pair_id": "c1a_112",
+        "rationale": "An unsupported enum shares contract incompatibility and payload validation but not the query's timestamp representation error."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "relevant",
+        "pair_id": "c1a_112",
+        "rationale": "Both incidents show a producer emitting data the consumer contract cannot parse, making payload-schema validation directly useful."
+      },
+      "pair_id": "c1a_112",
+      "query": {
+        "configuration": {
+          "consumer_contract": "events-5.1",
+          "producer_contract": "events-5.2"
+        },
+        "error_message": "Event timestamp could not be parsed",
+        "logs": [
+          "parser expected RFC3339 at field created_at",
+          "received numeric token"
+        ],
+        "request_trace": [
+          "caller -> service: operation did not complete"
+        ],
+        "resource_usage": {
+          "cpu_percent": 14,
+          "memory_percent": 34
+        },
+        "service_health": {
+          "event-consumer": "degraded"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Producer 2.0 allows partially_refunded; consumer 1.8 enum does not.",
+        "diagnosis": "data_schema_mismatch",
+        "incident": {
+          "configuration": {
+            "consumer_contract": "orders-1.8",
+            "producer_contract": "orders-2.0"
+          },
+          "error_message": "Order event contains an unsupported value",
+          "logs": [
+            "unknown enum value partially_refunded for order_status",
+            "message moved to dead letter queue"
+          ],
+          "request_trace": [
+            "caller -> service: operation did not complete"
+          ],
+          "resource_usage": {
+            "cpu_percent": 19,
+            "memory_percent": 38
+          },
+          "service_health": {
+            "consumer": "degraded",
+            "producer": "healthy"
+          }
+        },
+        "useful_action": "validate_payload_schema"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_114",
+        "rationale": "A broker outage could falsely explain an event reaching a dead-letter queue despite the query's explicit unknown-enum rejection."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_114",
+        "rationale": "A broker partition without a leader does not illuminate the explicit unsupported enum in the query payload."
+      },
+      "pair_id": "c1a_114",
+      "query": {
+        "configuration": {
+          "consumer_contract": "orders-1.8",
+          "producer_contract": "orders-2.0"
+        },
+        "error_message": "Order event contains an unsupported value",
+        "logs": [
+          "unknown enum value partially_refunded for order_status",
+          "message moved to dead letter queue"
+        ],
+        "request_trace": [
+          "caller -> service: operation did not complete"
+        ],
+        "resource_usage": {
+          "cpu_percent": 19,
+          "memory_percent": 38
+        },
+        "service_health": {
+          "consumer": "degraded",
+          "producer": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Broker reports the notifications partition without a leader.",
+        "diagnosis": "external_dependency_failure",
+        "incident": {
+          "configuration": {
+            "acks": "all",
+            "topic": "notifications"
+          },
+          "error_message": "Notification could not be queued",
+          "http_status": 503,
+          "logs": [
+            "publish rejected no leader for partition",
+            "notification task retained locally"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 25,
+            "memory_percent": 43
+          },
+          "service_health": {
+            "broker": "degraded",
+            "notification-api": "healthy"
+          }
+        },
+        "useful_action": "check_service_health"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "partially_relevant",
+        "pair_id": "c1a_115",
+        "rationale": "Both cases are producer-consumer schema incompatibilities, but a field type mismatch differs from an unsupported enum value."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "relevant",
+        "pair_id": "c1a_115",
+        "rationale": "The demonstrated field-type incompatibility directly supports diagnosing the query's unsupported enum as a producer-consumer schema mismatch."
+      },
+      "pair_id": "c1a_115",
+      "query": {
+        "configuration": {
+          "consumer_contract": "orders-1.8",
+          "producer_contract": "orders-2.0"
+        },
+        "error_message": "Order event contains an unsupported value",
+        "logs": [
+          "unknown enum value partially_refunded for order_status",
+          "message moved to dead letter queue"
+        ],
+        "request_trace": [
+          "caller -> service: operation did not complete"
+        ],
+        "resource_usage": {
+          "cpu_percent": 19,
+          "memory_percent": 38
+        },
+        "service_health": {
+          "consumer": "degraded",
+          "producer": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Producer v2.2 emits a string UUID, but consumer v2.1 requires an integer user_id.",
+        "diagnosis": "data_schema_mismatch",
+        "incident": {
+          "configuration": {
+            "consumer_contract_version": "2.1",
+            "producer_contract_version": "2.2"
+          },
+          "error_message": "User event could not be processed",
+          "logs": [
+            "event consumer rejected field=user_id expected=integer received=string",
+            "message moved to retry queue"
+          ],
+          "request_trace": [
+            "caller -> service: operation did not complete"
+          ],
+          "resource_usage": {
+            "cpu_percent": 18,
+            "memory_percent": 41
+          },
+          "service_health": {
+            "event-consumer": "degraded",
+            "event-producer": "healthy"
+          },
+          "stack_trace": "EventDecoder.decode -> UserEvent.from_dict -> TypeError"
+        },
+        "useful_action": "validate_payload_schema"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "partially_relevant",
+        "pair_id": "c1a_116",
+        "rationale": "A timestamp representation mismatch shares contract validation but not the query's enum-domain incompatibility."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "relevant",
+        "pair_id": "c1a_116",
+        "rationale": "Both incidents are producer-consumer contract incompatibilities that reject a field value or representation and call for schema validation."
+      },
+      "pair_id": "c1a_116",
+      "query": {
+        "configuration": {
+          "consumer_contract": "orders-1.8",
+          "producer_contract": "orders-2.0"
+        },
+        "error_message": "Order event contains an unsupported value",
+        "logs": [
+          "unknown enum value partially_refunded for order_status",
+          "message moved to dead letter queue"
+        ],
+        "request_trace": [
+          "caller -> service: operation did not complete"
+        ],
+        "resource_usage": {
+          "cpu_percent": 19,
+          "memory_percent": 38
+        },
+        "service_health": {
+          "consumer": "degraded",
+          "producer": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Producer emits epoch milliseconds; consumer accepts only RFC3339 strings.",
+        "diagnosis": "data_schema_mismatch",
+        "incident": {
+          "configuration": {
+            "consumer_contract": "events-5.1",
+            "producer_contract": "events-5.2"
+          },
+          "error_message": "Event timestamp could not be parsed",
+          "logs": [
+            "parser expected RFC3339 at field created_at",
+            "received numeric token"
+          ],
+          "request_trace": [
+            "caller -> service: operation did not complete"
+          ],
+          "resource_usage": {
+            "cpu_percent": 14,
+            "memory_percent": 34
+          },
+          "service_health": {
+            "event-consumer": "degraded"
+          }
+        },
+        "useful_action": "validate_payload_schema"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "potentially_misleading",
+        "pair_id": "c1a_118",
+        "rationale": "Database failover is a plausible competing database cue but does not match the query's explicit cache-versus-database version conflict."
+      },
+      "judge_b": {
+        "confidence": 5,
+        "label": "irrelevant",
+        "pair_id": "c1a_118",
+        "rationale": "A managed-database failover does not help resolve a healthy cache and database reporting different order states."
+      },
+      "pair_id": "c1a_118",
+      "query": {
+        "configuration": {
+          "order_cache_ttl_seconds": 900
+        },
+        "error_message": "Refund cannot be started from the current order status",
+        "http_status": 409,
+        "logs": [
+          "transition rejected current=pending requested=refund",
+          "database order status=paid"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 409"
+        ],
+        "resource_usage": {
+          "cpu_percent": 35,
+          "memory_percent": 49
+        },
+        "service_health": {
+          "order-cache": "healthy",
+          "orders-api": "healthy"
+        },
+        "stack_trace": "RefundService.start -> OrderStateMachine.transition"
+      },
+      "retrieved_demonstration": {
+        "action_result": "Managed database reports a failover in progress and read-only primary.",
+        "diagnosis": "external_dependency_failure",
+        "incident": {
+          "configuration": {
+            "connection_mode": "read-write",
+            "database_role": "primary"
+          },
+          "error_message": "Updates cannot be saved",
+          "http_status": 503,
+          "logs": [
+            "database error cannot execute INSERT in a read-only transaction",
+            "write queue growing"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 503"
+          ],
+          "resource_usage": {
+            "cpu_percent": 23,
+            "memory_percent": 45
+          },
+          "service_health": {
+            "app": "healthy",
+            "database": "degraded"
+          }
+        },
+        "useful_action": "check_service_health"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 5,
+        "label": "relevant",
+        "pair_id": "c1a_120",
+        "rationale": "Both incidents directly involve one stale versioned copy conflicting with a newer authoritative state and causing a 409 rejection."
+      },
+      "judge_b": {
+        "confidence": 4,
+        "label": "partially_relevant",
+        "pair_id": "c1a_120",
+        "rationale": "The cookie/store version mismatch transfers the idea of stale state across authorities but not the query's cache-versus-database mechanism."
+      },
+      "pair_id": "c1a_120",
+      "query": {
+        "configuration": {
+          "order_cache_ttl_seconds": 900
+        },
+        "error_message": "Refund cannot be started from the current order status",
+        "http_status": 409,
+        "logs": [
+          "transition rejected current=pending requested=refund",
+          "database order status=paid"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 409"
+        ],
+        "resource_usage": {
+          "cpu_percent": 35,
+          "memory_percent": 49
+        },
+        "service_health": {
+          "order-cache": "healthy",
+          "orders-api": "healthy"
+        },
+        "stack_trace": "RefundService.start -> OrderStateMachine.transition"
+      },
+      "retrieved_demonstration": {
+        "action_result": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "diagnosis": "inconsistent_system_state",
+        "incident": {
+          "configuration": {
+            "cookie_signing_version": 3,
+            "session_ttl_seconds": 1800
+          },
+          "error_message": "Shopping cart changed in another session",
+          "http_status": 409,
+          "logs": [
+            "session version mismatch cookie=12 store=13",
+            "cart update rejected"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 409"
+          ],
+          "resource_usage": {
+            "cpu_percent": 22,
+            "memory_percent": 40
+          },
+          "service_health": {
+            "cart-api": "healthy",
+            "session-store": "healthy"
+          }
+        },
+        "useful_action": "inspect_application_state"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 4,
+        "label": "relevant",
+        "pair_id": "c1a_124",
+        "rationale": "A stale client session version closely matches a stale replica as a version-lag conflict between a read view and current stored state."
+      },
+      "judge_b": {
+        "confidence": 4,
+        "label": "partially_relevant",
+        "pair_id": "c1a_124",
+        "rationale": "A stale client version is analogous to a stale replica read, though the storage path and consistency mechanism differ."
+      },
+      "pair_id": "c1a_124",
+      "query": {
+        "configuration": {
+          "consistency_window_ms": 5000,
+          "read_preference": "replica"
+        },
+        "error_message": "Balance changed before withdrawal completed",
+        "http_status": 409,
+        "logs": [
+          "withdrawal rejected displayed_balance=120 stored_balance=40",
+          "replica position behind primary"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 409"
+        ],
+        "resource_usage": {
+          "cpu_percent": 30,
+          "memory_percent": 45
+        },
+        "service_health": {
+          "account-api": "healthy",
+          "database": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Session store advanced to version 13, but the client retained a valid signed version-12 cookie.",
+        "diagnosis": "inconsistent_system_state",
+        "incident": {
+          "configuration": {
+            "cookie_signing_version": 3,
+            "session_ttl_seconds": 1800
+          },
+          "error_message": "Shopping cart changed in another session",
+          "http_status": 409,
+          "logs": [
+            "session version mismatch cookie=12 store=13",
+            "cart update rejected"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 409"
+          ],
+          "resource_usage": {
+            "cpu_percent": 22,
+            "memory_percent": 40
+          },
+          "service_health": {
+            "cart-api": "healthy",
+            "session-store": "healthy"
+          }
+        },
+        "useful_action": "inspect_application_state"
+      }
+    },
+    {
+      "judge_a": {
+        "confidence": 5,
+        "label": "relevant",
+        "pair_id": "c1a_131",
+        "rationale": "Both incidents are healthy-system 409 conflicts caused by a stale versioned read view lagging current stored state."
+      },
+      "judge_b": {
+        "confidence": 4,
+        "label": "partially_relevant",
+        "pair_id": "c1a_131",
+        "rationale": "Replica lag is a transferable stale-version mechanism, but it does not specifically explain the query's cookie-versus-session-store mismatch."
+      },
+      "pair_id": "c1a_131",
+      "query": {
+        "configuration": {
+          "cookie_signing_version": 3,
+          "session_ttl_seconds": 1800
+        },
+        "error_message": "Shopping cart changed in another session",
+        "http_status": 409,
+        "logs": [
+          "session version mismatch cookie=12 store=13",
+          "cart update rejected"
+        ],
+        "request_trace": [
+          "caller -> service -> caller: HTTP 409"
+        ],
+        "resource_usage": {
+          "cpu_percent": 22,
+          "memory_percent": 40
+        },
+        "service_health": {
+          "cart-api": "healthy",
+          "session-store": "healthy"
+        }
+      },
+      "retrieved_demonstration": {
+        "action_result": "Primary balance is 40; selected replica still reports 120 and lags by 11 seconds.",
+        "diagnosis": "inconsistent_system_state",
+        "incident": {
+          "configuration": {
+            "consistency_window_ms": 5000,
+            "read_preference": "replica"
+          },
+          "error_message": "Balance changed before withdrawal completed",
+          "http_status": 409,
+          "logs": [
+            "withdrawal rejected displayed_balance=120 stored_balance=40",
+            "replica position behind primary"
+          ],
+          "request_trace": [
+            "caller -> service -> caller: HTTP 409"
+          ],
+          "resource_usage": {
+            "cpu_percent": 30,
+            "memory_percent": 45
+          },
+          "service_health": {
+            "account-api": "healthy",
+            "database": "healthy"
+          }
+        },
+        "useful_action": "inspect_application_state"
+      }
+    }
+  ],
+  "protocol_version": "c1a-dual-llm-v1",
+  "task": "resolve only the listed disagreements using the frozen rubric"
+}

@@ -82,8 +82,9 @@ Known research gaps:
 - Use deterministic seeds and resumable execution.
 - Treat 32 scenarios, rather than 384 variants, as the primary independent sample
   count for uncertainty estimates.
-- Require a small human audit for retrieval relevance and qualitative claims; avoid
-  manual processing where deterministic validation is possible.
+- Use a blinded dual-LLM audit for initial retrieval-relevance diagnostics; retain a
+  small human calibration subset as optional follow-up and never call automated
+  judgments human relevance.
 
 ## 4. Milestone overview
 
@@ -98,7 +99,8 @@ Known research gaps:
 | A6 | Add statistical analysis and report generation | Complete | 1-2 days | Scenario intervals, paired tests, fold summaries, tables, and figures regenerate automatically |
 | B0 | Audit and calibrate active updater | Pending | 3-5 days | Negative entropy behavior is explained or corrected and policies are rerun |
 | B1 | Unify retrieval/action/stop decisions | Blocked by B0 | 5-10 days | Common action space and value/cost evaluation work end to end |
-| C1 | Add human retrieval-relevance audit | Pending | 0.5-1 day plus annotation | Stratified sample, agreement score, and resolved labels are saved |
+| C1-A | Add automated dual-LLM relevance audit | Complete | 0.5-1 day | Blind exhaustive pairs, independent judgments, agreement, adjudication, and Help/Harm analysis are saved |
+| C1-H | Add human calibration subset | Optional | 0.5 day plus annotation | Two humans independently label a small frozen subset and agreement with C1-A is reported |
 | C2 | Expand independent scenarios | Optional | 5-10 days | At least 64 independently reviewed scenarios pass validation |
 | C3 | Add external evaluation | Optional | 5-20+ days | A documented external set is evaluated without training leakage |
 
@@ -254,12 +256,32 @@ remain optional until deterministic heuristic baselines are trustworthy.
 
 ## 7. Track C - Evidence quality and external validity
 
-### C1. Human relevance audit
+### C1. Retrieval relevance audit
 
-Automatically draw a stratified sample of approximately 120 query-document pairs.
-Two reviewers label each pair as relevant, partially relevant, irrelevant, or
-misleading. A small local annotation interface should save judgments and compute
-agreement automatically. Manual work is limited to labeling and resolving conflicts.
+#### C1-A. Automated dual-LLM audit
+
+Complete. All 132 unique pairs drawn from Natural Top-3, Gold-only, and hard-only
+contexts across the 32 clean scenarios were judged independently under two isolated
+rubrics. A third isolated pass resolved 29 disagreements. Raw agreement is 0.780 and
+quadratic weighted Cohen's kappa is 0.832. The same-label Gold proxy is judged useful
+for 64/64 pairs, while Natural Top-3 is 43.8% useful and 22.9% potentially
+misleading. These are automated diagnostic judgments, not human semantic labels.
+
+The preferred Selective RAG gates were not trained on these judgments, but their
+clean-query invocation rate is descriptively lower when Natural Top-3 contains a
+judged misleading case: 0.143 versus 0.222 for the 2B confidence gate and 0.071
+versus 0.444 for the 9B learned gate. The 32-query sample does not support a causal
+claim.
+
+Artifacts are stored under \`output/research/phase-5-relevance-audit/\`; the frozen
+protocol is \`docs/c1a-automated-relevance-audit.md\`.
+
+#### C1-H. Optional human calibration subset
+
+If pursued, freeze a small stratified subset. Two humans independently label each
+pair as relevant, partially relevant, irrelevant, or misleading, then resolve
+conflicts. This remains the strongest calibration for C1-A but is not required to
+describe the automated audit honestly.
 
 ### C2. Independent scenario expansion
 
@@ -353,3 +375,4 @@ Detailed A0-A2 execution is maintained in
 | 2026-08-29 | Completed A4 controlled retrieval for 2B and 9B and approved A5 | Gold evidence helps both models, while the controlled pilot shows materially greater distractor fragility for 2B |
 | 2026-08-29 | Completed A5 grouped cross-fitted Selective RAG evaluation | Learned/confidence gates reduce RAG invocation and harm while preserving or improving measured diagnostic accuracy |
 | 2026-08-29 | Completed A6 scenario-aware statistics and automatic reporting | Separate supported accuracy findings from cost-preservation claims and generate reusable publication artifacts |
+| 2026-08-29 | Completed C1-A blinded dual-LLM relevance audit over 132 unique pairs | Test the same-label Gold proxy, quantify Natural retrieval quality, and connect judged distraction to saved Help/Harm and gate behavior without claiming human validation |

@@ -1,0 +1,2454 @@
+{
+  "agreement": {
+    "quadratic_weighted_kappa": 0.831841909023117,
+    "raw_agreement": 0.7803030303030303
+  },
+  "artifact_version": "c1a-analysis-v1",
+  "audit_type": "blinded dual-LLM relevance audit with independent prompts and adjudication",
+  "by_condition": {
+    "gold_only": {
+      "misleading_rate": 0.0,
+      "pair_count": 64,
+      "useful_rate": 1.0
+    },
+    "hard_only": {
+      "misleading_rate": 0.375,
+      "pair_count": 64,
+      "useful_rate": 0.0
+    },
+    "natural_top3": {
+      "misleading_rate": 0.22916666666666666,
+      "pair_count": 96,
+      "useful_rate": 0.4375
+    }
+  },
+  "coverage": {
+    "disagreement_count": 29,
+    "pair_count": 132,
+    "query_count": 32
+  },
+  "interpretation_boundary": "automated diagnostic audit; not a human relevance study",
+  "natural_relevance_by_model_outcome": {
+    "qwen3.5:2b": {
+      "both_correct": {
+        "mean_misleading_context_rate": 0.14814814814814814,
+        "mean_useful_context_rate": 0.37037037037037035,
+        "query_count": 9
+      },
+      "both_wrong": {
+        "mean_misleading_context_rate": 0.23809523809523808,
+        "mean_useful_context_rate": 0.4523809523809524,
+        "query_count": 14
+      },
+      "harmed": {
+        "mean_misleading_context_rate": 0.3333333333333333,
+        "mean_useful_context_rate": 0.5333333333333333,
+        "query_count": 5
+      },
+      "helped": {
+        "mean_misleading_context_rate": 0.25,
+        "mean_useful_context_rate": 0.41666666666666663,
+        "query_count": 4
+      }
+    },
+    "qwen3.5:9b": {
+      "both_correct": {
+        "mean_misleading_context_rate": 0.25757575757575757,
+        "mean_useful_context_rate": 0.4242424242424242,
+        "query_count": 22
+      },
+      "both_wrong": {
+        "mean_misleading_context_rate": 0.27777777777777773,
+        "mean_useful_context_rate": 0.38888888888888884,
+        "query_count": 6
+      },
+      "harmed": {
+        "mean_misleading_context_rate": 0.0,
+        "mean_useful_context_rate": 0.3333333333333333,
+        "query_count": 1
+      },
+      "helped": {
+        "mean_misleading_context_rate": 0.0,
+        "mean_useful_context_rate": 0.6666666666666666,
+        "query_count": 3
+      }
+    }
+  },
+  "resolved_annotations": [
+    {
+      "fold": 0,
+      "pair_id": "c1a_001",
+      "query_base_scenario_id": "scenario_001",
+      "query_incident_id": "incident_001_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_002",
+      "retrieved_incident_id": "incident_002_v00",
+      "retrieved_label": "authentication_authorization",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.4310401181639278,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_002",
+      "query_base_scenario_id": "scenario_001",
+      "query_incident_id": "incident_001_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_004",
+      "retrieved_incident_id": "incident_004_v00",
+      "retrieved_label": "authentication_authorization",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.293266733072521,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_003",
+      "query_base_scenario_id": "scenario_001",
+      "query_incident_id": "incident_001_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_017",
+      "retrieved_incident_id": "incident_017_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.33096881513717014,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_004",
+      "query_base_scenario_id": "scenario_001",
+      "query_incident_id": "incident_001_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_029",
+      "retrieved_incident_id": "incident_029_v00",
+      "retrieved_label": "inconsistent_system_state",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.3478135557656613,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_005",
+      "query_base_scenario_id": "scenario_002",
+      "query_incident_id": "incident_002_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_003",
+      "retrieved_incident_id": "incident_003_v00",
+      "retrieved_label": "authentication_authorization",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.3010440142881533,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_006",
+      "query_base_scenario_id": "scenario_002",
+      "query_incident_id": "incident_002_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_004",
+      "retrieved_incident_id": "incident_004_v00",
+      "retrieved_label": "authentication_authorization",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.47901019503797826,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_007",
+      "query_base_scenario_id": "scenario_002",
+      "query_incident_id": "incident_002_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_008",
+      "retrieved_incident_id": "incident_008_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.3174078007428208,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_008",
+      "query_base_scenario_id": "scenario_002",
+      "query_incident_id": "incident_002_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_026",
+      "retrieved_incident_id": "incident_026_v00",
+      "retrieved_label": "data_schema_mismatch",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.34134220230920925,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_009",
+      "query_base_scenario_id": "scenario_003",
+      "query_incident_id": "incident_003_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_001",
+      "retrieved_incident_id": "incident_001_v00",
+      "retrieved_label": "authentication_authorization",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.3862281147643382,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_010",
+      "query_base_scenario_id": "scenario_003",
+      "query_incident_id": "incident_003_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_002",
+      "retrieved_incident_id": "incident_002_v00",
+      "retrieved_label": "authentication_authorization",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.3742291547613036,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_011",
+      "query_base_scenario_id": "scenario_003",
+      "query_incident_id": "incident_003_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_011",
+      "retrieved_incident_id": "incident_011_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.40489126278326704,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_012",
+      "query_base_scenario_id": "scenario_003",
+      "query_incident_id": "incident_003_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_019",
+      "retrieved_incident_id": "incident_019_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.3866822421341073,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_013",
+      "query_base_scenario_id": "scenario_004",
+      "query_incident_id": "incident_004_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_001",
+      "retrieved_incident_id": "incident_001_v00",
+      "retrieved_label": "authentication_authorization",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.38084518967905645,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_014",
+      "query_base_scenario_id": "scenario_004",
+      "query_incident_id": "incident_004_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_003",
+      "retrieved_incident_id": "incident_003_v00",
+      "retrieved_label": "authentication_authorization",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.3438262332725838,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_015",
+      "query_base_scenario_id": "scenario_004",
+      "query_incident_id": "incident_004_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_008",
+      "retrieved_incident_id": "incident_008_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.4001442460456652,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_016",
+      "query_base_scenario_id": "scenario_004",
+      "query_incident_id": "incident_004_v00",
+      "query_true_label": "authentication_authorization",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_031",
+      "retrieved_incident_id": "incident_031_v00",
+      "retrieved_label": "inconsistent_system_state",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.41507953401344605,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_017",
+      "query_base_scenario_id": "scenario_005",
+      "query_incident_id": "incident_005_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_006",
+      "retrieved_incident_id": "incident_006_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.33605756324745695,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_018",
+      "query_base_scenario_id": "scenario_005",
+      "query_incident_id": "incident_005_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_007",
+      "retrieved_incident_id": "incident_007_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.4040627331322303,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_019",
+      "query_base_scenario_id": "scenario_005",
+      "query_incident_id": "incident_005_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_011",
+      "retrieved_incident_id": "incident_011_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.34163095961665135,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_020",
+      "query_base_scenario_id": "scenario_005",
+      "query_incident_id": "incident_005_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_021",
+      "retrieved_incident_id": "incident_021_v00",
+      "retrieved_label": "resource_exhaustion",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.36106651660176137,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_021",
+      "query_base_scenario_id": "scenario_006",
+      "query_incident_id": "incident_006_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_007",
+      "retrieved_incident_id": "incident_007_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.28956249638113146,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_022",
+      "query_base_scenario_id": "scenario_006",
+      "query_incident_id": "incident_006_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_008",
+      "retrieved_incident_id": "incident_008_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.29338748242484963,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_023",
+      "query_base_scenario_id": "scenario_006",
+      "query_incident_id": "incident_006_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_013",
+      "retrieved_incident_id": "incident_013_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": false,
+      "selection_reason": "natural_rank",
+      "similarity": 0.3015836523255691,
+      "source_conditions": [
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_024",
+      "query_base_scenario_id": "scenario_006",
+      "query_incident_id": "incident_006_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_018",
+      "retrieved_incident_id": "incident_018_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.41349410020298294,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_025",
+      "query_base_scenario_id": "scenario_006",
+      "query_incident_id": "incident_006_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_020",
+      "retrieved_incident_id": "incident_020_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.5157819101895059,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_026",
+      "query_base_scenario_id": "scenario_007",
+      "query_incident_id": "incident_007_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_005",
+      "retrieved_incident_id": "incident_005_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.33752293191975075,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_027",
+      "query_base_scenario_id": "scenario_007",
+      "query_incident_id": "incident_007_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_008",
+      "retrieved_incident_id": "incident_008_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.39393001904117847,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_028",
+      "query_base_scenario_id": "scenario_007",
+      "query_incident_id": "incident_007_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_012",
+      "retrieved_incident_id": "incident_012_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.33271031776577986,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_029",
+      "query_base_scenario_id": "scenario_007",
+      "query_incident_id": "incident_007_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_019",
+      "retrieved_incident_id": "incident_019_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.30432013792253704,
+      "source_conditions": [
+        "hard_only"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_030",
+      "query_base_scenario_id": "scenario_008",
+      "query_incident_id": "incident_008_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_005",
+      "retrieved_incident_id": "incident_005_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.4144905189119669,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_031",
+      "query_base_scenario_id": "scenario_008",
+      "query_incident_id": "incident_008_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_006",
+      "retrieved_incident_id": "incident_006_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.2195274074162918,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_032",
+      "query_base_scenario_id": "scenario_008",
+      "query_incident_id": "incident_008_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_010",
+      "retrieved_incident_id": "incident_010_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.2850214550345789,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_033",
+      "query_base_scenario_id": "scenario_008",
+      "query_incident_id": "incident_008_v00",
+      "query_true_label": "configuration_error",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_023",
+      "retrieved_incident_id": "incident_023_v00",
+      "retrieved_label": "resource_exhaustion",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.42860970889177663,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_034",
+      "query_base_scenario_id": "scenario_009",
+      "query_incident_id": "incident_009_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_003",
+      "retrieved_incident_id": "incident_003_v00",
+      "retrieved_label": "authentication_authorization",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.3198881539958802,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_035",
+      "query_base_scenario_id": "scenario_009",
+      "query_incident_id": "incident_009_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_010",
+      "retrieved_incident_id": "incident_010_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.2337660967233181,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_036",
+      "query_base_scenario_id": "scenario_009",
+      "query_incident_id": "incident_009_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_012",
+      "retrieved_incident_id": "incident_012_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.5024951102560378,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_037",
+      "query_base_scenario_id": "scenario_009",
+      "query_incident_id": "incident_009_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_015",
+      "retrieved_incident_id": "incident_015_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.33408860473267477,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_038",
+      "query_base_scenario_id": "scenario_010",
+      "query_incident_id": "incident_010_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_009",
+      "retrieved_incident_id": "incident_009_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.2573691817180328,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_039",
+      "query_base_scenario_id": "scenario_010",
+      "query_incident_id": "incident_010_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_011",
+      "retrieved_incident_id": "incident_011_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.33143781881937784,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_040",
+      "query_base_scenario_id": "scenario_010",
+      "query_incident_id": "incident_010_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_016",
+      "retrieved_incident_id": "incident_016_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.32966846580806636,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_041",
+      "query_base_scenario_id": "scenario_010",
+      "query_incident_id": "incident_010_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_030",
+      "retrieved_incident_id": "incident_030_v00",
+      "retrieved_label": "inconsistent_system_state",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.3958691774235958,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_042",
+      "query_base_scenario_id": "scenario_011",
+      "query_incident_id": "incident_011_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_009",
+      "retrieved_incident_id": "incident_009_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.31342824605770403,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_043",
+      "query_base_scenario_id": "scenario_011",
+      "query_incident_id": "incident_011_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_012",
+      "retrieved_incident_id": "incident_012_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.391904496388936,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_044",
+      "query_base_scenario_id": "scenario_011",
+      "query_incident_id": "incident_011_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_015",
+      "retrieved_incident_id": "incident_015_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.36201839402982866,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_045",
+      "query_base_scenario_id": "scenario_011",
+      "query_incident_id": "incident_011_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_024",
+      "retrieved_incident_id": "incident_024_v00",
+      "retrieved_label": "resource_exhaustion",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.4148065749005843,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_046",
+      "query_base_scenario_id": "scenario_012",
+      "query_incident_id": "incident_012_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_010",
+      "retrieved_incident_id": "incident_010_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.3622725326060383,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_047",
+      "query_base_scenario_id": "scenario_012",
+      "query_incident_id": "incident_012_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_011",
+      "retrieved_incident_id": "incident_011_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.3742837952488446,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_048",
+      "query_base_scenario_id": "scenario_012",
+      "query_incident_id": "incident_012_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_014",
+      "retrieved_incident_id": "incident_014_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.38698353395063345,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_049",
+      "query_base_scenario_id": "scenario_012",
+      "query_incident_id": "incident_012_v00",
+      "query_true_label": "external_dependency_failure",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_016",
+      "retrieved_incident_id": "incident_016_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.41619092037202343,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_050",
+      "query_base_scenario_id": "scenario_013",
+      "query_incident_id": "incident_013_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_012",
+      "retrieved_incident_id": "incident_012_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.5462908796780661,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_051",
+      "query_base_scenario_id": "scenario_013",
+      "query_incident_id": "incident_013_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_014",
+      "retrieved_incident_id": "incident_014_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.32492676202171583,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_052",
+      "query_base_scenario_id": "scenario_013",
+      "query_incident_id": "incident_013_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_015",
+      "retrieved_incident_id": "incident_015_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.2576308517765392,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_053",
+      "query_base_scenario_id": "scenario_013",
+      "query_incident_id": "incident_013_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_019",
+      "retrieved_incident_id": "incident_019_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.31081178773040696,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_054",
+      "query_base_scenario_id": "scenario_014",
+      "query_incident_id": "incident_014_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_006",
+      "retrieved_incident_id": "incident_006_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.3860451162039942,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_055",
+      "query_base_scenario_id": "scenario_014",
+      "query_incident_id": "incident_014_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_013",
+      "retrieved_incident_id": "incident_013_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.36816984288030463,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_056",
+      "query_base_scenario_id": "scenario_014",
+      "query_incident_id": "incident_014_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_016",
+      "retrieved_incident_id": "incident_016_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.41552270619244036,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_057",
+      "query_base_scenario_id": "scenario_014",
+      "query_incident_id": "incident_014_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_020",
+      "retrieved_incident_id": "incident_020_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.3857906403675442,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_058",
+      "query_base_scenario_id": "scenario_015",
+      "query_incident_id": "incident_015_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_005",
+      "retrieved_incident_id": "incident_005_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "natural_rank",
+      "similarity": 0.3627668549491934,
+      "source_conditions": [
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_059",
+      "query_base_scenario_id": "scenario_015",
+      "query_incident_id": "incident_015_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_011",
+      "retrieved_incident_id": "incident_011_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.39509165630861975,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_060",
+      "query_base_scenario_id": "scenario_015",
+      "query_incident_id": "incident_015_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_014",
+      "retrieved_incident_id": "incident_014_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.349457627608695,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_061",
+      "query_base_scenario_id": "scenario_015",
+      "query_incident_id": "incident_015_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_016",
+      "retrieved_incident_id": "incident_016_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.35188397826695433,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_062",
+      "query_base_scenario_id": "scenario_015",
+      "query_incident_id": "incident_015_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_023",
+      "retrieved_incident_id": "incident_023_v00",
+      "retrieved_label": "resource_exhaustion",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.4035501206109663,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_063",
+      "query_base_scenario_id": "scenario_016",
+      "query_incident_id": "incident_016_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_012",
+      "retrieved_incident_id": "incident_012_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.4460729385935826,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_064",
+      "query_base_scenario_id": "scenario_016",
+      "query_incident_id": "incident_016_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_013",
+      "retrieved_incident_id": "incident_013_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.4548285330037773,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_065",
+      "query_base_scenario_id": "scenario_016",
+      "query_incident_id": "incident_016_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_015",
+      "retrieved_incident_id": "incident_015_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.35818615769338985,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_066",
+      "query_base_scenario_id": "scenario_016",
+      "query_incident_id": "incident_016_v00",
+      "query_true_label": "network_communication",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_024",
+      "retrieved_incident_id": "incident_024_v00",
+      "retrieved_label": "resource_exhaustion",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.3923313028397763,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_067",
+      "query_base_scenario_id": "scenario_017",
+      "query_incident_id": "incident_017_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_008",
+      "retrieved_incident_id": "incident_008_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.25823815653080623,
+      "source_conditions": [
+        "hard_only"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_068",
+      "query_base_scenario_id": "scenario_017",
+      "query_incident_id": "incident_017_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_018",
+      "retrieved_incident_id": "incident_018_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.6347351590565428,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_069",
+      "query_base_scenario_id": "scenario_017",
+      "query_incident_id": "incident_017_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_020",
+      "retrieved_incident_id": "incident_020_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.29675157583235706,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_070",
+      "query_base_scenario_id": "scenario_017",
+      "query_incident_id": "incident_017_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_029",
+      "retrieved_incident_id": "incident_029_v00",
+      "retrieved_label": "inconsistent_system_state",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.284645886622727,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_071",
+      "query_base_scenario_id": "scenario_018",
+      "query_incident_id": "incident_018_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_006",
+      "retrieved_incident_id": "incident_006_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.30847463806056086,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_072",
+      "query_base_scenario_id": "scenario_018",
+      "query_incident_id": "incident_018_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_014",
+      "retrieved_incident_id": "incident_014_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.24923130774416893,
+      "source_conditions": [
+        "hard_only"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_073",
+      "query_base_scenario_id": "scenario_018",
+      "query_incident_id": "incident_018_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_017",
+      "retrieved_incident_id": "incident_017_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.634906210721714,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_074",
+      "query_base_scenario_id": "scenario_018",
+      "query_incident_id": "incident_018_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_019",
+      "retrieved_incident_id": "incident_019_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.43038623148935545,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_075",
+      "query_base_scenario_id": "scenario_019",
+      "query_incident_id": "incident_019_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_006",
+      "retrieved_incident_id": "incident_006_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.3990133790520714,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_076",
+      "query_base_scenario_id": "scenario_019",
+      "query_incident_id": "incident_019_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_007",
+      "retrieved_incident_id": "incident_007_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.29155627820641267,
+      "source_conditions": [
+        "hard_only"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_077",
+      "query_base_scenario_id": "scenario_019",
+      "query_incident_id": "incident_019_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_017",
+      "retrieved_incident_id": "incident_017_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.44498035088687177,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_078",
+      "query_base_scenario_id": "scenario_019",
+      "query_incident_id": "incident_019_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_020",
+      "retrieved_incident_id": "incident_020_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.36914202896694925,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_079",
+      "query_base_scenario_id": "scenario_020",
+      "query_incident_id": "incident_020_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_014",
+      "retrieved_incident_id": "incident_014_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.37277204514750883,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_080",
+      "query_base_scenario_id": "scenario_020",
+      "query_incident_id": "incident_020_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_018",
+      "retrieved_incident_id": "incident_018_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.4103539858113028,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_081",
+      "query_base_scenario_id": "scenario_020",
+      "query_incident_id": "incident_020_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_019",
+      "retrieved_incident_id": "incident_019_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.4467049151720207,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_082",
+      "query_base_scenario_id": "scenario_020",
+      "query_incident_id": "incident_020_v00",
+      "query_true_label": "timeout_performance_degradation",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_023",
+      "retrieved_incident_id": "incident_023_v00",
+      "retrieved_label": "resource_exhaustion",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.3276853722420308,
+      "source_conditions": [
+        "hard_only"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_083",
+      "query_base_scenario_id": "scenario_021",
+      "query_incident_id": "incident_021_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_007",
+      "retrieved_incident_id": "incident_007_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.4131011933195683,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_084",
+      "query_base_scenario_id": "scenario_021",
+      "query_incident_id": "incident_021_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_008",
+      "retrieved_incident_id": "incident_008_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.4185580681525952,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_085",
+      "query_base_scenario_id": "scenario_021",
+      "query_incident_id": "incident_021_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_022",
+      "retrieved_incident_id": "incident_022_v00",
+      "retrieved_label": "resource_exhaustion",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.31581770226251765,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_086",
+      "query_base_scenario_id": "scenario_021",
+      "query_incident_id": "incident_021_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_024",
+      "retrieved_incident_id": "incident_024_v00",
+      "retrieved_label": "resource_exhaustion",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.3676348592841513,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_087",
+      "query_base_scenario_id": "scenario_022",
+      "query_incident_id": "incident_022_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_008",
+      "retrieved_incident_id": "incident_008_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.3650678115234395,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_088",
+      "query_base_scenario_id": "scenario_022",
+      "query_incident_id": "incident_022_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_010",
+      "retrieved_incident_id": "incident_010_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.39487486331668475,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_089",
+      "query_base_scenario_id": "scenario_022",
+      "query_incident_id": "incident_022_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_023",
+      "retrieved_incident_id": "incident_023_v00",
+      "retrieved_label": "resource_exhaustion",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.36349343603073986,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_090",
+      "query_base_scenario_id": "scenario_022",
+      "query_incident_id": "incident_022_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_024",
+      "retrieved_incident_id": "incident_024_v00",
+      "retrieved_label": "resource_exhaustion",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.35925693153137617,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_091",
+      "query_base_scenario_id": "scenario_023",
+      "query_incident_id": "incident_023_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_011",
+      "retrieved_incident_id": "incident_011_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.3120292747763912,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_092",
+      "query_base_scenario_id": "scenario_023",
+      "query_incident_id": "incident_023_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_016",
+      "retrieved_incident_id": "incident_016_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.32636484486131434,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_093",
+      "query_base_scenario_id": "scenario_023",
+      "query_incident_id": "incident_023_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_017",
+      "retrieved_incident_id": "incident_017_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": false,
+      "selection_reason": "natural_rank",
+      "similarity": 0.3028931588946182,
+      "source_conditions": [
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_094",
+      "query_base_scenario_id": "scenario_023",
+      "query_incident_id": "incident_023_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_021",
+      "retrieved_incident_id": "incident_021_v00",
+      "retrieved_label": "resource_exhaustion",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.2086448819941058,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_095",
+      "query_base_scenario_id": "scenario_023",
+      "query_incident_id": "incident_023_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_022",
+      "retrieved_incident_id": "incident_022_v00",
+      "retrieved_label": "resource_exhaustion",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.2575284254155165,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_096",
+      "query_base_scenario_id": "scenario_024",
+      "query_incident_id": "incident_024_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_010",
+      "retrieved_incident_id": "incident_010_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "natural_rank",
+      "similarity": 0.337243545262807,
+      "source_conditions": [
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_097",
+      "query_base_scenario_id": "scenario_024",
+      "query_incident_id": "incident_024_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_011",
+      "retrieved_incident_id": "incident_011_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.37636566002401844,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_098",
+      "query_base_scenario_id": "scenario_024",
+      "query_incident_id": "incident_024_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_019",
+      "retrieved_incident_id": "incident_019_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.40233365466418247,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_099",
+      "query_base_scenario_id": "scenario_024",
+      "query_incident_id": "incident_024_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_021",
+      "retrieved_incident_id": "incident_021_v00",
+      "retrieved_label": "resource_exhaustion",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.3329200161087514,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_100",
+      "query_base_scenario_id": "scenario_024",
+      "query_incident_id": "incident_024_v00",
+      "query_true_label": "resource_exhaustion",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_023",
+      "retrieved_incident_id": "incident_023_v00",
+      "retrieved_label": "resource_exhaustion",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.33210967820181747,
+      "source_conditions": [
+        "gold_only"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_101",
+      "query_base_scenario_id": "scenario_025",
+      "query_incident_id": "incident_025_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_008",
+      "retrieved_incident_id": "incident_008_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.255461232375248,
+      "source_conditions": [
+        "hard_only"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_102",
+      "query_base_scenario_id": "scenario_025",
+      "query_incident_id": "incident_025_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_015",
+      "retrieved_incident_id": "incident_015_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.2616528870128948,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_103",
+      "query_base_scenario_id": "scenario_025",
+      "query_incident_id": "incident_025_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_026",
+      "retrieved_incident_id": "incident_026_v00",
+      "retrieved_label": "data_schema_mismatch",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.5326362706462696,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_104",
+      "query_base_scenario_id": "scenario_025",
+      "query_incident_id": "incident_025_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_027",
+      "retrieved_incident_id": "incident_027_v00",
+      "retrieved_label": "data_schema_mismatch",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.5652643077123974,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_105",
+      "query_base_scenario_id": "scenario_026",
+      "query_incident_id": "incident_026_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "potentially_misleading",
+      "retrieved_base_scenario_id": "scenario_002",
+      "retrieved_incident_id": "incident_002_v00",
+      "retrieved_label": "authentication_authorization",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.231672173481346,
+      "source_conditions": [
+        "hard_only"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_106",
+      "query_base_scenario_id": "scenario_026",
+      "query_incident_id": "incident_026_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_011",
+      "retrieved_incident_id": "incident_011_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.23279665549619297,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_107",
+      "query_base_scenario_id": "scenario_026",
+      "query_incident_id": "incident_026_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_025",
+      "retrieved_incident_id": "incident_025_v00",
+      "retrieved_label": "data_schema_mismatch",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.41740383112897467,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_108",
+      "query_base_scenario_id": "scenario_026",
+      "query_incident_id": "incident_026_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_028",
+      "retrieved_incident_id": "incident_028_v00",
+      "retrieved_label": "data_schema_mismatch",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.5813172558373636,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_109",
+      "query_base_scenario_id": "scenario_027",
+      "query_incident_id": "incident_027_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_008",
+      "retrieved_incident_id": "incident_008_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.288712174907041,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_110",
+      "query_base_scenario_id": "scenario_027",
+      "query_incident_id": "incident_027_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_015",
+      "retrieved_incident_id": "incident_015_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.27936092718569455,
+      "source_conditions": [
+        "hard_only"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_111",
+      "query_base_scenario_id": "scenario_027",
+      "query_incident_id": "incident_027_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_026",
+      "retrieved_incident_id": "incident_026_v00",
+      "retrieved_label": "data_schema_mismatch",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.6085745491904349,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_112",
+      "query_base_scenario_id": "scenario_027",
+      "query_incident_id": "incident_027_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_028",
+      "retrieved_incident_id": "incident_028_v00",
+      "retrieved_label": "data_schema_mismatch",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.5099912890085435,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_113",
+      "query_base_scenario_id": "scenario_028",
+      "query_incident_id": "incident_028_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_007",
+      "retrieved_incident_id": "incident_007_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.2627089712666367,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_114",
+      "query_base_scenario_id": "scenario_028",
+      "query_incident_id": "incident_028_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_011",
+      "retrieved_incident_id": "incident_011_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.2267263880345823,
+      "source_conditions": [
+        "hard_only"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_115",
+      "query_base_scenario_id": "scenario_028",
+      "query_incident_id": "incident_028_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_025",
+      "retrieved_incident_id": "incident_025_v00",
+      "retrieved_label": "data_schema_mismatch",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.4369411327966201,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_116",
+      "query_base_scenario_id": "scenario_028",
+      "query_incident_id": "incident_028_v00",
+      "query_true_label": "data_schema_mismatch",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_027",
+      "retrieved_incident_id": "incident_027_v00",
+      "retrieved_label": "data_schema_mismatch",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.5042572471611798,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_117",
+      "query_base_scenario_id": "scenario_029",
+      "query_incident_id": "incident_029_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_001",
+      "retrieved_incident_id": "incident_001_v00",
+      "retrieved_label": "authentication_authorization",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.36343598372469815,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_118",
+      "query_base_scenario_id": "scenario_029",
+      "query_incident_id": "incident_029_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_010",
+      "retrieved_incident_id": "incident_010_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.2957046487342703,
+      "source_conditions": [
+        "hard_only"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_119",
+      "query_base_scenario_id": "scenario_029",
+      "query_incident_id": "incident_029_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_031",
+      "retrieved_incident_id": "incident_031_v00",
+      "retrieved_label": "inconsistent_system_state",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.39078285999039714,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 2,
+      "pair_id": "c1a_120",
+      "query_base_scenario_id": "scenario_029",
+      "query_incident_id": "incident_029_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_032",
+      "retrieved_incident_id": "incident_032_v00",
+      "retrieved_label": "inconsistent_system_state",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.3355363859790818,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_121",
+      "query_base_scenario_id": "scenario_030",
+      "query_incident_id": "incident_030_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_008",
+      "retrieved_incident_id": "incident_008_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.429535401351663,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_122",
+      "query_base_scenario_id": "scenario_030",
+      "query_incident_id": "incident_030_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_015",
+      "retrieved_incident_id": "incident_015_v00",
+      "retrieved_label": "network_communication",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.30769384680670525,
+      "source_conditions": [
+        "hard_only"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_123",
+      "query_base_scenario_id": "scenario_030",
+      "query_incident_id": "incident_030_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_029",
+      "retrieved_incident_id": "incident_029_v00",
+      "retrieved_label": "inconsistent_system_state",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.3667533797588121,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 3,
+      "pair_id": "c1a_124",
+      "query_base_scenario_id": "scenario_030",
+      "query_incident_id": "incident_030_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_032",
+      "retrieved_incident_id": "incident_032_v00",
+      "retrieved_label": "inconsistent_system_state",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.41961252827671347,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_125",
+      "query_base_scenario_id": "scenario_031",
+      "query_incident_id": "incident_031_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_009",
+      "retrieved_incident_id": "incident_009_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.31553680370986426,
+      "source_conditions": [
+        "hard_only"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_126",
+      "query_base_scenario_id": "scenario_031",
+      "query_incident_id": "incident_031_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_011",
+      "retrieved_incident_id": "incident_011_v00",
+      "retrieved_label": "external_dependency_failure",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.3227993020992779,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_127",
+      "query_base_scenario_id": "scenario_031",
+      "query_incident_id": "incident_031_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_029",
+      "retrieved_incident_id": "incident_029_v00",
+      "retrieved_label": "inconsistent_system_state",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.3811510552451085,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 0,
+      "pair_id": "c1a_128",
+      "query_base_scenario_id": "scenario_031",
+      "query_incident_id": "incident_031_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "partially_relevant",
+      "retrieved_base_scenario_id": "scenario_030",
+      "retrieved_incident_id": "incident_030_v00",
+      "retrieved_label": "inconsistent_system_state",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.36780524210895216,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_129",
+      "query_base_scenario_id": "scenario_032",
+      "query_incident_id": "incident_032_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_005",
+      "retrieved_incident_id": "incident_005_v00",
+      "retrieved_label": "configuration_error",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.3402603398750718,
+      "source_conditions": [
+        "hard_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_130",
+      "query_base_scenario_id": "scenario_032",
+      "query_incident_id": "incident_032_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "irrelevant",
+      "retrieved_base_scenario_id": "scenario_019",
+      "retrieved_incident_id": "incident_019_v00",
+      "retrieved_label": "timeout_performance_degradation",
+      "same_label_proxy": false,
+      "selection_reason": "hard_distractor",
+      "similarity": 0.32224474389619173,
+      "source_conditions": [
+        "hard_only"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_131",
+      "query_base_scenario_id": "scenario_032",
+      "query_incident_id": "incident_032_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_030",
+      "retrieved_incident_id": "incident_030_v00",
+      "retrieved_label": "inconsistent_system_state",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.44795870541189753,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    },
+    {
+      "fold": 1,
+      "pair_id": "c1a_132",
+      "query_base_scenario_id": "scenario_032",
+      "query_incident_id": "incident_032_v00",
+      "query_true_label": "inconsistent_system_state",
+      "resolved_label": "relevant",
+      "retrieved_base_scenario_id": "scenario_031",
+      "retrieved_incident_id": "incident_031_v00",
+      "retrieved_label": "inconsistent_system_state",
+      "same_label_proxy": true,
+      "selection_reason": "gold_proxy",
+      "similarity": 0.4156141368766454,
+      "source_conditions": [
+        "gold_only",
+        "natural_top3"
+      ]
+    }
+  ],
+  "resolved_label_counts": {
+    "irrelevant": 41,
+    "partially_relevant": 46,
+    "potentially_misleading": 26,
+    "relevant": 19
+  },
+  "same_label_proxy": {
+    "pair_count": 64,
+    "useful_count": 64,
+    "useful_precision": 1.0
+  },
+  "selective_gate_by_natural_relevance": {
+    "qwen3.5:2b": {
+      "gate": "confidence",
+      "groups": {
+        "contains_misleading": {
+          "query_count": 14,
+          "rag_invocation_rate": 0.14285714285714285
+        },
+        "no_misleading": {
+          "query_count": 18,
+          "rag_invocation_rate": 0.2222222222222222
+        }
+      }
+    },
+    "qwen3.5:9b": {
+      "gate": "learned",
+      "groups": {
+        "contains_misleading": {
+          "query_count": 14,
+          "rag_invocation_rate": 0.07142857142857142
+        },
+        "no_misleading": {
+          "query_count": 18,
+          "rag_invocation_rate": 0.4444444444444444
+        }
+      }
+    }
+  }
+}

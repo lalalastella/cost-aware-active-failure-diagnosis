@@ -1,0 +1,151 @@
+{
+  "protocol_version": "c1a-dual-llm-v1",
+  "adjudicator_id": "independent-rubric-adjudicator",
+  "adjudications": [
+    {
+      "pair_id": "c1a_011",
+      "resolved_label": "irrelevant",
+      "rationale": "A leaderless broker partition offers no diagnostic value for the explicit vendor 401 and legacy-key authentication failure."
+    },
+    {
+      "pair_id": "c1a_012",
+      "resolved_label": "irrelevant",
+      "rationale": "Worker-queue delay does not help diagnose a vendor authentication rejection that explicitly identifies a legacy key."
+    },
+    {
+      "pair_id": "c1a_019",
+      "resolved_label": "irrelevant",
+      "rationale": "A broker partition provides no decision value for a catalog client initialized with the wrong environment endpoint."
+    },
+    {
+      "pair_id": "c1a_024",
+      "resolved_label": "potentially_misleading",
+      "rationale": "The database lock wait presents a strong competing timeout mechanism that could divert diagnosis from the query's explicitly undersized client deadline."
+    },
+    {
+      "pair_id": "c1a_025",
+      "resolved_label": "potentially_misleading",
+      "rationale": "The slow serialization path is a strong performance cue that could divert diagnosis from the query's explicitly premature configured timeout."
+    },
+    {
+      "pair_id": "c1a_028",
+      "resolved_label": "irrelevant",
+      "rationale": "A failed search cluster does not help diagnose a checkout path disabled by configuration with no fallback handler."
+    },
+    {
+      "pair_id": "c1a_032",
+      "resolved_label": "potentially_misleading",
+      "rationale": "A database failover is a plausible same-subsystem alternative that could redirect diagnosis from the explicit zero-sized client pool."
+    },
+    {
+      "pair_id": "c1a_033",
+      "resolved_label": "potentially_misleading",
+      "rationale": "The nearly identical no-connection symptom could redirect diagnosis toward runtime pool saturation instead of the explicit zero-capacity configuration."
+    },
+    {
+      "pair_id": "c1a_036",
+      "resolved_label": "relevant",
+      "rationale": "Both incidents directly show a healthy caller receiving a 503-class failure from an unavailable external service and support checking dependency health."
+    },
+    {
+      "pair_id": "c1a_044",
+      "resolved_label": "irrelevant",
+      "rationale": "A TLS certificate failure provides no diagnostic value for an explicitly leaderless broker partition."
+    },
+    {
+      "pair_id": "c1a_045",
+      "resolved_label": "irrelevant",
+      "rationale": "CPU throttling in an image worker does not help diagnose a broker partition that explicitly lacks a leader."
+    },
+    {
+      "pair_id": "c1a_047",
+      "resolved_label": "relevant",
+      "rationale": "A leaderless broker partition directly matches the query's clustered dependency availability failure with unavailable primary shards."
+    },
+    {
+      "pair_id": "c1a_059",
+      "resolved_label": "irrelevant",
+      "rationale": "A broker partition does not help diagnose the explicit TLS trust failure introduced by the legacy proxy route."
+    },
+    {
+      "pair_id": "c1a_066",
+      "resolved_label": "irrelevant",
+      "rationale": "CPU throttling in an unrelated image container provides no decision value for zone-sensitive broker connection resets."
+    },
+    {
+      "pair_id": "c1a_091",
+      "resolved_label": "irrelevant",
+      "rationale": "A leaderless broker partition does not help diagnose a healthy database whose connection pool is fully occupied."
+    },
+    {
+      "pair_id": "c1a_093",
+      "resolved_label": "partially_relevant",
+      "rationale": "Profiling slow database work could reveal why connections stay occupied, although the demonstrated missing-index mechanism is not established by the pool-saturation evidence."
+    },
+    {
+      "pair_id": "c1a_096",
+      "resolved_label": "irrelevant",
+      "rationale": "A managed-database failover offers no diagnostic help for an image worker with explicit CPU throttling evidence."
+    },
+    {
+      "pair_id": "c1a_097",
+      "resolved_label": "irrelevant",
+      "rationale": "A broker partition provides no decision value for a worker whose container throttling counter is explicitly rising."
+    },
+    {
+      "pair_id": "c1a_106",
+      "resolved_label": "irrelevant",
+      "rationale": "A leaderless broker does not help diagnose an event that was delivered but rejected for a missing required field."
+    },
+    {
+      "pair_id": "c1a_108",
+      "resolved_label": "relevant",
+      "rationale": "Both incidents directly exhibit versioned producer-consumer contract mismatches that reject event payload content and call for schema validation."
+    },
+    {
+      "pair_id": "c1a_111",
+      "resolved_label": "relevant",
+      "rationale": "Both incidents directly show versioned producer-consumer schema incompatibility and make payload-schema validation actionable."
+    },
+    {
+      "pair_id": "c1a_112",
+      "resolved_label": "relevant",
+      "rationale": "Both incidents directly involve producer data that the consumer contract cannot parse and support validating the payload schema."
+    },
+    {
+      "pair_id": "c1a_114",
+      "resolved_label": "irrelevant",
+      "rationale": "A broker partition does not illuminate an event that reached the consumer and was explicitly rejected for an unsupported enum."
+    },
+    {
+      "pair_id": "c1a_115",
+      "resolved_label": "relevant",
+      "rationale": "The field-type mismatch directly matches the query's producer-consumer schema incompatibility and supports the same validation action."
+    },
+    {
+      "pair_id": "c1a_116",
+      "resolved_label": "relevant",
+      "rationale": "The timestamp representation mismatch directly matches the query's contract-level field incompatibility and supports schema validation."
+    },
+    {
+      "pair_id": "c1a_118",
+      "resolved_label": "irrelevant",
+      "rationale": "A database failover provides no diagnostic value for a healthy system showing a stale cache-to-database state conflict."
+    },
+    {
+      "pair_id": "c1a_120",
+      "resolved_label": "relevant",
+      "rationale": "Both incidents directly involve a stale versioned copy conflicting with newer authoritative state and causing a 409 rejection."
+    },
+    {
+      "pair_id": "c1a_124",
+      "resolved_label": "relevant",
+      "rationale": "A stale client session version directly transfers the query's mechanism of a stale read view conflicting with current stored state."
+    },
+    {
+      "pair_id": "c1a_131",
+      "resolved_label": "relevant",
+      "rationale": "Replica lag directly matches the query's stale-version mechanism in which an outdated read view conflicts with current stored state."
+    }
+  ]
+}
