@@ -273,6 +273,8 @@ trusted retrieval context after the retriever has been fit on training scenarios
 - [C1-A automated relevance-audit protocol](docs/c1a-automated-relevance-audit.md)
 - [C1-A judge prompt record](docs/c1a-judge-prompts.md)
 - [Development plan](docs/development-plan.md)
+- [Project Final Report PDF](output/pdf/Project_Final_Report_Group8.pdf)
+- [Project Final Report generator](scripts/build_final_report.py)
 - [Project Progress Report PDF](output/pdf/Project_Progress_Report_Group8.pdf)
 - [Project Progress Report source](docs/project-status-report.md)
 - [Presentation outline](docs/presentation-outline.md)
