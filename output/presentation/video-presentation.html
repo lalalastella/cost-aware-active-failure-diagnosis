@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cost-Aware Active Failure Diagnosis — CS 175</title>
+  <style>
+    :root {
+      --bg: #07101f;
+      --panel: #101b2d;
+      --panel-2: #14243a;
+      --text: #f7fafc;
+      --muted: #9eb0c9;
+      --blue: #60a5fa;
+      --green: #4ade80;
+      --red: #fb7185;
+      --amber: #fbbf24;
+      --line: #263a55;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .deck { position: relative; width: 100vw; height: 100vh; }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 2.2vh;
+      padding: 5.5vh 5.5vw 3.2vh;
+      opacity: 0;
+      transform: translateX(2.2vw);
+      pointer-events: none;
+      transition: opacity 260ms ease, transform 260ms ease;
+      background:
+        radial-gradient(circle at 88% 10%, rgba(37, 99, 235, .17), transparent 24%),
+        linear-gradient(145deg, #07101f 0%, #091426 58%, #07101f 100%);
+    }
+    .slide.active { opacity: 1; transform: none; pointer-events: auto; }
+
+    .slide > header,
+    .slide > footer { opacity: 0; transform: translateY(16px); }
+    .slide.active > header { animation: rise-in 560ms cubic-bezier(.2,.75,.2,1) 80ms both; }
+    .slide.active > footer { animation: fade-in 420ms ease 520ms both; }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: clamp(14px, 1.3vw, 22px);
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 { max-width: 1150px; font-size: clamp(44px, 5.5vw, 92px); line-height: 1.02; letter-spacing: -.045em; }
+    h2 { font-size: clamp(34px, 3.5vw, 61px); line-height: 1.08; letter-spacing: -.035em; }
+    h3 { font-size: clamp(18px, 1.45vw, 28px); line-height: 1.15; }
+    .subtitle { color: var(--muted); font-size: clamp(20px, 1.85vw, 34px); line-height: 1.4; max-width: 1120px; }
+    .accent { color: var(--blue); }
+
+    header { display: grid; gap: 1vh; }
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: clamp(12px, .95vw, 18px);
+      letter-spacing: .025em;
+    }
+    .progress { width: 17vw; height: 4px; overflow: hidden; border-radius: 99px; background: var(--line); }
+    .progress > span { display: block; height: 100%; background: var(--blue); transition: width 220ms ease; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 5vw;
+      align-items: center;
+    }
+    .hero-copy { display: grid; gap: 2.8vh; }
+    .cause-map { display: grid; gap: 1.1vh; }
+    .hero-copy,
+    .symptom,
+    .question { opacity: 0; }
+    .slide.active .hero-copy { animation: rise-in 620ms cubic-bezier(.2,.75,.2,1) 170ms both; }
+    .slide.active .symptom { animation: slide-left 500ms cubic-bezier(.2,.75,.2,1) both; }
+    .slide.active .symptom:nth-child(1) { animation-delay: 280ms; }
+    .slide.active .symptom:nth-child(2) { animation-delay: 410ms; }
+    .slide.active .symptom:nth-child(3) { animation-delay: 540ms; }
+    .slide.active .question { animation: rise-in 520ms cubic-bezier(.2,.75,.2,1) 690ms both; }
+    .symptom {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.8vh 1.5vw;
+      background: rgba(16, 27, 45, .9);
+      color: #dbeafe;
+      font: 600 clamp(17px, 1.35vw, 25px) ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .question {
+      margin-top: 1.1vh;
+      border-left: 5px solid var(--amber);
+      padding: 1.4vh 1.4vw;
+      color: var(--amber);
+      font-size: clamp(22px, 1.8vw, 33px);
+      font-weight: 750;
+    }
+
+    .figure-shell {
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 2.2vh 2vw;
+      background: rgba(255, 255, 255, .97);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, .28);
+      opacity: 0;
+      clip-path: inset(0 100% 0 0 round 24px);
+    }
+    .figure-shell img { width: 100%; height: 100%; max-height: 62vh; object-fit: contain; }
+    .slide.active .figure-shell { animation: chart-reveal 800ms cubic-bezier(.2,.75,.2,1) 270ms both; }
+
+    .system-flow {
+      min-height: 0;
+      display: grid;
+      grid-template-rows: repeat(2, 1fr);
+      gap: 2.4vh;
+      align-content: center;
+    }
+    .flow-lane {
+      display: grid;
+      grid-template-columns: 15vw 1fr;
+      gap: 1.5vw;
+      align-items: center;
+      padding: 2.3vh 1.5vw;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(16, 27, 45, .88);
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    .slide.active .flow-lane:first-child { animation: rise-in 560ms cubic-bezier(.2,.75,.2,1) 220ms both; }
+    .slide.active .flow-lane:last-child { animation: rise-in 560ms cubic-bezier(.2,.75,.2,1) 470ms both; }
+    .lane-label {
+      color: var(--blue);
+      font-size: clamp(18px, 1.45vw, 28px);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .flow-nodes {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      gap: .7vw;
+      align-items: center;
+    }
+    .flow-node {
+      min-height: 11vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2vh 1vw;
+      border: 1px solid #3a526f;
+      border-radius: 14px;
+      background: var(--panel-2);
+      text-align: center;
+      font-size: clamp(15px, 1.2vw, 22px);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .flow-node.key { border-color: rgba(96,165,250,.8); background: rgba(37,99,235,.16); }
+    .flow-arrow { color: var(--muted); font-size: clamp(24px, 2vw, 38px); font-weight: 500; }
+    .slide.active .flow-arrow { animation: arrow-pulse 1.45s ease-in-out 900ms infinite; }
+
+    .evaluation {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: .74fr 1.26fr;
+      gap: 3.2vw;
+      align-items: stretch;
+    }
+    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2vw; }
+    .metric {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 13vh;
+      padding: 2vh 1.4vw;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(20,36,58,.98), rgba(13,26,45,.98));
+      opacity: 0;
+      transform: translateY(18px) scale(.985);
+    }
+    .slide.active .metric { animation: card-in 500ms cubic-bezier(.2,.75,.2,1) both; }
+    .slide.active .metric:nth-child(1) { animation-delay: 180ms; }
+    .slide.active .metric:nth-child(2) { animation-delay: 280ms; }
+    .slide.active .metric:nth-child(3) { animation-delay: 380ms; }
+    .slide.active .metric:nth-child(4) { animation-delay: 480ms; }
+    .metric strong { font-size: clamp(35px, 3.2vw, 58px); color: var(--blue); }
+    .metric span { color: var(--muted); font-size: clamp(14px, 1.15vw, 21px); line-height: 1.3; }
+    .boundary {
+      grid-column: 1 / -1;
+      border-left: 4px solid var(--green);
+      padding: 1.25vh 1.2vw;
+      color: #d1fae5;
+      background: rgba(34, 197, 94, .08);
+      font-size: clamp(16px, 1.3vw, 23px);
+      line-height: 1.35;
+      opacity: 0;
+    }
+    .slide.active .boundary { animation: slide-left 520ms cubic-bezier(.2,.75,.2,1) 620ms both; }
+
+    .demo-wrap {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      justify-items: center;
+    }
+    video {
+      width: min(82vw, 1500px);
+      max-height: 68vh;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      background: #07101f;
+      box-shadow: 0 28px 80px rgba(0,0,0,.42);
+      opacity: 0;
+      transform: scale(.975);
+    }
+    .slide.active video { animation: focus-in 620ms cubic-bezier(.2,.75,.2,1) 180ms both; }
+    .demo-labels { display: flex; gap: 1vw; margin-top: 1.7vh; }
+    .pill { border-radius: 999px; padding: .8vh 1vw; font-weight: 750; font-size: clamp(13px, 1vw, 18px); opacity: 0; }
+    .slide.active .pill.bad { animation: slide-right 470ms cubic-bezier(.2,.75,.2,1) 760ms both; }
+    .slide.active .pill.good { animation: slide-left 470ms cubic-bezier(.2,.75,.2,1) 900ms both; }
+    .pill.bad { color: #fecdd3; background: rgba(244,63,94,.15); border: 1px solid rgba(251,113,133,.5); }
+    .pill.good { color: #bbf7d0; background: rgba(34,197,94,.15); border: 1px solid rgba(74,222,128,.5); }
+
+    .results {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 3vw;
+      align-items: center;
+    }
+    .result-list { display: grid; gap: 1.25vh; }
+    .result-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.4vw;
+      align-items: baseline;
+      padding: 1.55vh 1.25vw;
+      border-radius: 15px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      opacity: 0;
+      transform: translateX(22px);
+    }
+    .slide.active .result-row { animation: slide-left 440ms cubic-bezier(.2,.75,.2,1) both; }
+    .slide.active .result-row:nth-child(1) { animation-delay: 240ms; }
+    .slide.active .result-row:nth-child(2) { animation-delay: 330ms; }
+    .slide.active .result-row:nth-child(3) { animation-delay: 420ms; }
+    .slide.active .result-row:nth-child(4) { animation-delay: 510ms; }
+    .slide.active .result-row:nth-child(5) { animation-delay: 600ms; }
+    .slide.active .result-row:nth-child(6) { animation-delay: 690ms; }
+    .result-row span { color: var(--muted); font-size: clamp(15px, 1.2vw, 22px); }
+    .result-row strong { font-size: clamp(23px, 2vw, 36px); }
+    .result-row.highlight { border-color: rgba(96,165,250,.7); background: rgba(37,99,235,.13); }
+    .slide.active .result-row.highlight { box-shadow: 0 0 0 1px rgba(96,165,250,.08), 0 0 28px rgba(37,99,235,.12); }
+    .claim {
+      padding: 1.6vh 1.3vw;
+      border-left: 5px solid var(--blue);
+      color: #dbeafe;
+      font-size: clamp(17px, 1.25vw, 23px);
+      line-height: 1.42;
+      opacity: 0;
+    }
+    .slide.active .claim { animation: rise-in 500ms cubic-bezier(.2,.75,.2,1) 820ms both; }
+
+    .ending {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 4vw;
+      align-items: center;
+    }
+    .limitations { display: grid; gap: 1.4vh; }
+    .limitation {
+      padding: 1.6vh 1.3vw;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--panel);
+      font-size: clamp(17px, 1.35vw, 24px);
+      line-height: 1.35;
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    .slide.active .limitation { animation: slide-right 500ms cubic-bezier(.2,.75,.2,1) both; }
+    .slide.active .limitation:nth-child(1) { animation-delay: 230ms; }
+    .slide.active .limitation:nth-child(2) { animation-delay: 390ms; }
+    .slide.active .limitation:nth-child(3) { animation-delay: 550ms; }
+    .takeaway {
+      display: grid;
+      gap: 2.2vh;
+      padding: 3.4vh 2.5vw;
+      border-radius: 24px;
+      border: 1px solid rgba(96,165,250,.65);
+      background: linear-gradient(145deg, rgba(37,99,235,.19), rgba(20,36,58,.8));
+      opacity: 0;
+      transform: translateY(20px) scale(.985);
+    }
+    .slide.active .takeaway { animation: focus-in 620ms cubic-bezier(.2,.75,.2,1) 520ms both; }
+    .takeaway p { color: #dbeafe; font-size: clamp(21px, 1.8vw, 33px); line-height: 1.4; }
+
+    .controls {
+      position: fixed;
+      right: 1.2vw;
+      bottom: 1.4vh;
+      display: flex;
+      gap: .45vw;
+      z-index: 10;
+      opacity: .25;
+      transition: opacity 180ms ease;
+    }
+    .controls:hover { opacity: 1; }
+    .controls button {
+      width: 38px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes focus-in {
+      from { opacity: 0; transform: scale(.975); filter: blur(4px); }
+      to { opacity: 1; transform: scale(1); filter: blur(0); }
+    }
+    @keyframes slide-left {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slide-right {
+      from { opacity: 0; transform: translateX(-24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(18px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes chart-reveal {
+      from { opacity: 0; clip-path: inset(0 100% 0 0 round 24px); transform: translateY(10px); }
+      to { opacity: 1; clip-path: inset(0 0 0 0 round 24px); transform: translateY(0); }
+    }
+    @keyframes arrow-pulse {
+      0%, 100% { color: var(--muted); transform: translateX(0); }
+      50% { color: var(--blue); transform: translateX(5px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 1ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+      }
+    }
+
+    @media (max-aspect-ratio: 4/3) {
+      .hero, .evaluation, .results, .ending { grid-template-columns: 1fr; }
+      .figure-shell img { max-height: 42vh; }
+      .cause-map { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-label="CS 175 video presentation">
+    <section class="slide active" aria-label="Problem">
+      <header><div class="eyebrow">CS 175 · Group 8</div></header>
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Cost-Aware Active <span class="accent">Failure Diagnosis</span></h1>
+          <p class="subtitle">Finding hidden root causes from incomplete, noisy, and sometimes misleading incident evidence.</p>
+        </div>
+        <div class="cause-map">
+          <div class="symptom">HTTP 500 / timeout</div>
+          <div class="symptom">worker exited code=137</div>
+          <div class="symptom">memory=99%</div>
+          <div class="question">Which symptom is the root cause?</div>
+        </div>
+      </div>
+      <footer><span>Problem</span><div class="progress"><span></span></div><span>1 / 6</span></footer>
+    </section>
+
+    <section class="slide" aria-label="System overview">
+      <header>
+        <div class="eyebrow">How we solved it</div>
+        <h2>Diagnose, retrieve selectively, then acquire evidence under cost</h2>
+      </header>
+      <div class="system-flow">
+        <div class="flow-lane">
+          <div class="lane-label">Classification<br>&amp; retrieval</div>
+          <div class="flow-nodes">
+            <div class="flow-node">Incident<br>evidence</div><div class="flow-arrow">→</div>
+            <div class="flow-node">Instruction<br>diagnosis</div><div class="flow-arrow">→</div>
+            <div class="flow-node key">Selective<br>RAG gate</div><div class="flow-arrow">→</div>
+            <div class="flow-node">Root-cause<br>probabilities</div>
+          </div>
+        </div>
+        <div class="flow-lane">
+          <div class="lane-label">Cost-aware<br>active diagnosis</div>
+          <div class="flow-nodes">
+            <div class="flow-node">Current<br>belief</div><div class="flow-arrow">→</div>
+            <div class="flow-node key">Action policy<br>under budget</div><div class="flow-arrow">→</div>
+            <div class="flow-node">Simulator<br>observation</div><div class="flow-arrow">→</div>
+            <div class="flow-node">Belief &amp; cost<br>update ↺</div>
+          </div>
+        </div>
+      </div>
+      <footer><span>System overview</span><div class="progress"><span></span></div><span>2 / 6</span></footer>
+    </section>
+
+    <section class="slide" aria-label="Evaluation setup">
+      <header>
+        <div class="eyebrow">Leakage-controlled evaluation</div>
+        <h2>The scenario—not each generated variant—is the independent unit</h2>
+      </header>
+      <div class="evaluation">
+        <div class="metric-grid">
+          <div class="metric"><strong>8</strong><span>root-cause categories</span></div>
+          <div class="metric"><strong>32</strong><span>independent causal scenarios</span></div>
+          <div class="metric"><strong>384</strong><span>correlated incident variants</span></div>
+          <div class="metric"><strong>4</strong><span>scenario-group folds</span></div>
+          <div class="boundary">All variants from one scenario remain in the same fold.</div>
+        </div>
+        <div class="figure-shell"><img src="figures/figure-2-offline-classifier-macro-f1.svg" alt="Offline classifier macro F1"></div>
+      </div>
+      <footer><span>Evaluation setup</span><div class="progress"><span></span></div><span>3 / 6</span></footer>
+    </section>
+
+    <section class="slide" aria-label="Baseline and best run demonstration">
+      <header>
+        <div class="eyebrow">Held-out case demonstration</div>
+        <h2>Same incident: simple baseline failure → best deployable path succeeds</h2>
+      </header>
+      <div class="demo-wrap">
+        <video id="demo-video" muted playsinline preload="auto" controls>
+          <source src="terminal-demo-baseline-vs-best.mp4" type="video/mp4">
+        </video>
+        <div class="demo-labels">
+          <span class="pill bad">TF-IDF: incorrect</span>
+          <span class="pill good">Learned gate → Qwen 9B + RAG: correct</span>
+        </div>
+      </div>
+      <footer><span>Deterministic replay of committed held-out artifacts</span><div class="progress"><span></span></div><span>4 / 6</span></footer>
+    </section>
+
+    <section class="slide" aria-label="Main results">
+      <header>
+        <div class="eyebrow">Main quantitative result</div>
+        <h2>Selective RAG preserves measured accuracy with fewer calls and less harm</h2>
+      </header>
+      <div class="results">
+        <div class="figure-shell"><img src="figures/figure-6-selective-rag-tradeoff.svg" alt="Selective RAG trade-off"></div>
+        <div class="result-list">
+          <div class="result-row"><span>TF-IDF accuracy</span><strong>0.630</strong></div>
+          <div class="result-row"><span>9B Always RAG</span><strong>0.792</strong></div>
+          <div class="result-row highlight"><span>9B Learned gate</span><strong>0.794</strong></div>
+          <div class="result-row"><span>RAG invocation</span><strong>1.000 → 0.344</strong></div>
+          <div class="result-row"><span>Harmful switches</span><strong>14 → 6</strong></div>
+          <div class="result-row"><span>Sequential latency</span><strong>4.050s → 2.703s</strong></div>
+          <div class="claim">The supported claim is comparable accuracy—not statistically higher accuracy—with substantially lower retrieval use, harm, and latency.</div>
+        </div>
+      </div>
+      <footer><span>Grouped four-fold evaluation · 384 incidents</span><div class="progress"><span></span></div><span>5 / 6</span></footer>
+    </section>
+
+    <section class="slide" aria-label="Limitations and conclusion">
+      <header>
+        <div class="eyebrow">Limitations &amp; conclusion</div>
+        <h2>Validated benchmark performance—not production generalization</h2>
+      </header>
+      <div class="ending">
+        <div class="limitations">
+          <div class="limitation"><strong>Limited independence:</strong> 32 synthetic causal scenarios; 384 variants are correlated.</div>
+          <div class="limitation"><strong>Relevance uncertainty:</strong> Natural Top-3 was 43.8% useful and 22.9% potentially misleading in an automated audit—not human calibration.</div>
+          <div class="limitation"><strong>System dependence:</strong> measured latency depends on local hardware.</div>
+        </div>
+        <div class="takeaway">
+          <div class="eyebrow">Takeaway</div>
+          <p>RAG is not uniformly beneficial. Its value depends on model capacity and context quality.</p>
+          <p><strong class="accent">Selective RAG</strong> can reduce unnecessary retrieval while preserving diagnostic performance on this benchmark.</p>
+        </div>
+      </div>
+      <footer><span>Cost-Aware Active Failure Diagnosis</span><div class="progress"><span></span></div><span>6 / 6</span></footer>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Presentation controls">
+    <button id="previous" title="Previous slide">←</button>
+    <button id="fullscreen" title="Toggle fullscreen">⛶</button>
+    <button id="next" title="Next slide">→</button>
+  </nav>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const demo = document.getElementById('demo-video');
+    let index = 0;
+
+    function show(next) {
+      index = Math.max(0, Math.min(slides.length - 1, next));
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+        slide.querySelector('.progress > span').style.width = `${((index + 1) / slides.length) * 100}%`;
+      });
+      if (index === 3) {
+        demo.currentTime = 0;
+        demo.play().catch(() => {});
+      } else {
+        demo.pause();
+      }
+      history.replaceState(null, '', `#${index + 1}`);
+    }
+
+    document.getElementById('previous').addEventListener('click', () => show(index - 1));
+    document.getElementById('next').addEventListener('click', () => show(index + 1));
+    document.getElementById('fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    });
+    document.addEventListener('keydown', event => {
+      if (['ArrowRight', 'PageDown', ' '].includes(event.key)) show(index + 1);
+      if (['ArrowLeft', 'PageUp'].includes(event.key)) show(index - 1);
+      if (event.key === 'Home') show(0);
+      if (event.key === 'End') show(slides.length - 1);
+      if (event.key.toLowerCase() === 'f') document.getElementById('fullscreen').click();
+    });
+    window.addEventListener('hashchange', () => {
+      const requested = Number(location.hash.slice(1)) - 1;
+      if (Number.isFinite(requested) && requested >= 0 && requested < slides.length && requested !== index) {
+        show(requested);
+      }
+    });
+
+    const initial = Number(location.hash.slice(1)) - 1;
+    show(Number.isFinite(initial) && initial >= 0 ? initial : 0);
+  </script>
+</body>
+</html>

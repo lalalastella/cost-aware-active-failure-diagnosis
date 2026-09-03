@@ -278,6 +278,7 @@ trusted retrieval context after the retriever has been fit on training scenarios
 - [Project Progress Report PDF](output/pdf/Project_Progress_Report_Group8.pdf)
 - [Project Progress Report source](docs/project-status-report.md)
 - [Presentation outline](docs/presentation-outline.md)
+- [Video demonstration and recording guide](docs/video-demo-guide.md)
 
 ## Interpretation caveat
 

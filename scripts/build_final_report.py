@@ -5,15 +5,24 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from reportlab.graphics import renderSVG
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.units import inch
-from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer
+from reportlab.platypus import (
+    KeepTogether,
+    PageBreak,
+    Paragraph,
+    SimpleDocTemplate,
+    Spacer,
+    Table,
+)
 
 import build_status_report as base
 
 
 ROOT = Path(__file__).parents[1]
 OUTPUT = ROOT / "output" / "pdf" / "Project_Final_Report_Group8.pdf"
+FIGURE_DIR = ROOT / "output" / "presentation" / "figures"
 CANONICAL_RUN = ROOT / "output" / "experiments" / "20260828T214559Z_10474df3d2"
 NINE_B_RUN = (
     ROOT
@@ -23,6 +32,8 @@ NINE_B_RUN = (
 )
 DEMO_INCIDENT_ID = "incident_021_v00"
 DEMO_FOLD = 3
+CONTROLLED_METRICS = ROOT / "output" / "research" / "phase-2-analysis" / "metrics.json"
+SELECTIVE_METRICS = ROOT / "output" / "research" / "phase-3-selective-rag" / "metrics.json"
 
 
 HEADING_RENAMES = {
@@ -102,9 +113,275 @@ def rewrite(flowables):
         text = paragraph_text(flowable)
         if text in HEADING_RENAMES:
             rewritten.append(base.P(HEADING_RENAMES[text], "h2"))
+        elif text == "Figure 3. Average accumulated cost; final accuracy appears in Table 4.":
+            rewritten.append(
+                base.P(
+                    "Figure 3. Average accumulated cost; final accuracy appears in the table below.",
+                    "caption",
+                )
+            )
         else:
             rewritten.append(flowable)
     return rewritten
+
+
+def load_controlled_metrics():
+    payload = json.loads(CONTROLLED_METRICS.read_text())
+    conditions = ["none", "natural_top3", "gold_only", "hard_only", "gold_plus_hard"]
+    result = {
+        model: {
+            condition: payload["models"][model][condition]["metrics"]["accuracy"]
+            for condition in conditions
+        }
+        for model in ("qwen3.5:2b", "qwen3.5:9b")
+    }
+    assert result["qwen3.5:2b"]["none"] == 0.4375
+    assert result["qwen3.5:2b"]["gold_only"] == 0.6875
+    assert result["qwen3.5:2b"]["gold_plus_hard"] == 0.28125
+    assert result["qwen3.5:9b"]["none"] == 0.71875
+    assert result["qwen3.5:9b"]["gold_only"] == 0.90625
+    return result
+
+
+def load_selective_metrics():
+    payload = json.loads(SELECTIVE_METRICS.read_text())
+    gates = payload["models"]["qwen3.5:9b"]["gates"]
+    result = {gate: gates[gate] for gate in ("always", "learned")}
+    assert round(result["always"]["accuracy"], 3) == 0.792
+    assert round(result["learned"]["accuracy"], 3) == 0.794
+    assert result["always"]["harmed"] == 14
+    assert result["learned"]["harmed"] == 6
+    return result
+
+
+def _arrow(drawing, x1, y1, x2, y2, color=base.DARK_GRAY):
+    drawing.add(base.Line(x1, y1, x2, y2, strokeColor=color, strokeWidth=1.0))
+    drawing.add(base.Line(x2 - 5, y2 + 4, x2, y2, strokeColor=color, strokeWidth=1.0))
+    drawing.add(base.Line(x2 - 5, y2 - 4, x2, y2, strokeColor=color, strokeWidth=1.0))
+
+
+def _box(drawing, x, y, width, height, lines, fill, stroke=base.DARK_GRAY):
+    drawing.add(
+        base.Rect(x, y, width, height, fillColor=fill, strokeColor=stroke, strokeWidth=0.8)
+    )
+    line_height = 11
+    start_y = y + height / 2 + (len(lines) - 1) * line_height / 2 - 3
+    for index, (text, font, size, color) in enumerate(lines):
+        drawing.add(
+            base.String(
+                x + width / 2,
+                start_y - index * line_height,
+                text,
+                textAnchor="middle",
+                fontName=font,
+                fontSize=size,
+                fillColor=color,
+            )
+        )
+
+
+def controlled_retrieval_figure():
+    metrics = load_controlled_metrics()
+    labels = [
+        ("No retrieval", "none"),
+        ("Natural Top-3", "natural_top3"),
+        ("Gold-only", "gold_only"),
+        ("Hard-only", "hard_only"),
+        ("Gold + hard", "gold_plus_hard"),
+    ]
+    drawing = base.Drawing(455, 206)
+    drawing.add(
+        base.String(4, 191, "Controlled retrieval: relevant context helps, distractors can hurt",
+                    fontName="Times-Bold", fontSize=10, fillColor=base.BLACK)
+    )
+    drawing.add(
+        base.String(4, 178, "Accuracy on 32 clean held-out scenarios; higher is better",
+                    fontName="Times-Roman", fontSize=7.8, fillColor=base.MID_GRAY)
+    )
+    drawing.add(base.Rect(278, 177, 9, 6, fillColor=base.BLUE, strokeColor=None))
+    drawing.add(base.String(291, 176, "Qwen 2B", fontName="Times-Roman", fontSize=7.4, fillColor=base.BLACK))
+    drawing.add(base.Rect(356, 177, 9, 6, fillColor=base.GOLD, strokeColor=None))
+    drawing.add(base.String(369, 176, "Qwen 9B", fontName="Times-Roman", fontSize=7.4, fillColor=base.BLACK))
+    plot_x, plot_width = 112, 310
+    for ratio in (0.0, 0.5, 1.0):
+        x = plot_x + plot_width * ratio
+        drawing.add(base.Line(x, 23, x, 164, strokeColor=base.LIGHT_GRAY, strokeWidth=0.7))
+        drawing.add(
+            base.String(x, 10, f"{ratio:.1f}", textAnchor="middle", fontName="Times-Roman",
+                        fontSize=7.2, fillColor=base.MID_GRAY)
+        )
+    for index, (label, key) in enumerate(labels):
+        center_y = 150 - index * 28
+        drawing.add(base.String(4, center_y - 1, label, fontName="Times-Roman", fontSize=8.0, fillColor=base.BLACK))
+        for offset, model, color in ((5, "qwen3.5:2b", base.BLUE), (-6, "qwen3.5:9b", base.GOLD)):
+            value = metrics[model][key]
+            width = value * plot_width
+            drawing.add(base.Rect(plot_x, center_y + offset, width, 7, fillColor=color, strokeColor=None))
+            drawing.add(
+                base.String(min(plot_x + width + 4, 439), center_y + offset,
+                            f"{value:.3f}", fontName="Courier-Bold", fontSize=6.8, fillColor=base.BLACK)
+            )
+    return drawing
+
+
+def selective_rag_figure():
+    metrics = load_selective_metrics()
+    drawing = base.Drawing(455, 218)
+    drawing.add(
+        base.String(4, 203, "9B Selective RAG preserves accuracy while reducing retrieval cost",
+                    fontName="Times-Bold", fontSize=10, fillColor=base.BLACK)
+    )
+    drawing.add(base.Rect(286, 198, 9, 6, fillColor=base.GOLD, strokeColor=None))
+    drawing.add(base.String(299, 197, "Always RAG", fontName="Times-Roman", fontSize=7.4, fillColor=base.BLACK))
+    drawing.add(base.Rect(374, 198, 9, 6, fillColor=base.BLUE, strokeColor=None))
+    drawing.add(base.String(387, 197, "Learned gate", fontName="Times-Roman", fontSize=7.4, fillColor=base.BLACK))
+
+    panels = [
+        ("Accuracy", "accuracy", 1.0, ".3f", "higher is better"),
+        ("RAG invocation rate", "rag_invocation_rate", 1.0, ".3f", "lower is better"),
+        ("Harmful switches", "harmed", 16.0, ".0f", "lower is better"),
+        ("Sequential latency (s)", "mean_sequential_latency_seconds", 4.5, ".3f", "lower is better"),
+    ]
+    for index, (title, key, maximum, fmt, direction) in enumerate(panels):
+        column, row = index % 2, index // 2
+        x0 = 4 + column * 226
+        y0 = 108 - row * 89
+        drawing.add(base.String(x0, y0 + 66, title, fontName="Times-Bold", fontSize=8.4, fillColor=base.BLACK))
+        drawing.add(base.String(x0 + 209, y0 + 66, direction, textAnchor="end", fontName="Times-Italic", fontSize=6.6, fillColor=base.MID_GRAY))
+        label_width, bar_width = 54, 132
+        for line_index, (gate, label, color) in enumerate(
+            (("always", "Always", base.GOLD), ("learned", "Learned", base.BLUE))
+        ):
+            y = y0 + 40 - line_index * 23
+            value = metrics[gate][key]
+            drawing.add(base.String(x0, y, label, fontName="Times-Roman", fontSize=7.5, fillColor=base.BLACK))
+            drawing.add(base.Rect(x0 + label_width, y - 3, bar_width, 9, fillColor=base.LIGHT_GRAY, strokeColor=None))
+            drawing.add(base.Rect(x0 + label_width, y - 3, value / maximum * bar_width, 9, fillColor=color, strokeColor=None))
+            drawing.add(base.String(x0 + label_width + bar_width + 5, y - 1, format(value, fmt),
+                                    fontName="Courier-Bold", fontSize=7.0, fillColor=base.BLACK))
+    return drawing
+
+
+def demo_flow_figure():
+    incident, tfidf, rag, _, active = load_demo_case()
+    red = base.colors.HexColor("#FEE2E2")
+    green = base.colors.HexColor("#DCFCE7")
+    drawing = base.Drawing(455, 174)
+    drawing.add(
+        base.String(4, 159, f"Saved end-to-end case: {DEMO_INCIDENT_ID}",
+                    fontName="Times-Bold", fontSize=10, fillColor=base.BLACK)
+    )
+    drawing.add(
+        base.String(4, 146, "The same held-out incident supports a static comparison and a sequential correction demo",
+                    fontName="Times-Roman", fontSize=7.8, fillColor=base.MID_GRAY)
+    )
+    _box(
+        drawing, 4, 59, 102, 62,
+        [("Incident evidence", "Times-Bold", 8.2, base.BLACK),
+         (f"memory {incident['resource_usage']['memory_percent']}%", "Times-Roman", 7.4, base.BLACK),
+         ("worker exit 137", "Times-Roman", 7.4, base.BLACK)],
+        base.LIGHT_GRAY,
+    )
+    _box(
+        drawing, 132, 91, 112, 43,
+        [("9B + RAG", "Times-Bold", 8.2, base.BLACK),
+         (rag["predicted"], "Times-Roman", 6.8, base.BLACK),
+         ("correct, p=0.85", "Times-Bold", 7.2, base.colors.HexColor("#166534"))],
+        green,
+    )
+    _box(
+        drawing, 132, 35, 112, 43,
+        [("TF-IDF baseline", "Times-Bold", 8.2, base.BLACK),
+         (tfidf["predicted"], "Times-Roman", 6.8, base.BLACK),
+         ("incorrect", "Times-Bold", 7.2, base.colors.HexColor("#991B1B"))],
+        red,
+    )
+    _box(
+        drawing, 274, 35, 96, 43,
+        [("2 diagnostic actions", "Times-Bold", 7.8, base.BLACK),
+         ("validate config", "Times-Roman", 7.0, base.BLACK),
+         ("inspect resources", "Times-Roman", 7.0, base.BLACK)],
+        base.PALE_BLUE,
+    )
+    _box(
+        drawing, 392, 35, 59, 43,
+        [("Final", "Times-Bold", 8.0, base.BLACK),
+         ("correct", "Times-Bold", 7.2, base.colors.HexColor("#166534")),
+         (f"cost {active['accumulated_cost']}", "Times-Roman", 7.0, base.BLACK)],
+        green,
+    )
+    _arrow(drawing, 106, 91, 132, 112)
+    _arrow(drawing, 106, 85, 132, 56)
+    _arrow(drawing, 244, 56, 274, 56)
+    _arrow(drawing, 370, 56, 392, 56)
+    drawing.add(
+        base.String(191, 16, "true root cause: resource_exhaustion", textAnchor="middle",
+                    fontName="Times-Italic", fontSize=7.4, fillColor=base.DARK_GRAY)
+    )
+    return drawing
+
+
+def offline_classifier_figure():
+    _, summary, _, _, _ = base.load_results()
+    classification = summary["classification"]
+    rows = [
+        ("Manual rules", classification["rules"]["macro_f1"]["mean"]),
+        (
+            "TF-IDF + logistic regression",
+            classification["tfidf_logistic_regression"]["macro_f1"]["mean"],
+        ),
+        (
+            "TF-IDF nearest neighbor",
+            classification["tfidf_nearest_neighbor"]["macro_f1"]["mean"],
+        ),
+        ("Majority", classification["majority"]["macro_f1"]["mean"]),
+    ]
+    return base.horizontal_bar_chart(
+        "Offline classifier macro F1",
+        "Four-fold mean; each fold holds out one causal scenario per label",
+        rows,
+        0.7,
+    )
+
+
+def active_cost_figure():
+    _, summary, _, _, _ = base.load_results()
+    active = summary["active_diagnosis"]
+    rows = sorted(
+        [
+            ("Cheapest first", active["cheapest_first"]["average_cost"]),
+            ("Fixed order", active["fixed_order"]["average_cost"]),
+            ("Rule based", active["rule_based"]["average_cost"]),
+            (
+                "Cost-adjusted EIG",
+                active["cost_adjusted_expected_information_gain"]["average_cost"],
+            ),
+            ("Random", active["random"]["average_cost"]),
+            ("EIG", active["expected_information_gain"]["average_cost"]),
+        ],
+        key=lambda item: item[1],
+    )
+    return base.horizontal_bar_chart(
+        "Average diagnostic cost by policy",
+        "Shared four-action and eight-cost budget; lower is better",
+        rows,
+        8.0,
+        color=base.BLUE,
+    )
+
+
+def export_figures():
+    FIGURE_DIR.mkdir(parents=True, exist_ok=True)
+    figures = {
+        "figure-1-active-diagnosis-pipeline.svg": base.pipeline_diagram,
+        "figure-2-offline-classifier-macro-f1.svg": offline_classifier_figure,
+        "figure-3-average-diagnostic-cost.svg": active_cost_figure,
+        "figure-4-demo-incident-021-flow.svg": demo_flow_figure,
+        "figure-5-controlled-retrieval-help-harm.svg": controlled_retrieval_figure,
+        "figure-6-selective-rag-tradeoff.svg": selective_rag_figure,
+    }
+    for filename, factory in figures.items():
+        renderSVG.drawToFile(factory(), str(FIGURE_DIR / filename))
 
 
 def load_demo_case():
@@ -199,7 +476,7 @@ def build_story():
             "meta",
         ),
         Spacer(1, 0.55 * inch),
-        base.P("August 29, 2026", "meta"),
+        base.P("August 31, 2026", "meta"),
         Spacer(1, 0.18 * inch),
         base.P(f"Validated offline run: {run.name}", "meta"),
         base.P("Full four-fold LLM runs: qwen3.5:2b and qwen3.5:9b", "meta"),
@@ -300,6 +577,15 @@ def build_story():
             "predictions, retrieved cases, and simulator observations were read directly "
             "from the committed experiment artifacts."
         ),
+        KeepTogether(
+            [
+                demo_flow_figure(),
+                base.P(
+                    "Figure 4. A saved baseline failure, best-model success, and two-action sequential correction on the same held-out incident.",
+                    "caption",
+                ),
+            ]
+        ),
         base.table(
             [
                 ["Observed incident evidence", "Value"],
@@ -367,9 +653,12 @@ def build_story():
         base.P("3.5 Robustness, Ablations, and Limitations", "h2"),
     ]
     robust_body = rewrite(trim_breaks(old[indices["robustness"] + 1 : indices["next"]]))
+    in_controlled_section = False
+    selective_figure_added = False
     for flowable in robust_body:
         story.append(flowable)
         if paragraph_text(flowable) == "3.5.3 Controlled retrieval and Selective RAG":
+            in_controlled_section = True
             story.append(
                 base.P(
                     "Aggregation note: the full-model comparison reports the mean of the "
@@ -379,6 +668,30 @@ def build_story():
                     "two aggregations because every fold has the same number of examples."
                 )
             )
+            story.append(
+                KeepTogether(
+                    [
+                        controlled_retrieval_figure(),
+                        base.P(
+                            "Figure 5. Controlled retrieval separates helpful relevant context from harmful distractors, especially for the smaller model.",
+                            "caption",
+                        ),
+                    ]
+                )
+            )
+        elif in_controlled_section and isinstance(flowable, Table) and not selective_figure_added:
+            story.append(
+                KeepTogether(
+                    [
+                        selective_rag_figure(),
+                        base.P(
+                            "Figure 6. The 9B learned gate preserves measured accuracy while reducing retrieval use, harmful switches, and sequential latency.",
+                            "caption",
+                        ),
+                    ]
+                )
+            )
+            selective_figure_added = True
     story += [
         base.P("3.6 Conclusions from the evaluation", "h2"),
         base.P(
@@ -392,7 +705,6 @@ def build_story():
             "These are validated results on a synthetic benchmark, not evidence of "
             "production generalization."
         ),
-        PageBreak(),
         base.P("4. References and Resources Used", "h1"),
     ]
     story += rewrite(old[indices["resources"] + 1 :])
@@ -401,6 +713,7 @@ def build_story():
 
 def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    export_figures()
     doc = SimpleDocTemplate(
         str(OUTPUT),
         pagesize=letter,

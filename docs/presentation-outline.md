@@ -139,9 +139,10 @@ C1-A, and more independent scenarios or external evaluation.
 
 ## Optional demonstration
 
-Show one incident under Instruction-only, Gold-only, and hard/mixed contexts. Then
-show the gate decision and saved Never/Always/Selective comparison. Prefer saved
-artifacts over a live 9B dependency.
+Replay `incident_021_v00` with `python3 scripts/run_saved_demo.py`. Show the TF-IDF
+baseline failure, the saved Qwen 9B + RAG success, and the two-action active correction
+at total cost 3. Then show the controlled-retrieval and Selective RAG figures. Prefer
+validated saved artifacts over a live 9B dependency, and identify the replay honestly.
 
 ## Current presentation assets
 
@@ -149,6 +150,13 @@ artifacts over a live 9B dependency.
 - Selective RAG: `output/research/phase-3-selective-rag/report.md`
 - Statistical report: `output/research/phase-4-statistics/report.md`
 - Figure: `output/research/phase-4-statistics/accuracy-invocation-frontier.svg`
+- Architecture figure: `output/presentation/figures/figure-1-active-diagnosis-pipeline.svg`
+- Offline baseline figure: `output/presentation/figures/figure-2-offline-classifier-macro-f1.svg`
+- Active-policy cost figure: `output/presentation/figures/figure-3-average-diagnostic-cost.svg`
+- End-to-end demo figure: `output/presentation/figures/figure-4-demo-incident-021-flow.svg`
+- Controlled retrieval figure: `output/presentation/figures/figure-5-controlled-retrieval-help-harm.svg`
+- Selective RAG trade-off figure: `output/presentation/figures/figure-6-selective-rag-tradeoff.svg`
+- Recording guide: `docs/video-demo-guide.md`
 - LaTeX table: `output/research/phase-4-statistics/selective-rag-table.tex`
 - Current status report: `docs/project-status-report.md`
 - Research decisions: `docs/research-expansion-plan.md`
